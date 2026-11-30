@@ -36,9 +36,9 @@ const LEDGER = [
 ] as const;
 const FAQ = [
   { q: "هل يمكنني الوقف عن والديّ أو عن روح متوفى؟", a: "نعم، اختر «عن والديّ» أو «عن روح» واكتب الاسم، ويظهر على لوحتك." },
-  { q: "ما الوقف الشهري؟", a: "سهمٌ يُقتطع كل شهر، وكل سهم وقفٌ قائم بذاته في المشروع الذي اخترته. تستطيع إيقافه متى شئت." },
+  { q: "هل يمكنني أن أوقف كل شهر؟", a: "نعم. اختر «مع تذكير شهري» فنذكّرك كل شهر لتضيف سهمًا جديدًا إن شئت. لا يُخصم شيء من بطاقتك تلقائيًا، وتستطيع إيقاف التذكير متى شئت." },
   { q: "هل تُخرج الزكاة وقفًا؟", a: "الأصل أن تُصرف الزكاة لمستحقيها لا أن تُحبس. لزكاتك استخدم صفحة الزكاة." },
-  { q: "متى يبدأ التنفيذ؟", a: "عند اكتمال أسهم المشروع أو وفق خطته المعلنة، ويصلك تقرير بالصور." },
+  { q: "متى يبدأ التنفيذ؟", a: "عند اكتمال أسهم المشروع أو وفق خطته المعلنة. وننشر تقارير دورية عن أعمال الوقف." },
 ];
 const shareWord = (k: number) => (k === 1 ? "سهم" : k === 2 ? "سهمان" : k <= 10 ? `${k} أسهم` : `${k} سهمًا`);
 
@@ -54,13 +54,13 @@ export function WaqfPage() {
   // Hijri date is formatted on the client only: server and browser ICU data can differ (hydration mismatch).
   const [hijri, setHijri] = useState("");
   useEffect(() => { setHijri(new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(new Date())); }, []);
-  const n = SHARES[s], total = n * PRICE, monthly = f === 1;
+  const n = SHARES[s], total = n * PRICE, remind = f === 1;
   const nm = name || "الاسم";
   const who = [`عن ${nm}`, `عن والدَي ${nm}`, `عن روح ${nm}`, `هديةً إلى ${nm}`][w];
   const cur = NODES[node];
 
   const submit = () => {
-    add({ slug: `waqf-${TYPES[t][2]}`, title: `وقف ${TYPES[t][3]} · ${shareWord(n)}`, img: [IMG.water, IMG.mosque, IMG.mosque, IMG.food, IMG.mosque][t], amount: total, monthly, kind: "وقف", giftTo: name ? who : undefined });
+    add({ slug: `waqf-${TYPES[t][2]}`, title: `وقف ${TYPES[t][3]} · ${shareWord(n)}`, img: [IMG.water, IMG.mosque, IMG.mosque, IMG.food, IMG.mosque][t], amount: total, remind, kind: "وقف", giftTo: name ? who : undefined });
     router.push("/cart");
   };
 
@@ -121,7 +121,7 @@ export function WaqfPage() {
             <div>
               <div className="mb-3.5 flex items-baseline gap-2.5"><b className="font-display text-3xl text-pink">٢</b><h3 className="text-[26px] font-bold">كيف؟</h3></div>
               <div className="mb-3 grid grid-cols-2 gap-2.5">
-                {[["مرة واحدة", "وقفٌ تُتمّه الآن"], ["وقف شهري", "سهمٌ كل شهر.. وقفٌ ينمو"]].map((x, i) => (
+                {[["مرة واحدة", "وقفٌ تُتمّه الآن"], ["مع تذكير شهري", "نذكّرك كل شهر، دون خصم تلقائي"]].map((x, i) => (
                   <button key={x[0]} type="button" onClick={() => setF(i)} className={cn("flex flex-col items-start gap-0.5 rounded-[18px] px-[18px] py-3.5 text-start", i === f ? "border-2 border-green bg-green-mint text-green" : "border border-ivory-line bg-white")}>
                     <b className="font-display text-[21px]">{x[0]}</b><span className="text-[13px] opacity-85">{x[1]}</span>
                   </button>
@@ -158,9 +158,9 @@ export function WaqfPage() {
               </div>
             </div>
             <div className="flex flex-col gap-3 rounded-3xl bg-white p-[22px] shadow-card">
-              <div className="flex items-baseline justify-between"><span className="text-ink-mute">{monthly ? "كل شهر" : "الإجمالي"}</span><b className="font-display text-[44px] text-green">{formatMoney(total, "ar")}</b></div>
-              {monthly && <div className="flex justify-between rounded-xl bg-green-mint px-3.5 py-2.5 text-sm"><span>بعد عام يصبح وقفك</span><b>{formatMoney(total * 12, "ar")} · {shareWord(n * 12)}</b></div>}
-              <button type="button" onClick={submit} className="h-[60px] rounded-full bg-green text-lg font-bold text-white hover:bg-green-dark">أوقِف {formatMoney(total, "ar")}{monthly ? " شهريًا" : ""}</button>
+              <div className="flex items-baseline justify-between"><span className="text-ink-mute">الإجمالي</span><b className="font-display text-[44px] text-green">{formatMoney(total, "ar")}</b></div>
+              {remind && <div className="flex justify-between gap-3 rounded-xl bg-green-mint px-3.5 py-2.5 text-sm"><span>إن أضفت مثله كل شهر، يصبح وقفك بعد عام</span><b className="shrink-0">{formatMoney(total * 12, "ar")} · {shareWord(n * 12)}</b></div>}
+              <button type="button" onClick={submit} className="h-[60px] rounded-full bg-green text-lg font-bold text-white hover:bg-green-dark">أوقِف {formatMoney(total, "ar")}</button>
               <span className="text-center text-[13px] text-ink-mute">تصلك صورة اللوحة بالبريد مع شهادة الوقف</span>
             </div>
           </div>

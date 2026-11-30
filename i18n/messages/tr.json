@@ -9,10 +9,10 @@
     "whatsapp": "WhatsApp",
     "legal": "Türkiye Cumhuriyeti kanunlarına tabi, Vakıflar Genel Müdürlüğü denetiminde · Merkezi Sicil No. 7071 · Resmî Gazete 16.10.2022 Sayı 31985"
   },
-  "common": { "donate": "Bağışla", "donateNow": "Bağış yap", "addToCart": "Sepete ekle", "learnMore": "Detaylar", "otherAmount": "Başka tutar", "once": "Tek sefer", "monthly": "Aylık", "of": "/", "raised": "toplandı", "allProjects": "Tüm projeler", "allNews": "Tüm haberler", "arabicOnly": "Bu sayfa şimdilik Arapça olarak sunulmaktadır." },
+  "common": { "donate": "Bağışla", "donateNow": "Bağış yap", "addToCart": "Sepete ekle", "learnMore": "Detaylar", "otherAmount": "Başka tutar", "once": "Tek sefer", "remindMonthly": "Her ay hatırlat · otomatik çekim yok", "of": "/", "raised": "toplandı", "allProjects": "Tüm projeler", "allNews": "Tüm haberler", "arabicOnly": "Bu sayfa şimdilik Arapça olarak sunulmaktadır." },
   "home": {
     "trust": ["Güvenli 3D ödeme", "Anında e-posta makbuzu", "Zekât ve sadaka tek yerde", "Düzenli faaliyet raporları"],
-    "quick": "Hızlı bağış", "quickSub": "tek adımda", "project": "Proje", "giveWith": "{amount} bağışla", "giveWithMonthly": "Aylık {amount} bağışla",
+    "quick": "Hızlı bağış", "quickSub": "tek adımda", "project": "Proje", "giveWith": "{amount} bağışla",
     "funds": ["En çok ihtiyaç olan yere", "Yemen Yardım Fonu", "Su", "Gazze Yetim Kefaleti", "Zekât"],
     "slides": [
       { "tag": "#OnunDayanağı · Sudan", "title": "Sudan’da bir anneye ulaşan gıda kolisi", "text": "Sudan’da milyonlar gıdadan, temiz sudan ve barınaktan yoksun. Payınız, bir kadının ayakta tuttuğu bir eve ulaşır." },

@@ -27,10 +27,10 @@ npm run build && npm start
 
 ## الخطوط
 
-- العناوين: **Zain** (OFL) · العربية للنص: **Thmanyah** · اللاتينية: **Barlow / Barlow Condensed** (بديل مؤقت لـ DIN Next).
-- رخصة Thmanyah **تمنع رفع ملفاتها** إلى أي منصة، لذلك المجلد `public/fonts/thmanyah/` في `.gitignore`.
-  ضع فيه الملفات المرخّصة محليًا وعلى الخادم:
-  `thmanyahsans-Regular.woff2`, `thmanyahsans-Medium.woff2`, `thmanyahsans-Bold.woff2`.
+- العربية (عناوين ونص): **Thmanyah Serif Display** وحده، بخمسة أوزان (Light 300 · Regular 400 · Medium 500 · Bold 700 · Black 900) حسب قائمة التحقق.
+- اللاتينية والتركية: **Barlow / Barlow Condensed** مؤقتًا حتى يرسل الوقف خطه التركي.
+- رخصة ثمانية تسمح بتضمين الخط في موقع مبني، وتمنع جعل ملفاته متاحة للتنزيل من منصة استضافة ملفات؛ والمستودع عام، لذلك `public/fonts/thmanyah/` في `.gitignore`.
+  ضع فيه: `thmanyahserifdisplay-{Light,Regular,Medium,Bold,Black}.woff2`.
   بدونها يعمل الموقع بخط IBM Plex Sans Arabic (OFL) تلقائيًا.
 
 ## الصفحات
@@ -45,7 +45,7 @@ npm run build && npm start
 | `/cart` | السلة ← بياناتك ← الدفع ← الشكر (إيصال حيّ يتكوّن أثناء الاختيار) |
 | `/about-us` · `/news` · `/blog/[slug]` · `/get-involved` · `/account` · `/bank-accounts` · `/contact-us` · `/gift` · `/qurbani` · `/search` · `/privacy` | بقية الصفحات المصممة |
 | `/receipt/[ref]` · `/certificate/[ref]` | الإيصال (A4) وشهادة التبرع، جاهزة للطباعة / PDF |
-| `/emails` | معاينة **27 قالب بريد تلقائي** ونسخ واتساب · `GET /api/emails/[key]` يعيد HTML القالب |
+| `/emails` | معاينة **23 قالب بريد تلقائي** ونسخ واتساب · `GET /api/emails/[key]` يعيد HTML القالب |
 
 صفحات المحتوى غير الرئيسية مكتوبة بالعربية حاليًا؛ في `/tr` و`/en` تظهر داخل واجهة اللغة المختارة باتجاه RTL مع تنبيه.
 

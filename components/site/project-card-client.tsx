@@ -19,7 +19,7 @@ export function ProjectCardClient({ p, className }: { p: Project; className?: st
         {pct >= 80 && <span className="absolute left-3 top-3 rounded-full bg-pink px-2.5 py-1 text-xs font-bold text-white">اقترب من هدفه</span>}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 p-[18px]">
-        <Link href={`/project/${p.slug}`} className="font-display text-[22px] font-bold leading-tight hover:text-green">{p.title}</Link>
+        <Link href={`/${p.slug}`} className="font-display text-[22px] font-bold leading-tight hover:text-green">{p.title}</Link>
         <span className="text-[13px] text-ink-mute">{p.where}</span>
         {p.goal ? (
           <>
@@ -31,11 +31,11 @@ export function ProjectCardClient({ p, className }: { p: Project; className?: st
         )}
         <div className="mt-auto flex gap-1.5">
           {p.amounts.slice(0, 3).map((a) => (
-            <Link key={a} href={`/project/${p.slug}?amount=${a}`} className="grid h-10 flex-1 place-items-center rounded-xl border border-field text-sm hover:border-green">{formatMoney(a, "ar")}</Link>
+            <Link key={a} href={`/${p.slug}?amount=${a}`} className="grid h-10 flex-1 place-items-center rounded-xl border border-field text-sm hover:border-green">{formatMoney(a, "ar")}</Link>
           ))}
         </div>
         <div className="flex gap-2">
-          <Link href={`/project/${p.slug}`} className="grid h-11 flex-1 place-items-center rounded-full bg-green font-bold text-white hover:bg-green-dark">تبرّع الآن</Link>
+          <Link href={`/${p.slug}`} className="grid h-11 flex-1 place-items-center rounded-full bg-green font-bold text-white hover:bg-green-dark">تبرّع الآن</Link>
           <AddToCartIcon className="h-11 w-11" item={{ slug: p.slug, title: p.title, img: p.img, amount: p.amounts[0], kind: p.type }} />
         </div>
       </div>

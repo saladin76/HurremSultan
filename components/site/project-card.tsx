@@ -19,7 +19,7 @@ export function ProjectCard({ p, showAmounts = false, className }: { p: Project;
         <span className={cn("absolute end-3.5 top-3.5 rounded-full px-3 py-1 text-[13px] font-bold", her ? "bg-pink text-white" : "bg-white text-green")}>{categoryLabel(p.category, locale)}</span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <Link href={`/project/${p.slug}`} className="font-display text-[23px] font-bold leading-tight hover:text-green">{title}</Link>
+        <Link href={`/${p.slug}`} className="font-display text-[23px] font-bold leading-tight hover:text-green">{title}</Link>
         {locale === "ar" && <span className="text-[13px] text-ink-mute">{p.where}</span>}
         {p.goal ? (
           <>
@@ -35,12 +35,12 @@ export function ProjectCard({ p, showAmounts = false, className }: { p: Project;
         {showAmounts && (
           <div className="flex gap-1.5">
             {p.amounts.slice(0, 3).map((a) => (
-              <Link key={a} href={`/project/${p.slug}?amount=${a}`} className="grid h-10 flex-1 place-items-center rounded-xl border border-field text-sm hover:border-green">{formatMoney(a, locale)}</Link>
+              <Link key={a} href={`/${p.slug}?amount=${a}`} className="grid h-10 flex-1 place-items-center rounded-xl border border-field text-sm hover:border-green">{formatMoney(a, locale)}</Link>
             ))}
           </div>
         )}
         <div className="mt-auto flex gap-2">
-          <Link href={`/project/${p.slug}`} className="grid h-[46px] flex-1 place-items-center rounded-full bg-green text-[15px] font-bold text-white hover:bg-green-dark">{t("donate")}</Link>
+          <Link href={`/${p.slug}`} className="grid h-[46px] flex-1 place-items-center rounded-full bg-green text-[15px] font-bold text-white hover:bg-green-dark">{t("donate")}</Link>
           <AddToCartIcon item={{ slug: p.slug, title: p.title, img: p.img, amount: p.amounts[0], kind: p.type }} />
         </div>
       </div>

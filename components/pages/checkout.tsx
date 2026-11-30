@@ -7,6 +7,8 @@ import { cartTotal, lineTotal, useCart, useLastDonation, type CartItem } from "@
 import { BANKS, ORG } from "@/lib/data/site";
 import { IMG, NISA } from "@/lib/data/images";
 import { cn, formatMoney } from "@/lib/utils";
+import { useLocale } from "next-intl";
+import { BANKS_LOCALE, TRY_PER_USD } from "@/lib/locales";
 
 const fmt = (x: number) => formatMoney(x, "ar");
 const STEPS = ["السلة", "بياناتك", "الدفع", "تم"];
@@ -22,7 +24,15 @@ function tone(kind?: string) {
 }
 const receiptsLabel = (n: number) => (n === 1 ? "إيصال واحد" : n === 2 ? "إيصالان منفصلان" : `${n} إيصالات منفصلة`);
 
-export function Checkout() {
+/** Turkish domestic card scheme (Troy) — always issued in Türkiye. */
+const isTroy = (card: string) => /^(9792|65)/.test(card.replace(/\D/g, ""));
+
+/**
+ * Turkish-card rule (checklist §6, items 37–41): a card issued in Türkiye is charged in TRY only,
+ * whatever the display currency. Stage 1 detects it from the visitor's country or a +90 phone;
+ * stage 2 (BIN lookup from Ziraat) and the bank's currency-decline code come with the POS integration.
+ */
+export function Checkout({ country = "" }: { country?: string }) {
   const { items, remove, setQty, add, clear } = useCart();
   const setLast = useLastDonation((s) => s.set);
   const last = useLastDonation((s) => s.last);
@@ -36,6 +46,10 @@ export function Checkout() {
   const [remind, setRemind] = useState(true);
   const [done, setDone] = useState<{ ref: string; total: number; items: CartItem[]; receipts: number } | null>(null);
   const [copied, setCopied] = useState(false);
+  const locale = useLocale();
+  const [phone, setPhone] = useState("");
+  const [card, setCard] = useState("");
+  const [declined, setDeclined] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);
 
@@ -46,16 +60,23 @@ export function Checkout() {
   const receipts = new Set(items.map((i) => tone(i.kind).group)).size || 1;
   const [ref] = useState(() => `HSV-${Math.floor(100000 + Math.random() * 900000)}`);
   const emailOk = /.+@.+\..+/.test(email);
+  const turkish = country === "TR" || /^(\+|00)\s*90/.test(phone.trim());
+  const tryAmount = Math.round(total * TRY_PER_USD);
+  const finish = () => {
+    const snapshot = [...items, ...(tipAmt ? [{ id: "tip", slug: "operations", title: "دعم تشغيل الوقف", img: IMG.mosque, amount: Math.round(tipAmt), kind: "تشغيل" }] : [])];
+    setLast({ ref, name: anon ? "متبرع كريم" : name, total, items: snapshot, date: new Date().toISOString(), method: METHODS[method][0] });
+    setDone({ ref, total, items: snapshot, receipts });
+    clear();
+    setStep(3);
+  };
 
   const next = () => {
     if (step === 0 && items.length === 0) return;
     if (step === 1 && (!name.trim() || !emailOk)) return;
     if (step === 2) {
-      const snapshot = [...items, ...(tipAmt ? [{ id: "tip", slug: "operations", title: "دعم تشغيل الوقف", img: IMG.mosque, amount: Math.round(tipAmt), kind: "تشغيل" }] : [])];
-      setLast({ ref, name: anon ? "متبرع كريم" : name, total, items: snapshot, date: new Date().toISOString(), method: METHODS[method][0] });
-      setDone({ ref, total, items: snapshot, receipts });
-      clear();
-      setStep(3);
+      // A Turkish card that slipped past detection is refused by the bank for the currency (demo: Troy BIN).
+      if (method === 0 && !turkish && isTroy(card)) { setDeclined(true); return; }
+      finish();
       return;
     }
     setStep(step + 1);
@@ -92,7 +113,7 @@ export function Checkout() {
                       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                         <span className={cn("self-start rounded-full px-2.5 py-0.5 text-xs font-bold", tn.tag)}>{it.kind ?? "صدقة"}</span>
                         <b className="font-display text-[22px] leading-tight">{it.title}</b>
-                        <span className="text-sm text-ink-mute">{it.monthly ? "شهريًا" : "مرة واحدة"}{it.giftTo ? ` · ${it.giftTo}` : ""}</span>
+                        <span className="text-sm text-ink-mute">{it.remind ? "مرة واحدة · تذكير شهري" : "مرة واحدة"}{it.giftTo ? ` · ${it.giftTo}` : ""}</span>
                       </div>
                       <div className="flex w-full items-center justify-between gap-2.5 sm:w-auto sm:flex-col sm:items-end">
                         <b className="font-display text-[26px]">{fmt(lineTotal(it))}</b>
@@ -111,7 +132,7 @@ export function Checkout() {
                     <div className="flex flex-wrap justify-center gap-2">
                       <Link href="/zakat" className="rounded-full bg-green-mint px-5 py-2.5">زكاتك</Link>
                       <Link href="/waqf" className="rounded-full bg-green-mint px-5 py-2.5">وقف</Link>
-                      <Link href="/project/solar-well-6" className="rounded-full bg-green-mint px-5 py-2.5">البئر السادسة</Link>
+                      <Link href="/solar-well-6" className="rounded-full bg-green-mint px-5 py-2.5">البئر السادسة</Link>
                     </div>
                   </div>
                 )}
@@ -135,7 +156,7 @@ export function Checkout() {
                 <div className="grid grid-cols-1 gap-3.5 rounded-3xl bg-white p-6 sm:grid-cols-2">
                   <label className="label">الاسم<input required value={name} onChange={(e) => setName(e.target.value)} placeholder="اسمك" className="field" /></label>
                   <label className="label">البريد الإلكتروني<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="لإرسال الإيصالات" className={cn("field", email && !emailOk && "border-pink")} dir="ltr" /></label>
-                  <label className="label sm:col-span-2">واتساب (اختياري)<input placeholder="+90 …" dir="ltr" className="field" /></label>
+                  <label className="label sm:col-span-2">واتساب (اختياري)<input type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+90 …" dir="ltr" className="field" /></label>
                 </div>
                 <div className="flex flex-col gap-3 rounded-3xl bg-white px-6 py-5">
                   <label className="flex items-center gap-3"><input type="checkbox" checked={anon} onChange={() => setAnon(!anon)} className="h-[22px] w-[22px] accent-green" />أخفِ اسمي عن قوائم المتبرعين</label>
@@ -156,10 +177,23 @@ export function Checkout() {
                 </div>
                 {method === 0 && (
                   <div className="grid grid-cols-2 gap-3.5 rounded-3xl bg-white p-6">
-                    <label className="label col-span-2">رقم البطاقة<input inputMode="numeric" autoComplete="cc-number" placeholder="0000 0000 0000 0000" dir="ltr" className="field h-[54px]" /></label>
+                    <label className="label col-span-2">رقم البطاقة<input inputMode="numeric" autoComplete="cc-number" value={card} onChange={(e) => { setCard(e.target.value); setDeclined(false); }} placeholder="0000 0000 0000 0000" dir="ltr" className="field h-[54px]" /></label>
                     <label className="label">تاريخ الانتهاء<input autoComplete="cc-exp" placeholder="MM / YY" dir="ltr" className="field" /></label>
                     <label className="label">CVC<input autoComplete="cc-csc" placeholder="•••" dir="ltr" className="field" /></label>
-                    <span className="col-span-2 rounded-xl bg-gold-cream px-3.5 py-2.5 text-sm text-gold-ink">بطاقة تركية؟ يُخصم المبلغ بالليرة التركية بسعر اليوم، ويُكتب الإيصال بعملتك.</span>
+                    {turkish ? (
+                      <span className="col-span-2 rounded-xl bg-gold-cream px-3.5 py-2.5 text-sm text-gold-ink">
+                        ستُخصم من بطاقتك <b>{formatMoney(tryAmount, "ar", "TRY")}</b>، تعادل {fmt(total)} بسعر اليوم. قد يضيف بنكك فرق صرف بسيطًا.
+                      </span>
+                    ) : (
+                      <span className="col-span-2 rounded-xl bg-ivory px-3.5 py-2.5 text-sm text-ink-body">ستُخصم من بطاقتك <b>{fmt(total)}</b>. البطاقات الصادرة في تركيا تُخصم بالليرة التركية فقط.</span>
+                    )}
+                    {declined && (
+                      <div role="alert" className="col-span-2 flex flex-col gap-2.5 rounded-2xl border border-gold-soft bg-gold-cream p-4">
+                        <b className="text-gold-ink">بطاقتك صادرة في تركيا، فيقبلها البنك بالليرة فقط.</b>
+                        <span className="text-sm text-ink-body">لم يُخصم شيء. أكمل بالمبلغ نفسه بالليرة، دون إعادة إدخال بياناتك.</span>
+                        <button type="button" onClick={finish} className="h-12 self-start rounded-full bg-green px-6 font-bold text-white">أكمل بـ {formatMoney(tryAmount, "ar", "TRY")}</button>
+                      </div>
+                    )}
                   </div>
                 )}
                 {method === 3 && (
@@ -169,7 +203,7 @@ export function Checkout() {
                       <span dir="ltr" className="font-mono">{BANKS[0].accounts[1].iban}</span>
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(BANKS[0].accounts[1].iban.replace(/\s/g, "")); setCopied(true); }} className="rounded-full bg-green px-4 py-2 text-white">{copied ? "✓ نُسخ" : "نسخ"}</button>
                     </div>
-                    <span className="text-[13px] text-ink-mute">Ziraat Bankası · USD · اكتب في الوصف: <b dir="ltr">{ref}</b> · <Link href="/bank-accounts" className="underline">كل الحسابات</Link></span>
+                    <span className="text-[13px] text-ink-mute">Ziraat Bankası · USD · اكتب في الوصف: <b dir="ltr">{ref}</b>{locale === BANKS_LOCALE && <> · <Link href="/bank-accounts" className="underline">كل الحسابات</Link></>}</span>
                   </div>
                 )}
                 {(method === 1 || method === 2) && <div className="rounded-3xl bg-white p-6 text-ink-body">تُكمل الدفع في نافذة {METHODS[method][0]} الآمنة، ثم تعود هنا تلقائيًا.</div>}
@@ -216,12 +250,12 @@ export function Checkout() {
             <div className="flex flex-col gap-4">
               <span className="font-bold text-pink">تقبّل الله منك</span>
               <h1 className="text-[clamp(48px,6vw,72px)] font-bold leading-none">شكرًا<br /><span className="text-green">{anon || !name ? "لك" : name}</span></h1>
-              <p className="text-lg leading-[1.85] text-ink-body">وصل عطاؤك {fmt(done.total)}. أرسلنا {receiptsLabel(done.receipts)} إلى {email || "بريدك"}، وسنرسل لك صور التنفيذ حين تكتمل المشاريع. رقم التبرع <b dir="ltr">{done.ref}</b>.</p>
+              <p className="text-lg leading-[1.85] text-ink-body">وصل عطاؤك {fmt(done.total)}. أرسلنا {receiptsLabel(done.receipts)} إلى {email || "بريدك"}. رقم التبرع <b dir="ltr">{done.ref}</b>.</p>
               <div className="flex flex-col gap-2.5">
                 <Link href={`/receipt/${done.ref}`} className="flex items-center justify-between rounded-2xl border border-ivory-line bg-white px-5 py-4"><span className="flex items-center gap-2.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-pink" />الإيصال الرسمي</span><span className="text-green">عرض وطباعة PDF</span></Link>
                 {done.items.some((i) => i.kind === "وقف") && <Link href={`/certificate/${done.ref}`} className="flex items-center justify-between rounded-2xl border border-ivory-line bg-white px-5 py-4"><span className="flex items-center gap-2.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-gold" />شهادة الوقف</span><span className="text-green">عرض الشهادة</span></Link>}
                 {done.items.filter((i) => !i.slug.startsWith("zakat") && !i.slug.startsWith("waqf") && i.slug !== "operations").slice(0, 2).map((i) => (
-                  <Link key={i.id} href={`/project/${i.slug}`} className="flex items-center justify-between rounded-2xl border border-ivory-line bg-white px-5 py-4"><span className="flex items-center gap-2.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-green" />{i.title}</span><span className="text-green">تتبّع المشروع</span></Link>
+                  <Link key={i.id} href={`/${i.slug}`} className="flex items-center justify-between rounded-2xl border border-ivory-line bg-white px-5 py-4"><span className="flex items-center gap-2.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-green" />{i.title}</span><span className="text-green">تتبّع المشروع</span></Link>
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3.5 rounded-[20px] bg-green-mint px-5 py-4"><span className="flex-1 text-[15px]">احفظ إيصالاتك وتابع عطاءك في حساب واحد</span><Link href="/account" className="rounded-full bg-green px-5 py-3 font-bold text-white">أنشئ حسابي</Link></div>

@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useCart } from "@/lib/store/cart";
 import { IMG } from "@/lib/data/images";
-import { Segmented } from "@/components/ui/segmented";
 import { cn, formatMoney } from "@/lib/utils";
 import { TRY_PER_USD } from "@/lib/locales";
 
@@ -23,7 +22,7 @@ export function QuickDonate() {
   const [fund, setFund] = useState(0);
   const [amt, setAmt] = useState(1);
   const [other, setOther] = useState("");
-  const [monthly, setMonthly] = useState(false);
+  const [remind, setRemind] = useState(false);
   const value = Number(other) > 0 ? Number(other) : AMOUNTS[amt];
   const money = formatMoney(value, locale, tr ? "TRY" : "USD");
 
@@ -31,7 +30,7 @@ export function QuickDonate() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        add({ slug: FUND_SLUGS[fund], title: funds[fund], img: IMG.food, amount: tr ? Math.round(value / TRY_PER_USD) : value, monthly, kind: fund === 4 ? "زكاة" : "صدقة" });
+        add({ slug: FUND_SLUGS[fund], title: funds[fund], img: IMG.food, amount: tr ? Math.round(value / TRY_PER_USD) : value, remind, kind: fund === 4 ? "زكاة" : "صدقة" });
         router.push("/cart");
       }}
       className="mx-auto mt-5 flex max-w-[1140px] flex-wrap items-center gap-3.5 rounded-3xl bg-white p-4 shadow-[0_4px_24px_rgba(23,62,72,.07)] md:px-6"
@@ -51,9 +50,9 @@ export function QuickDonate() {
         ))}
       </div>
       <input inputMode="numeric" aria-label={c("otherAmount")} placeholder={c("otherAmount")} value={other} onChange={(e) => setOther(e.target.value.replace(/\D/g, ""))} className="h-[50px] w-full rounded-[14px] border border-field px-3 text-[15px] sm:w-[120px]" />
-      <Segmented className="w-full sm:w-auto" value={monthly ? 1 : 0} onChange={(v) => setMonthly(v === 1)} options={[{ value: 0, label: c("once") }, { value: 1, label: c("monthly") }]} />
+      <label className="flex w-full items-center gap-2 text-[14px] text-ink-body sm:w-auto"><input type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} className="h-4 w-4 accent-blue" />{c("remindMonthly")}</label>
       <button type="submit" className="h-[52px] w-full rounded-full bg-blue px-6 text-base font-bold text-white hover:bg-blue/90 sm:w-auto sm:ms-auto">
-        {monthly ? t("giveWithMonthly", { amount: money }) : t("giveWith", { amount: money })}
+        {t("giveWith", { amount: money })}
       </button>
     </form>
   );

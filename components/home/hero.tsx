@@ -8,7 +8,7 @@ import { IMG } from "@/lib/data/images";
 import { cn } from "@/lib/utils";
 
 const IMAGES = [IMG.sudan, IMG.yemen, IMG.zakat, IMG.wells];
-const LINKS = ["/project/sudan-emergency", "/project/yemen-relief", "/zakat", "/project/solar-well-6"];
+const LINKS = ["/sudan-emergency", "/yemen-relief", "/zakat", "/solar-well-6"];
 
 export function Hero() {
   const t = useTranslations("home");

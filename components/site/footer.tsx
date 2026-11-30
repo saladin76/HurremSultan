@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { BANKS_LOCALE } from "@/lib/locales";
 import { Link } from "@/i18n/navigation";
 import { LOGO, NISA } from "@/lib/data/images";
 
 export function Footer() {
   const t = useTranslations();
+  const locale = useLocale();
   const a = "text-navy-soft hover:text-white";
   return (
     <footer className="no-print mt-14 bg-navy text-[15px] text-navy-soft md:mt-24">
@@ -20,7 +22,7 @@ export function Footer() {
           <b className="text-white">{t("footer.colFoundation")}</b>
           <Link href="/about-us" className={a}>{t("nav.about")}</Link>
           <Link href="/about-us#vision" className={a}>{t("footer.vision")}</Link>
-          <Link href="/bank-accounts" className={a}>{t("footer.banks")}</Link>
+          {locale === BANKS_LOCALE && <Link href="/bank-accounts" className={a}>{t("footer.banks")}</Link>}
           <Link href="/about-us#rights" className={a}>{t("footer.rights")}</Link>
           <Link href="/contact-us" className={a}>{t("footer.contact")}</Link>
           <Link href="/privacy" className={a}>{t("footer.privacy")}</Link>

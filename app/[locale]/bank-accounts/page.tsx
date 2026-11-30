@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { BANKS_LOCALE } from "@/lib/locales";
 import { Link } from "@/i18n/navigation";
 import { ArabicOnly } from "@/components/site/arabic-only";
 import { BankList } from "@/components/pages/bank-list";
@@ -8,7 +10,9 @@ import { ORG } from "@/lib/data/site";
 export const metadata: Metadata = { title: "حساباتنا البنكية", description: "حسابات وقف حُرّم سلطان الرسمية بالليرة التركية والدولار واليورو." };
 
 export default async function BanksPage({ params }: { params: Promise<{ locale: string }> }) {
-  setRequestLocale((await params).locale);
+  const { locale } = await params;
+  if (locale !== BANKS_LOCALE) notFound();
+  setRequestLocale(locale);
   return (
     <ArabicOnly>
       <section className="container pt-9 md:pt-16">
