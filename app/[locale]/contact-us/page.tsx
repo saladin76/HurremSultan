@@ -5,7 +5,7 @@ import { ArabicOnly } from "@/components/site/arabic-only";
 import { ContactForm } from "@/components/pages/contact-form";
 import { ORG } from "@/lib/data/site";
 
-export const metadata: Metadata = { title: "تواصل معنا", description: "واتساب، هاتف، بريد، وعنوان وقف خُرّم سلطان في الفاتح، إسطنبول." };
+export const metadata: Metadata = { title: "تواصل معنا", description: "واتساب، هاتف، بريد، وعنوان وقف حُرّم سلطان في الفاتح، إسطنبول." };
 
 const MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Topkapı Mah. Pazar Tekkesi Sk. No:17 Fatih İstanbul");
 
@@ -37,7 +37,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <path d="M300 -20 C 280 100, 320 200, 290 320" fill="none" stroke="#CFE3DD" strokeWidth="6" />
               </svg>
               <div className="absolute left-1/2 top-[46%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5">
-                <span className="whitespace-nowrap rounded-[14px] bg-white px-3 py-2 text-sm font-bold shadow-card">وقف خُرّم سلطان · الفاتح</span>
+                <span className="whitespace-nowrap rounded-[14px] bg-white px-3 py-2 text-sm font-bold shadow-card">وقف حُرّم سلطان · الفاتح</span>
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="#C764A6" aria-hidden><path d="M12 22s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z" /><circle cx="12" cy="10" r="2.6" fill="#fff" /></svg>
               </div>
               <a href={MAPS} target="_blank" rel="noreferrer" className="absolute bottom-3.5 right-3.5 rounded-full bg-navy px-[18px] py-2.5 text-sm font-bold text-white">افتح في الخرائط</a>

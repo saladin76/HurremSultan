@@ -4,7 +4,7 @@ import { ArabicOnly } from "@/components/site/arabic-only";
 import { NewsTabs } from "@/components/pages/news-tabs";
 import { StayInformed } from "@/components/site/stay-informed";
 
-export const metadata: Metadata = { title: "أنشطتنا", description: "أخبار الميدان، والمدونة، وتقارير الأثر من وقف خُرّم سلطان." };
+export const metadata: Metadata = { title: "أنشطتنا", description: "أخبار الميدان، والمدونة، وتقارير الأثر من وقف حُرّم سلطان." };
 
 export default async function NewsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
   setRequestLocale((await params).locale);

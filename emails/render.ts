@@ -35,7 +35,7 @@ export function renderEmail(t: EmailTemplate, vars: Record<string, string> = {},
 <tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden">
 <tr><td style="padding:22px 28px"><table role="presentation" width="100%"><tr>
-<td><img src="${base}/images/mark-hurrem.png" alt="وقف خُرّم سلطان" height="46" style="height:46px"> <img src="${base}/images/logo-nisa.png" alt="نساء الإحسان" height="46" style="height:46px"></td>
+<td><img src="${base}/images/mark-hurrem.png" alt="وقف حُرّم سلطان" height="46" style="height:46px"> <img src="${base}/images/logo-nisa.png" alt="نساء الإحسان" height="46" style="height:46px"></td>
 <td align="left" style="font-size:12px;color:#5d7378">${f(t.label)}</td></tr></table></td></tr>
 <tr><td style="background:${TINT[t.color] ?? "#F7F5F0"};border-top:4px solid ${t.color};padding:30px 28px">
 <div style="color:${t.color};font-weight:700;font-size:14px">${f(t.label)}</div>
@@ -48,7 +48,7 @@ ${hero}
 ${t.cta ? btn(t.cta, true) : ""}
 ${t.cta2 ? btn(t.cta2, false) : ""}
 ${t.note ? `<tr><td style="padding:6px 28px 20px;font-size:12px;line-height:1.7;color:#5d7378">${f(t.note)}</td></tr>` : ""}
-<tr><td style="background:#173E48;color:#C9DCD8;padding:20px 28px;font-size:12px;line-height:1.8">وقف خُرّم سلطان · رقم السجل المركزي 7071 · الفاتح/إسطنبول<br><span dir="ltr">+90 212 525 19 53</span> · info@hurremsultanvakfi.org · <a href="${base}/ar/account?tab=settings" style="color:#C9DCD8">إدارة رسائلي</a></td></tr>
+<tr><td style="background:#173E48;color:#C9DCD8;padding:20px 28px;font-size:12px;line-height:1.8">وقف حُرّم سلطان · رقم السجل المركزي 7071 · الفاتح/إسطنبول<br><span dir="ltr">+90 212 525 19 53</span> · info@hurremsultanvakfi.org · <a href="${base}/ar/account?tab=settings" style="color:#C9DCD8">إدارة رسائلي</a></td></tr>
 </table></td></tr></table>
 </body></html>`;
 }

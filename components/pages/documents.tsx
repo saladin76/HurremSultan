@@ -62,7 +62,7 @@ export function Receipt({ refId }: { refId: string }) {
         <div className="relative mx-auto flex min-h-[1123px] w-[794px] flex-col gap-7 overflow-hidden bg-white p-14 shadow-lift print:shadow-none">
           <svg aria-hidden viewBox="0 0 794 200" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[160px] w-full"><path d="M0 150 C 200 60, 420 200, 794 90" fill="none" stroke="#C764A6" strokeOpacity=".25" strokeWidth="2.5" /><path d="M0 180 C 260 100, 520 210, 794 120" fill="none" stroke="#009879" strokeOpacity=".22" strokeWidth="2.5" /></svg>
           <div className="flex items-center justify-between border-b-2 border-green pb-6">
-            <div className="flex items-center gap-2.5"><Image src={LOGO} alt="وقف خُرّم سلطان" width={140} height={74} className="h-[74px] w-auto" /><Image src={NISA} alt="نساء الإحسان" width={74} height={74} className="h-[74px] w-auto" /></div>
+            <div className="flex items-center gap-2.5"><Image src={LOGO} alt="وقف حُرّم سلطان" width={140} height={74} className="h-[74px] w-auto" /><Image src={NISA} alt="نساء الإحسان" width={74} height={74} className="h-[74px] w-auto" /></div>
             <div dir="ltr" className="text-left text-xs leading-[1.7] text-ink-mute">Hürrem Sultan Yardımlaşma<br />ve Dayanışma Vakfı<br />MSN 7071</div>
           </div>
           <div className="flex items-end justify-between">
@@ -113,12 +113,12 @@ export function Certificate({ refId }: { refId: string }) {
             <div className="relative flex items-center gap-3.5"><Image src={MARK} alt="" width={70} height={70} className="h-[70px] w-auto" /><span className="h-14 w-px bg-ivory-line" /><Image src={NISA} alt="" width={70} height={70} className="h-[70px] w-auto" /></div>
             <span className="relative font-display text-[22px] text-pink">{kind}</span>
             <h1 className="relative text-[64px] font-bold leading-none">شهادة تبرّع</h1>
-            <span className="relative text-lg text-ink-mute">يشهد وقف خُرّم سلطان بأن</span>
+            <span className="relative text-lg text-ink-mute">يشهد وقف حُرّم سلطان بأن</span>
             <b className="relative font-display text-[56px] leading-[1.1] text-green">{d.name}</b>
             <p className="relative max-w-[760px] text-xl leading-[1.8]">قد أسهم في <b>{main.title}</b>{showAmount ? ` بمبلغ \u2066${main.amount * (main.qty ?? 1)}$\u2069` : ""}، جعله الله في ميزان حسناته، وبارك له في ماله وأهله.</p>
             <div className="relative mt-auto flex w-full items-end justify-between gap-12">
               <div className="text-right text-[13px] leading-[1.8] text-ink-mute">رقم الشهادة: <span dir="ltr">{refId.replace("HSV-", "HSV-C-")}</span><br />التاريخ: {greg(d.date)} · {hijri(d.date)}</div>
-              <div className="flex flex-col items-center gap-1"><span className="font-display text-[26px]">وقف خُرّم سلطان</span><span className="h-px w-[180px] bg-navy" /><span className="text-[13px] text-ink-mute">إدارة الوقف</span></div>
+              <div className="flex flex-col items-center gap-1"><span className="font-display text-[26px]">وقف حُرّم سلطان</span><span className="h-px w-[180px] bg-navy" /><span className="text-[13px] text-ink-mute">إدارة الوقف</span></div>
               <Qr value={refId} size={84} />
             </div>
           </div>

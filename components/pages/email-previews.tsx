@@ -47,7 +47,7 @@ export function EmailPreviews() {
           <iframe title={t.name} srcDoc={html} className={cn("mx-auto h-[1000px] rounded-3xl border border-ivory-line bg-[#EEE9DF] transition-all", mobile ? "w-[390px]" : "w-full max-w-[640px]")} />
         ) : (
           <div className="mx-auto w-full max-w-[390px] overflow-hidden rounded-3xl bg-[#ECE5DD]">
-            <div className="flex items-center gap-2.5 bg-navy p-3.5 text-white"><span className="grid h-10 w-10 place-items-center rounded-full bg-white"><Image src={MARK} alt="" width={30} height={30} className="h-[30px] w-auto" /></span><span><b>وقف خُرّم سلطان</b><div className="text-xs text-navy-soft">حساب أعمال موثّق</div></span></div>
+            <div className="flex items-center gap-2.5 bg-navy p-3.5 text-white"><span className="grid h-10 w-10 place-items-center rounded-full bg-white"><Image src={MARK} alt="" width={30} height={30} className="h-[30px] w-auto" /></span><span><b>وقف حُرّم سلطان</b><div className="text-xs text-navy-soft">حساب أعمال موثّق</div></span></div>
             <div className="flex min-h-[320px] flex-col gap-2 p-3.5">
               <span className="self-center rounded-lg bg-[#E1F2FB] px-2.5 py-1 text-xs text-[#555]">اليوم</span>
               <div className="max-w-[86%] self-start whitespace-pre-line rounded-[10px] rounded-tr-none bg-white px-3 py-2 text-[15px] leading-relaxed shadow-sm">
