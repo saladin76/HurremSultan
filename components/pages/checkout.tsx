@@ -36,8 +36,8 @@ export function Checkout() {
   const [remind, setRemind] = useState(true);
   const [done, setDone] = useState<{ ref: string; total: number; items: CartItem[]; receipts: number } | null>(null);
   const [copied, setCopied] = useState(false);
-  useEffect(() => setMounted(true), []);
-  useEffect(() => window.scrollTo({ top: 0, behavior: "smooth" }), [step]);
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);
 
   const sub = cartTotal(items);
   const nonZakat = items.filter((i) => !i.kind?.includes("زكاة")).reduce((s, i) => s + lineTotal(i), 0);

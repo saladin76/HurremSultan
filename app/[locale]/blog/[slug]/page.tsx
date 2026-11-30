@@ -26,9 +26,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   if (!post) notFound();
   const isBlog = post.kind === "blog";
   const paragraphs = post.body ?? [post.excerpt];
-  const more = isBlog ? BLOG.filter((b) => b.slug !== post.slug) : [];
   const women = post.tag === "نساء ملهمات";
-
+  const more = isBlog ? BLOG.filter((b) => b.slug !== post.slug && (!women || b.tag === post.tag)) : [];
   return (
     <ArabicOnly>
       <ArticleReader

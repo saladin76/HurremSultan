@@ -21,7 +21,7 @@ const hijri = (d: Date) => new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: 
 function useDoc(ref: string) {
   const last = useLastDonation((s) => s.last);
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => { setMounted(true); }, []);
   return useMemo(() => {
     const real = mounted && last && last.ref === ref;
     const date = real ? new Date(last!.date) : new Date();
