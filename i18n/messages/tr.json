@@ -1,0 +1,45 @@
+{
+  "meta": { "title": "Hürrem Sultan Vakfı — İnsanlığa Rahmet", "description": "Hürrem Sultan Vakfı ve Nisa el-İhsan girişimi: zekât, sadaka, vakıf ve Filistin, Yemen, Sudan ve Afrika’da insani projeler." },
+  "brand": { "name": "Hürrem Sultan Vakfı", "tagline": "İnsanlığa Rahmet", "nisa": "Nisa el-İhsan" },
+  "nav": { "about": "Hakkımızda", "projects": "Projeler", "waqf": "Vakıf", "zakat": "Zekât", "hisanad": "#OnunDayanağı", "news": "Faaliyetler", "involved": "Destek ol", "donate": "Bağış yap", "account": "Hesabım", "cart": "Sepet", "menu": "Menü", "search": "Ara", "close": "Kapat" },
+  "footer": {
+    "about": "İnsanlığa rahmet. Vakıf ruhuyla kalıcı insani çalışma.",
+    "colFoundation": "Vakıf", "colGiving": "Bağış", "colContact": "İletişim",
+    "vision": "Vizyon ve misyon", "banks": "Banka hesapları", "rights": "Bağışçı hakları", "contact": "Bize ulaşın", "gift": "Hediye bağış", "qurbani": "Kurban", "privacy": "Gizlilik politikası",
+    "whatsapp": "WhatsApp",
+    "legal": "Türkiye Cumhuriyeti kanunlarına tabi, Vakıflar Genel Müdürlüğü denetiminde · Merkezi Sicil No. 7071 · Resmî Gazete 16.10.2022 Sayı 31985"
+  },
+  "common": { "donate": "Bağışla", "donateNow": "Bağış yap", "addToCart": "Sepete ekle", "learnMore": "Detaylar", "otherAmount": "Başka tutar", "once": "Tek sefer", "monthly": "Aylık", "of": "/", "raised": "toplandı", "allProjects": "Tüm projeler", "allNews": "Tüm haberler", "arabicOnly": "Bu sayfa şimdilik Arapça olarak sunulmaktadır." },
+  "home": {
+    "trust": ["Güvenli 3D ödeme", "Anında e-posta makbuzu", "Zekât ve sadaka tek yerde", "Düzenli faaliyet raporları"],
+    "quick": "Hızlı bağış", "quickSub": "tek adımda", "project": "Proje", "giveWith": "{amount} bağışla", "giveWithMonthly": "Aylık {amount} bağışla",
+    "funds": ["En çok ihtiyaç olan yere", "Yemen Yardım Fonu", "Su", "Gazze Yetim Kefaleti", "Zekât"],
+    "slides": [
+      { "tag": "#OnunDayanağı · Sudan", "title": "Sudan’da bir anneye ulaşan gıda kolisi", "text": "Sudan’da milyonlar gıdadan, temiz sudan ve barınaktan yoksun. Payınız, bir kadının ayakta tuttuğu bir eve ulaşır." },
+      { "tag": "Yemen", "title": "Yemenli göçmenlere destek olun", "text": "Süren göç karşısında Yemen Yardım Fonu ile ailelere el uzatın." },
+      { "tag": "Zekât", "title": "Zekâtınızı şimdi verin", "text": "Zekât malınızı arındırır, başkasına hayat olur; Filistin ve ötesine ulaşır." },
+      { "tag": "Sadaka-i câriye", "title": "Bir kuyu, bir köyü yaşatır", "text": "Afrika’da kuyular: temiz su ve kesintisiz sevap." }
+    ],
+    "featuredKicker": "— Hedefine yaklaştı", "featuredTitle": "Kur’an Dağıtımı: Gönülleri Aydınlat", "featuredText": "Hedefimiz, her biri 5$ olan iki bin mushaf. Allah’ın Kitabı’nı bekleyenlere ulaştırın.", "featuredImpact": "{amount} ile {count} mushaf",
+    "campaigns": "Desteğinizi bekleyen kampanyalar",
+    "hisanadText": "Hürrem Sultan Vakfı’nın Nisa el-İhsan girişimi: anne, dul, yetim kız ve gelinlerin yanındayız — çünkü desteklenen bir kadın koca bir evi ayakta tutar.",
+    "hisanadChips": ["Bir Kadın, Bir Gelecek", "Çeyiz desteği", "Dul anneler ve çocukları"], "hisanadCta": "Dayanağı ol", "hisanadMore": "Girişimi tanı",
+    "doors": [
+      { "title": "Kırkta bir", "text": "Zekâtınızı hesaplayın, nereye gideceğini siz seçin." },
+      { "title": "Vakıf eskimez", "text": "Vakfınızı ve kitabesini tasarlayın." },
+      { "title": "#OnunDayanağı", "text": "Bir evi ayakta tutan kadının dayanağı olun." }
+    ],
+    "impactTitle": "Rakamlarla etkimiz", "impactSub": "Rakamlar yönetim panelinden güncellenir.",
+    "impact": ["ulaşılan kişi", "açılan su kuyusu", "inşa ya da onarılan cami", "ülke"],
+    "zakatTitle": "Zekâtınızı hesaplayın", "zakatSub": "Varlıklarınızı girin, %2,5 zekâtınızı anında hesaplayalım.", "cash": "Nakit ve birikim ($)", "gold": "Altın ve gümüş değeri ($)", "yourZakat": "Zekâtınız", "payZakat": "Zekâtını ver", "nisab": "Nisap 85 gram altın esas alınarak hesaplanır.",
+    "whereTitle": "Nerelerde çalışıyoruz", "countries": ["Filistin", "Yemen", "Sudan", "Suriye", "Bosna", "Togo", "Benin", "Türkiye"],
+    "fieldTitle": "Sahadan",
+    "faqTitle": "Sık sorulan sorular",
+    "faqs": [
+      { "q": "Bağışım için makbuz alır mıyım?", "a": "Evet, nakdi ya da ayni her bağıştan sonra anında e-posta makbuzu gönderilir." },
+      { "q": "Türkiye dışında çalışıyor musunuz?", "a": "Evet — Filistin, Yemen, Sudan, Suriye, Bosna ve Afrika’da." },
+      { "q": "Hangi bağışları kabul ediyorsunuz?", "a": "Zekât, sadaka, kefalet, kurban, vakıf ve ayni bağışlar." },
+      { "q": "Nisa el-İhsan nedir?", "a": "Vakfın kadına odaklanan girişimi: anne, dul, yetim kız ve gelinler için güçlendirme, barınma ve kefalet." }
+    ]
+  }
+}

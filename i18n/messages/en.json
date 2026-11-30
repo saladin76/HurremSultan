@@ -1,0 +1,45 @@
+{
+  "meta": { "title": "Hürrem Sultan Foundation — Mercy for Humanity", "description": "Hürrem Sultan Foundation and the Nisa al-Ihsan initiative: zakat, sadaqah, waqf and humanitarian projects in Palestine, Yemen, Sudan and Africa." },
+  "brand": { "name": "Hürrem Sultan Foundation", "tagline": "Mercy for Humanity", "nisa": "Nisa al-Ihsan" },
+  "nav": { "about": "About", "projects": "Projects", "waqf": "Waqf", "zakat": "Zakat", "hisanad": "#SheIsTheSupport", "news": "Activities", "involved": "Get involved", "donate": "Donate now", "account": "My account", "cart": "Cart", "menu": "Menu", "search": "Search", "close": "Close" },
+  "footer": {
+    "about": "Mercy for humanity. Lasting humanitarian work in the spirit of waqf.",
+    "colFoundation": "Foundation", "colGiving": "Giving", "colContact": "Contact",
+    "vision": "Vision & mission", "banks": "Bank accounts", "rights": "Donor rights", "contact": "Contact us", "gift": "Give a gift", "qurbani": "Qurbani", "privacy": "Privacy policy",
+    "whatsapp": "WhatsApp",
+    "legal": "Operating under the laws of the Republic of Türkiye, supervised by the General Directorate of Foundations · Central Registry No. 7071 · Official Gazette 16.10.2022 No. 31985"
+  },
+  "common": { "donate": "Donate", "donateNow": "Donate now", "addToCart": "Add to cart", "learnMore": "Learn more", "otherAmount": "Other amount", "once": "One-time", "monthly": "Monthly", "of": "of", "raised": "raised", "allProjects": "All projects", "allNews": "All news", "arabicOnly": "This page is currently available in Arabic." },
+  "home": {
+    "trust": ["Secure 3D payment", "Instant email receipt", "Zakat and sadaqah in one place", "Regular reports on our work"],
+    "quick": "Quick donation", "quickSub": "in one step", "project": "Project", "giveWith": "Give {amount}", "giveWithMonthly": "Give {amount} monthly",
+    "funds": ["Where it’s needed most", "Yemen Relief Fund", "Water", "Gaza Orphan Sponsorship", "Zakat"],
+    "slides": [
+      { "tag": "#SheIsTheSupport · Sudan", "title": "A food basket for a mother in Sudan", "text": "Millions in Sudan lack food, clean water and shelter. Your share reaches a home a woman holds together." },
+      { "tag": "Yemen", "title": "Stand with Yemen’s displaced", "text": "As displacement continues, support families through the Yemen Relief Fund." },
+      { "tag": "Zakat", "title": "Pay your zakat now", "text": "Zakat purifies your wealth and gives life to others, in Palestine and beyond." },
+      { "tag": "Sadaqah jariyah", "title": "One well brings a village to life", "text": "Wells in Africa: clean water and a reward that never ends." }
+    ],
+    "featuredKicker": "— Close to its goal", "featuredTitle": "Quran Distribution: Light Up Hearts", "featuredText": "Our goal is 2,000 copies at $5 each. Help bring the Book of Allah to those waiting for it.", "featuredImpact": "{amount} provides {count} copies",
+    "campaigns": "Campaigns waiting for you",
+    "hisanadText": "A Nisa al-Ihsan initiative of the Hürrem Sultan Foundation: we stand with mothers, widows, orphaned girls and brides — because a woman supported holds up a whole home.",
+    "hisanadChips": ["A Woman, A Future", "Bridal essentials", "Widowed mothers and their children"], "hisanadCta": "Be her support", "hisanadMore": "About the initiative",
+    "doors": [
+      { "title": "One in forty", "text": "Calculate your zakat and choose where it goes." },
+      { "title": "A waqf never ages", "text": "Design your endowment and its plaque." },
+      { "title": "#SheIsTheSupport", "text": "Stand with a woman who holds a home together." }
+    ],
+    "impactTitle": "Our impact in numbers", "impactSub": "Figures updated from our dashboard.",
+    "impact": ["people reached", "water wells dug", "mosques built or restored", "countries"],
+    "zakatTitle": "Calculate your zakat", "zakatSub": "Enter what you own and we’ll calculate the 2.5% due instantly.", "cash": "Cash and savings ($)", "gold": "Gold and silver value ($)", "yourZakat": "Your zakat", "payZakat": "Pay your zakat", "nisab": "Nisab is based on 85 grams of gold.",
+    "whereTitle": "Where we work", "countries": ["Palestine", "Yemen", "Sudan", "Syria", "Bosnia", "Togo", "Benin", "Türkiye"],
+    "fieldTitle": "From the field",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [
+      { "q": "Will I get a receipt?", "a": "Yes, an instant email receipt follows every donation, in cash or in kind." },
+      { "q": "Do you work outside Türkiye?", "a": "Yes — in Palestine, Yemen, Sudan, Syria, Bosnia and Africa." },
+      { "q": "What kinds of donations do you accept?", "a": "Zakat, sadaqah, sponsorships, qurbani, waqf and in-kind donations." },
+      { "q": "What is Nisa al-Ihsan?", "a": "An initiative of the foundation focused on women — mothers, widows, orphaned girls and brides — through empowerment, shelter and sponsorship." }
+    ]
+  }
+}
