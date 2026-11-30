@@ -102,7 +102,7 @@ export function QurbaniPage() {
                 <div className="absolute inset-0 flex flex-col items-center justify-center"><b className="font-display text-[44px] leading-none">{names.length}</b><span className="text-[13px] text-ink-mute">من {max}{max === 1 ? " اسم" : " أسماء"}</span></div>
               </div>
             </div>
-            <p className="text-[15px] leading-[1.8] text-ink-body">أوكّل وقف خُرّم سلطان في ذبح {ANIMALS[an][0]} {KINDS[k]} في {LANDS[ld]}، وتوزيع لحمها على المستحقين، عن: <b className="text-ink">{names.length ? names.join("، ") : "—"}</b>.</p>
+            <p className="text-[15px] leading-[1.8] text-ink-body">أوكّل وقف حُرّم سلطان في ذبح {ANIMALS[an][0]} {KINDS[k]} في {LANDS[ld]}، وتوزيع لحمها على المستحقين، عن: <b className="text-ink">{names.length ? names.join("، ") : "—"}</b>.</p>
             <div className="flex items-baseline justify-between"><span>{max === 1 ? "شاة" : "أسهم"}</span><b className="font-display text-[30px]">{formatMoney(price, "ar")} × {filled} = {formatMoney(price * filled, "ar")}</b></div>
             <button type="button" disabled={names.length === 0} onClick={() => { add({ slug: "qurbani", title: `أضحية ${KINDS[k]} · ${ANIMALS[an][0]} · ${LANDS[ld]}`, img: IMG.food, amount: price, qty: filled, kind: "أضاحي", giftTo: names.join("، ") }); router.push("/cart"); }} className="h-[58px] rounded-full bg-gold-ink text-lg font-bold text-white disabled:opacity-50">وكّلنا وادفع</button>
             <span className="text-center text-[13px] text-ink-mute">تصلك رسالة عند الذبح، ثم صور التوزيع.</span>

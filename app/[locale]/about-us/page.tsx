@@ -6,7 +6,7 @@ import { ArabicOnly } from "@/components/site/arabic-only";
 import { Faq } from "@/components/ui/accordion";
 import { IMG, NISA } from "@/lib/data/images";
 
-export const metadata: Metadata = { title: "من نحن", description: "وقف خُرّم سلطان وقفٌ تركي يُبرز دور المرأة في العمل الإنساني، ويبني قدراتها، ويُحيي ثقافة الوقف النسائي." };
+export const metadata: Metadata = { title: "من نحن", description: "وقف حُرّم سلطان وقفٌ تركي يُبرز دور المرأة في العمل الإنساني، ويبني قدراتها، ويُحيي ثقافة الوقف النسائي." };
 
 const GOALS = ["زيادة مشاركة المرأة في العمل الاجتماعي الخيري", "إعداد قيادات نسائية بارزة في العمل الإنساني وإبرازها", "بناء شراكات استراتيجية بكل أنواعها", "تنفيذ مشاريع إنسانية تقودها نساء", "إشراك المرأة في برامج المشاريع والمساعدات الاجتماعية", "نشر ثقافة الوقف النسائي"];
 const RIGHTS: [string, string][] = [
@@ -29,9 +29,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="flex flex-col gap-4">
             <span className="font-bold text-pink-deep">من نحن · رحمة للإنسانية</span>
             <h1 className="text-[clamp(46px,6.5vw,88px)] font-extrabold leading-[.98]">نُعيد للمرأة<br /><span className="text-pink">مكانها</span> في العطاء</h1>
-            <p className="max-w-[560px] text-[clamp(16px,1.5vw,19px)] leading-[1.85] text-pink-ink">وقف خُرّم سلطان وقفٌ تركي يُبرز دور المرأة في العمل الإنساني، ويبني قدراتها، ويُحيي ثقافة الوقف النسائي التي تركتها لنا نساءٌ سبقننا بالخير.</p>
+            <p className="max-w-[560px] text-[clamp(16px,1.5vw,19px)] leading-[1.85] text-pink-ink">وقف حُرّم سلطان وقفٌ تركي يُبرز دور المرأة في العمل الإنساني، ويبني قدراتها، ويُحيي ثقافة الوقف النسائي التي تركتها لنا نساءٌ سبقننا بالخير.</p>
             <div className="flex flex-wrap gap-2.5">
-              <a href="https://youtu.be/6S6Yjo4rDTs" target="_blank" rel="noreferrer" className="flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 font-bold text-pink-deep"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C764A6" aria-hidden><path d="M7 5v14l12-7z" /></svg>من هي خُرّم سلطان؟</a>
+              <a href="https://youtu.be/6S6Yjo4rDTs" target="_blank" rel="noreferrer" className="flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 font-bold text-pink-deep"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C764A6" aria-hidden><path d="M7 5v14l12-7z" /></svg>من هي حُرّم سلطان؟</a>
               <Link href="/projects" className="rounded-full bg-pink px-6 py-3.5 font-bold text-white">مشاريعنا</Link>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <section className="section container">
         <div className="grid grid-cols-1 items-center gap-6 rounded-[32px] bg-green-mint p-6 md:grid-cols-[1.3fr_1fr] md:p-12">
-          <div className="flex flex-col gap-3"><span className="font-bold text-green">قدوتنا</span><h2 className="text-[clamp(30px,3.6vw,44px)] font-bold leading-[1.1]">من خديجة.. إلى خُرّم سلطان</h2><p className="leading-[1.85] text-ink-body">قدوتنا الأولى أم المؤمنين خديجة بنت خويلد رضي الله عنها، التي آزرت النبي ﷺ وبذلت مالها ونفسها في نصرة المظلومين، وتبعتها أم المؤمنين عائشة رضي الله عنها، ونساءٌ كثيرات بعدهن. ومن هذا الأثر استلهمنا اسم خُرّم سلطان وأوقافها.</p></div>
+          <div className="flex flex-col gap-3"><span className="font-bold text-green">قدوتنا</span><h2 className="text-[clamp(30px,3.6vw,44px)] font-bold leading-[1.1]">من خديجة.. إلى حُرّم سلطان</h2><p className="leading-[1.85] text-ink-body">قدوتنا الأولى أم المؤمنين خديجة بنت خويلد رضي الله عنها، التي آزرت النبي ﷺ وبذلت مالها ونفسها في نصرة المظلومين، وتبعتها أم المؤمنين عائشة رضي الله عنها، ونساءٌ كثيرات بعدهن. ومن هذا الأثر استلهمنا اسم حُرّم سلطان وأوقافها.</p></div>
           <Link href="/waqf" className="flex items-center gap-4 rounded-3xl bg-white p-6"><b className="font-display text-[clamp(48px,6vw,72px)] leading-none text-gold">1552</b><span className="flex flex-col gap-1"><b className="font-display text-[22px]">تكية خاصكي سلطان في القدس</b><span className="text-sm text-ink-mute">وقفٌ يُطعم الفقراء منذ خمسة قرون · قصة اسمنا ←</span></span></Link>
         </div>
       </section>
@@ -105,7 +105,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <section className="section container grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="flex flex-col gap-2.5 rounded-3xl border-2 border-gold-soft bg-white p-6 md:p-7"><span className="text-sm font-bold text-gold-ink">التسجيل الرسمي</span><b className="font-display text-[52px] leading-none">7071</b><span className="text-[15px] leading-[1.75] text-ink-body">رقم السجل المركزي لدى المديرية العامة للأوقاف في تركيا. أُعلن في الجريدة الرسمية بتاريخ 16.10.2022، العدد 31985.</span></div>
-        <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-green">الوثائق</span><b className="font-display text-[26px]">كتالوج وقف خُرّم سلطان</b><span className="text-[15px] text-ink-body">تعريف بالوقف ومشاريعه.</span><a href="https://hurremsultanvakfi.org" target="_blank" rel="noreferrer" className="mt-auto self-start rounded-full bg-green px-5 py-2.5 font-bold text-white">عرض الكتالوج</a></div>
+        <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-green">الوثائق</span><b className="font-display text-[26px]">كتالوج وقف حُرّم سلطان</b><span className="text-[15px] text-ink-body">تعريف بالوقف ومشاريعه.</span><a href="https://hurremsultanvakfi.org" target="_blank" rel="noreferrer" className="mt-auto self-start rounded-full bg-green px-5 py-2.5 font-bold text-white">عرض الكتالوج</a></div>
         <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-blue">الشفافية</span><b className="font-display text-[26px]">حساباتنا وتقاريرنا</b><span className="text-[15px] text-ink-body">الحسابات البنكية الرسمية، وتقارير الأنشطة والأثر.</span><div className="mt-auto flex flex-wrap gap-2"><Link href="/bank-accounts" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">الحسابات البنكية</Link><Link href="/news?tab=reports" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">التقارير</Link></div></div>
       </section>
     </ArabicOnly>

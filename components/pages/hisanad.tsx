@@ -43,7 +43,7 @@ export function HiSanadPage() {
         </svg>
         <div className="container relative grid grid-cols-1 items-center gap-10 pb-16 pt-10 md:pb-[88px] md:pt-[72px] lg:grid-cols-[1.05fr_1fr]">
           <div className="flex flex-col gap-5">
-            <span className="flex items-center gap-2.5 font-bold text-pink-deep"><Image src={NISA} alt="" width={44} height={44} className="h-11 w-auto" />حملة نساء الإحسان · وقف خُرّم سلطان</span>
+            <span className="flex items-center gap-2.5 font-bold text-pink-deep"><Image src={NISA} alt="" width={44} height={44} className="h-11 w-auto" />حملة نساء الإحسان · وقف حُرّم سلطان</span>
             <h1 className="text-[clamp(76px,10vw,120px)] font-extrabold leading-[.9] text-pink">هي<br /><span className="text-ink">السند</span></h1>
             <p className="font-display text-[clamp(24px,2.6vw,32px)] leading-[1.3]">حين تفقد المرأة بيتها،<br />تفقد أكثر من أربعة جدران.</p>
             <p className="max-w-[520px] text-lg leading-[1.8] text-pink-ink">نازحةٌ تبحث عن سقف، وأرملةٌ تعيل أطفالها، وعروسٌ تبدأ بيتها، وأمٌّ لأيتام. هي التي تسند بيتًا كاملًا.. فكن سندها.</p>
@@ -126,7 +126,7 @@ export function HiSanadPage() {
           <svg aria-hidden viewBox="0 0 1200 300" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-40 w-full"><path d="M0 240 C 300 120, 700 300, 1200 160" fill="none" stroke="#C764A6" strokeOpacity=".4" strokeWidth="2.5" /></svg>
           <div className="relative"><span className="font-bold text-gold-soft">نساء صنعن الأثر</span><h2 className="mt-1.5 text-[clamp(32px,3.8vw,46px)] font-bold">هي السند.. منذ قرون</h2></div>
           <div className="relative grid grid-cols-1 gap-[18px] md:grid-cols-3">
-            {[["859", "فاطمة الفهرية", "بنت بميراثها جامع القرويين في فاس، فصار منارة علم بقيت بعدها قرونًا.", "/blog/fatima-al-fihri", "اقرأ في المدونة ←"], ["1552", "خُرّم سلطان", "أوقفت تكية تُطعم فقراء القدس قرب المسجد الأقصى، وما زالت تعمل حتى اليوم.", "/waqf", "قصة وقفنا ←"], ["1923", "رحمة اليونسية", "أسست «دينية بوتري» لتعليم الفتيات في إندونيسيا، وغيّرت تعليمهن الشرعي.", "/blog/rahmah-el-yunusiyah", "اقرأ في المدونة ←"]].map((x) => (
+            {[["859", "فاطمة الفهرية", "بنت بميراثها جامع القرويين في فاس، فصار منارة علم بقيت بعدها قرونًا.", "/blog/fatima-al-fihri", "اقرأ في المدونة ←"], ["1552", "حُرّم سلطان", "أوقفت تكية تُطعم فقراء القدس قرب المسجد الأقصى، وما زالت تعمل حتى اليوم.", "/waqf", "قصة وقفنا ←"], ["1923", "رحمة اليونسية", "أسست «دينية بوتري» لتعليم الفتيات في إندونيسيا، وغيّرت تعليمهن الشرعي.", "/blog/rahmah-el-yunusiyah", "اقرأ في المدونة ←"]].map((x) => (
               <Link key={x[0]} href={x[3]} className="flex flex-col gap-2.5 rounded-3xl border border-white/15 bg-white/[.07] p-6 hover:bg-white/10">
                 <b className="font-display text-[56px] leading-none text-gold-soft">{x[0]}</b><b className="font-display text-2xl">{x[1]}</b>
                 <span className="text-[15px] leading-[1.75] text-navy-soft">{x[2]}</span><span className="mt-auto text-sm text-pink-blush">{x[4]}</span>

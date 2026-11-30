@@ -45,7 +45,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
             <h1 className="mt-3.5 text-[clamp(34px,4.8vw,58px)] font-extrabold leading-[1.12]">{post.title}</h1>
           </>
         }
-        byline={<div className="flex items-center gap-2.5"><Image src={MARK} alt="" width={40} height={40} className="h-10 w-auto" /><span className="text-sm"><b>وقف خُرّم سلطان</b><br /><span className="text-ink-mute">فريق المحتوى</span></span></div>}
+        byline={<div className="flex items-center gap-2.5"><Image src={MARK} alt="" width={40} height={40} className="h-10 w-auto" /><span className="text-sm"><b>وقف حُرّم سلطان</b><br /><span className="text-ink-mute">فريق المحتوى</span></span></div>}
         media={
           <div className="mx-auto mt-7 max-w-[1100px] px-3.5 md:px-6">
             <div className="relative overflow-hidden rounded-[28px]">
@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
             {more.map((b) => (
               <Link key={b.slug} href={`/blog/${b.slug}`} className="flex items-center gap-4 rounded-[22px] bg-white p-6"><b className="font-display text-5xl leading-none" style={{ color: TONE[b.tone ?? "green"] }}>{b.big}</b><span><b className="font-display text-xl">{b.title.split(":")[0]}</b><div className="text-[13px] text-ink-mute">{b.date}</div></span></Link>
             ))}
-            <Link href="/waqf" className="flex items-center gap-4 rounded-[22px] bg-white p-6"><b className="font-display text-5xl leading-none text-gold">1552</b><span><b className="font-display text-xl">خُرّم سلطان وتكية القدس</b><div className="text-[13px] text-ink-mute">قصة اسمنا</div></span></Link>
+            <Link href="/waqf" className="flex items-center gap-4 rounded-[22px] bg-white p-6"><b className="font-display text-5xl leading-none text-gold">1552</b><span><b className="font-display text-xl">حُرّم سلطان وتكية القدس</b><div className="text-[13px] text-ink-mute">قصة اسمنا</div></span></Link>
           </div>
         </section>
       )}

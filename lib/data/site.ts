@@ -1,6 +1,6 @@
 /** Organisation facts taken from the current hurremsultanvakfi.org. */
 export const ORG = {
-  name: "وقف خُرّم سلطان",
+  name: "وقف حُرّم سلطان",
   legalName: "Hürrem Sultan Vakfı",
   accountHolder: "Hürrem Sultan Yardımlaşma Ve Dayanışma Vakfı",
   registry: "7071",
