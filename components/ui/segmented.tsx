@@ -15,7 +15,7 @@ export function Segmented<T extends string | number>({
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "flex-1 rounded-full px-4 transition",
+            "flex-1 whitespace-nowrap rounded-full px-4 transition",
             size === "sm" ? "h-9 text-[13px]" : "h-[42px] text-sm",
             o.value === value ? "bg-white font-bold text-ink shadow-[0_1px_4px_rgba(0,0,0,.08)]" : "text-ink-mute",
           )}
