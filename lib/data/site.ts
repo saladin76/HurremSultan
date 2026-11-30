@@ -2,6 +2,7 @@
 export const ORG = {
   name: "وقف خُرّم سلطان",
   legalName: "Hürrem Sultan Vakfı",
+  accountHolder: "Hürrem Sultan Yardımlaşma Ve Dayanışma Vakfı",
   registry: "7071",
   gazette: "16.10.2022 · العدد 31985",
   address: "Topkapı Mah. Pazar Tekkesi Sk. No:17, 34093 Fatih / İstanbul",
@@ -34,3 +35,19 @@ export const BANKS: { bank: string; swift?: string; accounts: BankAccount[] }[] 
     { bank: "Albaraka Türk", currency: "TL", iban: "TR54 0020 3000 0948 1481 0000 05" },
   ] },
 ];
+
+/**
+ * Nisab in USD (85 g of gold). Demo value: the real figure should be refreshed daily
+ * from a gold-price feed once the backend exists.
+ */
+export const NISAB_USD = 8000;
+
+/**
+ * Qurbani season settings. Placeholders until the foundation publishes the 1448 season:
+ * Eid al-Adha 1448 is expected around 16 May 2027 (subject to moon sighting).
+ */
+export const QURBANI = {
+  eid: "2027-05-16T06:00:00+03:00",
+  deadline: "قبل يوم عرفة بثلاثة أيام",
+  prices: { cowShare: 150, sheep: 250 },
+};

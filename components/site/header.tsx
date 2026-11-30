@@ -49,7 +49,7 @@ export function Header() {
           </button>
           <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none">
             <Image src={MARK} alt="" width={50} height={50} className="h-9 w-auto lg:h-[50px]" priority />
-            <span className="truncate font-display text-[17px] font-extrabold text-green lg:text-[23px]">{t("brand.name")}</span>
+            <span className="truncate font-display text-[15px] font-extrabold text-green sm:text-[17px] lg:text-[23px]">{t("brand.name")}</span>
           </Link>
           <Image src={NISA} alt={t("brand.nisa")} width={50} height={50} className="h-9 w-auto lg:h-[50px]" />
           <nav className="hidden flex-1 flex-wrap gap-x-5 gap-y-1 text-base lg:flex">

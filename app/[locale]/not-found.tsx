@@ -8,13 +8,9 @@ export default function NotFound() {
     <div dir="rtl" lang="ar">
       <section className="container pt-10 md:pt-16">
         <div className="relative overflow-hidden rounded-[32px] bg-white p-7 text-center shadow-card md:p-14">
-          <svg aria-hidden viewBox="0 0 600 220" className="mx-auto h-[150px] w-full max-w-[520px] md:h-[200px]">
-            <circle cx="300" cy="110" r="96" fill="none" stroke="#E3F2EF" strokeWidth="18" />
-            <path d="M204 110a96 96 0 0 1 150-79" fill="none" stroke="#C764A6" strokeWidth="18" strokeLinecap="round" />
-            <text x="300" y="138" textAnchor="middle" fontFamily="Zain" fontWeight="800" fontSize="84" fill="#173E48">404</text>
-          </svg>
-          <h1 className="mt-4 text-[clamp(32px,4.4vw,52px)] font-extrabold">الطريق انقطع هنا.. لكن الخير لا ينقطع</h1>
-          <p className="mx-auto mt-3 max-w-xl text-[17px] leading-[1.8] text-ink-body">الصفحة التي تبحث عنها غير موجودة أو نُقلت. ابحث عمّا تريد، أو اختر من هذه الأبواب.</p>
+          <div className="relative flex justify-center"><b className="font-display text-[clamp(140px,22vw,260px)] font-extrabold leading-none text-green-mint">404</b><img src="/images/logo-nisa.png" alt="" className="absolute left-1/2 top-1/2 h-[clamp(70px,10vw,120px)] -translate-x-1/2 -translate-y-1/2" /></div>
+          <h1 className="mt-2 text-[clamp(36px,4.6vw,60px)] font-extrabold leading-[1.1]">ضلّت هذه الصفحة طريقها<br /><span className="text-green">والخير لا يضلّ</span></h1>
+          <p className="mx-auto mt-3 max-w-xl text-[17px] leading-[1.8] text-ink-body">ربما نُقلت أو انتهت حملتها. ابحث عمّا تريد، أو جرّب أحد هذه الطرق:</p>
           <form action="/ar/search" className="mx-auto mt-6 flex max-w-lg gap-2 rounded-full bg-ivory p-1.5">
             <input name="q" aria-label="ابحث في الموقع" placeholder="ابحث: زكاة، بئر، أيتام…" className="h-12 min-w-0 flex-1 bg-transparent px-4 outline-none" />
             <button className="rounded-full bg-green px-6 font-bold text-white">ابحث</button>

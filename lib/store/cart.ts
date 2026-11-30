@@ -13,6 +13,7 @@ export type CartItem = {
   /** زكاة / صدقة / وقف / كفالة … */
   kind?: string;
   giftTo?: string;
+  qty?: number;
 };
 
 type CartState = {
@@ -20,6 +21,7 @@ type CartState = {
   add: (item: Omit<CartItem, "id">) => void;
   remove: (id: string) => void;
   setAmount: (id: string, amount: number) => void;
+  setQty: (id: string, qty: number) => void;
   clear: () => void;
 };
 
@@ -35,10 +37,18 @@ export const useCart = create<CartState>()(
         }),
       remove: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
       setAmount: (id, amount) => set((s) => ({ items: s.items.map((i) => (i.id === id ? { ...i, amount: Math.max(1, amount) } : i)) })),
+      setQty: (id, qty) => set((s) => ({ items: s.items.map((i) => (i.id === id ? { ...i, qty } : i)) })),
       clear: () => set({ items: [] }),
     }),
     { name: "hsv-cart" },
   ),
 );
 
-export const cartTotal = (items: CartItem[]) => items.reduce((n, i) => n + i.amount, 0);
+export const lineTotal = (i: CartItem) => i.amount * (i.qty ?? 1);
+export const cartTotal = (items: CartItem[]) => items.reduce((n, i) => n + lineTotal(i), 0);
+
+export type LastDonation = { ref: string; name: string; total: number; items: CartItem[]; date: string; method: string };
+
+export const useLastDonation = create<{ last?: LastDonation; set: (d: LastDonation) => void }>()(
+  persist((set) => ({ last: undefined, set: (d) => set({ last: d }) }), { name: "hsv-last" }),
+);
