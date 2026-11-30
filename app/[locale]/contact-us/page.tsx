@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BANKS_LOCALE } from "@/lib/locales";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArabicOnly } from "@/components/site/arabic-only";
@@ -10,7 +11,8 @@ export const metadata: Metadata = { title: "تواصل معنا", description: "
 const MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Topkapı Mah. Pazar Tekkesi Sk. No:17 Fatih İstanbul");
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-  setRequestLocale((await params).locale);
+  const { locale } = await params;
+  setRequestLocale(locale);
   const ch = "flex flex-col gap-1.5 rounded-[22px] bg-white p-5";
   return (
     <ArabicOnly>
@@ -54,7 +56,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <h2 className="mb-[18px] text-[clamp(28px,3.4vw,40px)] font-bold">قبل أن تكتب</h2>
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
           <div className="rounded-[20px] bg-white p-5"><b className="font-display text-xl">أين إيصالي؟</b><p className="mt-1.5 text-[15px] leading-[1.7] text-ink-body">يصلك فورًا بالبريد، وتجده في <Link href="/account" className="font-bold text-green">حسابك</Link>.</p></div>
-          <div className="rounded-[20px] bg-white p-5"><b className="font-display text-xl">حوّلت بنكيًا</b><p className="mt-1.5 text-[15px] leading-[1.7] text-ink-body">أرسل صورة التحويل على واتساب. <Link href="/bank-accounts" className="font-bold text-green">الحسابات</Link></p></div>
+          <div className="rounded-[20px] bg-white p-5"><b className="font-display text-xl">حوّلت بنكيًا</b><p className="mt-1.5 text-[15px] leading-[1.7] text-ink-body">أرسل صورة التحويل على واتساب.{locale === BANKS_LOCALE && <> <Link href="/bank-accounts" className="font-bold text-green">الحسابات</Link></>}</p></div>
           <div className="rounded-[20px] bg-white p-5"><b className="font-display text-xl">سؤال عن الزكاة</b><p className="mt-1.5 text-[15px] leading-[1.7] text-ink-body">اقرأ <Link href="/zakat" className="font-bold text-green">أسئلة الزكاة</Link> أو راسلنا.</p></div>
         </div>
       </section>

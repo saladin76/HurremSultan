@@ -66,7 +66,7 @@ export function ProjectsBrowser({ initialQuery = "", initialCat = "الكل" }: 
                 <span className="flex min-w-0 flex-[1_1_200px] flex-col gap-0.5"><b className="font-display text-[19px]">{p.title}</b><span className="text-xs text-ink-mute">{p.category} · {p.where}</span></span>
                 <span className="w-[120px] text-[13px] text-ink-mute">{p.goal ? `${pctOf(p)}% من الهدف` : p.note}</span>
                 {p.goal && <span className="hidden text-[13px] text-ink-mute md:inline">{formatMoney(p.raised ?? 0, "ar")}</span>}
-                <Link href={`/project/${p.slug}`} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white">تبرّع</Link>
+                <Link href={`/${p.slug}`} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white">تبرّع</Link>
               </div>
             ))}
           </div>

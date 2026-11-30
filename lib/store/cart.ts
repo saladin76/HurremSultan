@@ -9,7 +9,8 @@ export type CartItem = {
   title: string;
   img: string;
   amount: number;
-  monthly?: boolean;
+  /** تذكير شهري اختياري — لا خصم تلقائي (الخصم الشهري غير متاح من البنك). */
+  remind?: boolean;
   /** زكاة / صدقة / وقف / كفالة … */
   kind?: string;
   giftTo?: string;
@@ -31,7 +32,7 @@ export const useCart = create<CartState>()(
       items: [],
       add: (item) =>
         set((s) => {
-          const same = s.items.find((i) => i.slug === item.slug && !!i.monthly === !!item.monthly && i.giftTo === item.giftTo);
+          const same = s.items.find((i) => i.slug === item.slug && !!i.remind === !!item.remind && i.giftTo === item.giftTo);
           if (same) return { items: s.items.map((i) => (i === same ? { ...i, amount: i.amount + item.amount } : i)) };
           return { items: [...s.items, { ...item, id: `${item.slug}-${Date.now().toString(36)}` }] };
         }),
@@ -40,7 +41,15 @@ export const useCart = create<CartState>()(
       setQty: (id, qty) => set((s) => ({ items: s.items.map((i) => (i.id === id ? { ...i, qty } : i)) })),
       clear: () => set({ items: [] }),
     }),
-    { name: "hsv-cart" },
+    {
+      name: "hsv-cart",
+      version: 2,
+      // v1 stored a «monthly» flag (automatic charge). It is now a reminder only.
+      migrate: (state) => {
+        const s = state as { items?: (CartItem & { monthly?: boolean })[] };
+        return { items: (s.items ?? []).map(({ monthly, ...i }) => ({ ...i, remind: i.remind ?? monthly })) } as CartState;
+      },
+    },
   ),
 );
 

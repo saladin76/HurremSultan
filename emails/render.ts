@@ -2,7 +2,7 @@ import type { EmailTemplate } from "./templates";
 
 /**
  * Renders a template to e-mail-client-safe HTML: tables, inline styles, no web fonts
- * required (Zain/Thmanyah are requested, with Tahoma/Arial fallbacks that every client has).
+ * required (Thmanyah Serif Display is requested, with Tahoma/Arial fallbacks that every client has).
  */
 const SITE = "https://hurremsultanvakfi.org";
 const TINT: Record<string, string> = { "#00745A": "#E3F2EF", "#C764A6": "#F6E6F0", "#215292": "#EEF2F9", "#C9A227": "#FBF7EA", "#173E48": "#EEF1F2", "#18787f": "#E4F1F2", "#a3402b": "#FBEDEA" };
@@ -15,8 +15,8 @@ export function fill(text: string, vars: Record<string, string> = {}) {
 export function renderEmail(t: EmailTemplate, vars: Record<string, string> = {}, opts: { baseUrl?: string } = {}) {
   const base = opts.baseUrl ?? SITE;
   const f = (s: string) => esc(fill(s, vars));
-  const font = "Thmanyah,'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif";
-  const head = "Zain,Thmanyah,Tahoma,Arial,sans-serif";
+  const font = "'Thmanyah Serif Display','IBM Plex Sans Arabic',Tahoma,Arial,sans-serif";
+  const head = "'Thmanyah Serif Display',Tahoma,Arial,sans-serif";
   const rows = t.rows
     .map(([k, v]) => `<tr><td style="padding:11px 0;border-bottom:1px solid #EEE9DF;font-size:14px;color:#46606a">${f(k)}</td><td align="left" style="padding:11px 0;border-bottom:1px solid #EEE9DF;font-size:14px;font-weight:700;color:#173E48">${f(v)}</td></tr>`)
     .join("");

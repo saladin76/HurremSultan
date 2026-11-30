@@ -2,18 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Identity faces. Thmanyah (body) is licensed and NOT committed — see README → Fonts.
-   Without it the Arabic body falls back to IBM Plex Sans Arabic (OFL). */
-@font-face { font-family: "Thmanyah"; font-weight: 400; font-display: swap; src: url(/fonts/thmanyah/thmanyahsans-Regular.woff2) format("woff2"); }
-@font-face { font-family: "Thmanyah"; font-weight: 500; font-display: swap; src: url(/fonts/thmanyah/thmanyahsans-Medium.woff2) format("woff2"); }
-@font-face { font-family: "Thmanyah"; font-weight: 700; font-display: swap; src: url(/fonts/thmanyah/thmanyahsans-Bold.woff2) format("woff2"); }
-
-@font-face { font-family: "Zain"; font-weight: 400; font-display: swap; src: url(/fonts/zain/zain-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Zain"; font-weight: 700; font-display: swap; src: url(/fonts/zain/zain-arabic-700-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Zain"; font-weight: 800; font-display: swap; src: url(/fonts/zain/zain-arabic-800-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Zain"; font-weight: 400; font-display: swap; src: url(/fonts/zain/zain-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
-@font-face { font-family: "Zain"; font-weight: 700; font-display: swap; src: url(/fonts/zain/zain-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
-@font-face { font-family: "Zain"; font-weight: 800; font-display: swap; src: url(/fonts/zain/zain-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
+/* Arabic: Thmanyah Serif Display only (checklist §2), five weights, self-hosted woff2:
+   300 large/decorative numerals · 400 body & forms · 500 subheads, buttons, menus · 700 headings · 900 hero & slider.
+   The files are licensed and NOT committed (the repo is public; the licence forbids making them downloadable
+   from a file host) — see README → Fonts. Until they are deployed, Arabic falls back to IBM Plex Sans Arabic. */
+@font-face { font-family: "Thmanyah Serif Display"; font-weight: 300; font-display: swap; src: url(/fonts/thmanyah/thmanyahserifdisplay-Light.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D; }
+@font-face { font-family: "Thmanyah Serif Display"; font-weight: 400; font-display: swap; src: url(/fonts/thmanyah/thmanyahserifdisplay-Regular.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D; }
+@font-face { font-family: "Thmanyah Serif Display"; font-weight: 500; font-display: swap; src: url(/fonts/thmanyah/thmanyahserifdisplay-Medium.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D; }
+@font-face { font-family: "Thmanyah Serif Display"; font-weight: 700; font-display: swap; src: url(/fonts/thmanyah/thmanyahserifdisplay-Bold.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D; }
+@font-face { font-family: "Thmanyah Serif Display"; font-weight: 900; font-display: swap; src: url(/fonts/thmanyah/thmanyahserifdisplay-Black.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D; }
 
 @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(/fonts/plex/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 500; font-display: swap; src: url(/fonts/plex/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2"); }
@@ -32,12 +29,12 @@
 @font-face { font-family: "Barlow Condensed"; font-weight: 800; font-display: swap; src: url(/fonts/barlow/barlow-condensed-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
 
 :root {
-  --font-text: "Thmanyah", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Zain", "Thmanyah", "IBM Plex Sans Arabic", sans-serif;
+  --font-text: "Thmanyah Serif Display", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Thmanyah Serif Display", "IBM Plex Sans Arabic", sans-serif;
 }
 html[dir="ltr"] {
-  --font-text: "Barlow", "Thmanyah", system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Barlow", "Zain", sans-serif;
+  --font-text: "Barlow", "Thmanyah Serif Display", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", "Thmanyah Serif Display", sans-serif;
 }
 
 html { scroll-behavior: smooth; }

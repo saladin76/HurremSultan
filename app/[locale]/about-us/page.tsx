@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BANKS_LOCALE } from "@/lib/locales";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArabicOnly } from "@/components/site/arabic-only";
@@ -20,7 +21,8 @@ const RIGHTS: [string, string][] = [
 const RINGS = [["العالم", "#F7F5F0", "#5d7378"], ["المدينة", "#E3F2EF", "#18787f"], ["الحي", "#CFE8E1", "#00745A"], ["العائلة", "#F6E6F0", "#9B3F7D"], ["الأسرة", "#C764A6", "#fff"]];
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
-  setRequestLocale((await params).locale);
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <ArabicOnly>
       <section className="relative overflow-hidden bg-pink-blush">
@@ -106,7 +108,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="section container grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="flex flex-col gap-2.5 rounded-3xl border-2 border-gold-soft bg-white p-6 md:p-7"><span className="text-sm font-bold text-gold-ink">التسجيل الرسمي</span><b className="font-display text-[52px] leading-none">7071</b><span className="text-[15px] leading-[1.75] text-ink-body">رقم السجل المركزي لدى المديرية العامة للأوقاف في تركيا. أُعلن في الجريدة الرسمية بتاريخ 16.10.2022، العدد 31985.</span></div>
         <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-green">الوثائق</span><b className="font-display text-[26px]">كتالوج وقف حُرّم سلطان</b><span className="text-[15px] text-ink-body">تعريف بالوقف ومشاريعه.</span><a href="https://hurremsultanvakfi.org" target="_blank" rel="noreferrer" className="mt-auto self-start rounded-full bg-green px-5 py-2.5 font-bold text-white">عرض الكتالوج</a></div>
-        <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-blue">الشفافية</span><b className="font-display text-[26px]">حساباتنا وتقاريرنا</b><span className="text-[15px] text-ink-body">الحسابات البنكية الرسمية، وتقارير الأنشطة والأثر.</span><div className="mt-auto flex flex-wrap gap-2"><Link href="/bank-accounts" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">الحسابات البنكية</Link><Link href="/news?tab=reports" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">التقارير</Link></div></div>
+        <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-6 md:p-7"><span className="text-sm font-bold text-blue">الشفافية</span><b className="font-display text-[26px]">حساباتنا وتقاريرنا</b><span className="text-[15px] text-ink-body">الحسابات البنكية الرسمية، وتقارير الأنشطة والأثر.</span><div className="mt-auto flex flex-wrap gap-2">{locale === BANKS_LOCALE && <Link href="/bank-accounts" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">الحسابات البنكية</Link>}<Link href="/news?tab=reports" className="rounded-full bg-blue-soft px-4 py-2 font-bold text-blue">التقارير</Link></div></div>
       </section>
     </ArabicOnly>
   );

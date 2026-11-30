@@ -110,7 +110,7 @@ export function ZakatPage() {
         <div className="flex flex-col gap-4">
           <span className="font-bold text-pink">وزّع زكاتك</span>
           <h2 className="text-[clamp(38px,4.4vw,52px)] font-bold leading-[1.05]">أنت تقرر<br />أين تصل</h2>
-          <p className="text-[17px] leading-[1.85] text-ink-body">قسّم زكاتك بين البلاد كما تحب، أو اتركها لنا نوجهها حيث الحاجة أشد. وكل جزء يصلك إيصاله وتقريره.</p>
+          <p className="text-[17px] leading-[1.85] text-ink-body">قسّم زكاتك بين البلاد كما تحب، أو اتركها لنا نوجهها حيث الحاجة أشد. ويصلك إيصال بكل جزء.</p>
           <label className="mt-2 flex flex-col gap-2 text-[15px]">مبلغ الزكاة · اختر أو اكتب المبلغ
             <span className="flex items-center gap-2.5 rounded-[20px] border border-field bg-white px-5">
               <input type="number" min={0} value={pay} onChange={(e) => setPay(e.target.value)} className="h-[72px] min-w-0 flex-1 bg-transparent font-display text-4xl font-extrabold outline-none" />
@@ -253,7 +253,7 @@ export function ZakatPage() {
             <a href={ORG.whatsappLink} className="self-start rounded-full bg-white px-6 py-3.5 font-bold text-pink-deep">واتساب · <span dir="ltr">{ORG.whatsapp}</span></a>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {[["زكاة الفطر", "قبل صلاة العيد", "/project/zakat-palestine"], ["الكفارات", "اليمين والفدية", "/projects?cat=الإغاثة"], ["تطهير المال", "الفوائد البنكية", "/projects"]].map((x) => (
+            {[["زكاة الفطر", "قبل صلاة العيد", "/zakat-palestine"], ["الكفارات", "اليمين والفدية", "/projects?cat=الإغاثة"], ["تطهير المال", "الفوائد البنكية", "/projects"]].map((x) => (
               <Link key={x[0]} href={x[2]} className="rounded-[20px] bg-white p-[18px]"><b className="font-display text-xl">{x[0]}</b><div className="text-[13px] text-ink-mute">{x[1]}</div></Link>
             ))}
           </div>

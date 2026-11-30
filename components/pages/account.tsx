@@ -8,12 +8,13 @@ import { useCart, useLastDonation } from "@/lib/store/cart";
 import { IMG } from "@/lib/data/images";
 import { cn, formatMoney } from "@/lib/utils";
 
-const TABS = ["نظرة عامة", "إيصالاتي", "أوقافي", "عطائي الشهري", "زكاتي", "دوائري وصفحاتي", "الإعدادات"];
-const TAB_KEYS = ["overview", "receipts", "waqf", "monthly", "zakat", "fundraise", "settings"];
+const TABS = ["نظرة عامة", "إيصالاتي", "أوقافي", "تذكيراتي", "زكاتي", "دوائري وصفحاتي", "الإعدادات"];
+const TAB_KEYS = ["overview", "receipts", "waqf", "reminders", "zakat", "fundraise", "settings"];
 const KC: Record<string, string> = { "زكاة": "#C764A6", "وقف": "#C9A227", "صدقة": "#00745A", "كفالة": "#215292" };
-const RECEIPTS = [["زكاتك موزّعة", "زكاة", 300, "12.03.2026", "HSV-482913"], ["سهمان في مائدة إطعام", "وقف", 100, "12.03.2026", "HSV-482913"], ["البئر السادسة", "صدقة", 100, "12.03.2026", "HSV-482913"], ["كفالة أيتام غزة", "كفالة", 50, "01.11.2026", "HSV-517204"], ["كفالة أيتام غزة", "كفالة", 50, "01.10.2026", "HSV-503388"], ["سقيا الماء · وقف شهري", "وقف", 50, "01.11.2026", "HSV-517205"]] as const;
+const RECEIPTS = [["زكاتك موزّعة", "زكاة", 300, "12.03.2026", "HSV-482913"], ["سهمان في مائدة إطعام", "وقف", 100, "12.03.2026", "HSV-482913"], ["البئر السادسة", "صدقة", 100, "12.03.2026", "HSV-482913"], ["كفالة أيتام غزة", "كفالة", 50, "01.11.2026", "HSV-517204"], ["كفالة أيتام غزة", "كفالة", 50, "01.10.2026", "HSV-503388"], ["سقيا الماء · وقف", "وقف", 50, "01.11.2026", "HSV-517205"]] as const;
 const TRACK = [["البئر السادسة بالطاقة الشمسية", IMG.water, 40, "قيد الجمع"], ["مائدة الوقف · عن روح الوالدة", IMG.food, 100, "يعمل"], ["امرأة.. مستقبل · سند الأسرة", IMG.women, 70, "قيد التنفيذ"]] as const;
-const SUBS = [["كفالة أيتام غزة", 50, "01.12.2026", "12 شهرًا"], ["سقيا الماء · وقف شهري", 50, "01.12.2026", "8 أشهر"]] as const;
+/** Reminders only — the bank offers no automatic monthly charge, so nothing is ever debited from here. */
+const SUBS = [["كفالة أيتام غزة", 50, "01.12.2026", "كل شهر"], ["سقيا الماء · وقف", 50, "05.12.2026", "كل جمعة"]] as const;
 const card = "rounded-3xl bg-white p-[clamp(16px,2.4vw,24px)]";
 
 export function AccountPage() {
@@ -69,7 +70,7 @@ export function AccountPage() {
               <div className="flex flex-col gap-3.5">
                 <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-green-mint p-5"><span className="flex-1"><b className="font-display text-[22px]">موعد زكاتك</b><div className="text-sm text-ink-body">رمضان · سنذكّرك قبله بأسبوع على واتساب</div></span><Link href="/zakat#ask" className="rounded-full bg-green px-5 py-2.5 font-bold text-white">احسبها</Link></div>
                 <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-pink-blush p-5"><span className="flex-1"><b className="font-display text-[22px] text-pink-deep">دائرة وقف «أمي»</b><div className="text-sm text-pink-ink">7 من 12 أوقفن · 62%</div></span><button type="button" onClick={() => setTab(5)} className="rounded-full bg-pink px-5 py-2.5 font-bold text-white">ادعُ أخريات</button></div>
-                <button type="button" onClick={() => { add({ slug: "gaza-orphans", title: "اكفل أيتام غزة", img: IMG.family, amount: 50, kind: "كفالة", monthly: true }); router.push("/cart"); }} className="rounded-3xl border border-dashed border-green-line bg-white p-4 text-[15px]">↻ كرّر تبرعك الأخير · كفالة أيتام غزة {formatMoney(50, "ar")}</button>
+                <button type="button" onClick={() => { add({ slug: "gaza-orphans", title: "اكفل أيتام غزة", img: IMG.family, amount: 50, kind: "كفالة" }); router.push("/cart"); }} className="rounded-3xl border border-dashed border-green-line bg-white p-4 text-[15px]">↻ كرّر تبرعك الأخير · كفالة أيتام غزة {formatMoney(50, "ar")}</button>
               </div>
             </div>
           </>
@@ -96,7 +97,7 @@ export function AccountPage() {
 
         {tab === 2 && (
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {[["سهمان في", "مائدة إطعام", "عن روح الوالدة", "يعمل · 12.03.2026"], ["سهمٌ شهري في", "سُقيا الماء", "عن والدَي مريم", "8 أسهم حتى الآن"]].map((p) => (
+            {[["سهمان في", "مائدة إطعام", "عن روح الوالدة", "يعمل · 12.03.2026"], ["أسهمٌ في", "سُقيا الماء", "عن والدَي مريم", "8 أسهم حتى الآن"]].map((p) => (
               <div key={p[1]} className="rounded-3xl bg-[linear-gradient(135deg,#ECE8DE,#F8F6F0_45%,#E4DCCB)] p-3">
                 <div className="flex flex-col items-center gap-1.5 rounded-[18px] border-[1.5px] border-[#CFC6B2] px-4 py-6 text-center">
                   <span className="font-display text-[15px] text-[#7d7462]">بسم الله الرحمن الرحيم</span>
@@ -119,14 +120,14 @@ export function AccountPage() {
               const p = !!paused[i];
               return (
                 <div key={s[0]} className={cn(card, "flex flex-wrap items-center gap-3.5")}>
-                  <span className="flex flex-[1_1_220px] flex-col"><b className="font-display text-[22px]">{s[0]}</b><span className="text-[13px] text-ink-mute">{formatMoney(s[1], "ar")} شهريًا · التالي {p ? "—" : s[2]} · {s[3]}</span></span>
-                  <span className={cn("rounded-full px-3 py-1 text-[13px] font-bold", p ? "bg-ivory-rule text-ink-mute" : "bg-green-mint text-green")}>{p ? "موقوف" : "فعّال"}</span>
-                  <button type="button" onClick={() => setPaused({ ...paused, [i]: !p })} className="h-[42px] rounded-full border border-navy px-[18px] font-bold">{p ? "استئناف" : "إيقاف مؤقت"}</button>
-                  <button type="button" className="h-[42px] rounded-full px-4 text-ink-mute">إلغاء</button>
+                  <span className="flex flex-[1_1_220px] flex-col"><b className="font-display text-[22px]">{s[0]}</b><span className="text-[13px] text-ink-mute">تذكير {s[3]} بـ {formatMoney(s[1], "ar")} · التذكير القادم {p ? "—" : s[2]}</span></span>
+                  <span className={cn("rounded-full px-3 py-1 text-[13px] font-bold", p ? "bg-ivory-rule text-ink-mute" : "bg-green-mint text-green")}>{p ? "موقوف" : "مفعّل"}</span>
+                  <button type="button" onClick={() => setPaused({ ...paused, [i]: !p })} className="h-[42px] rounded-full border border-navy px-[18px] font-bold">{p ? "فعّل التذكير" : "أوقف التذكير"}</button>
+                  <Link href="/gaza-orphans" className="grid h-[42px] place-items-center rounded-full bg-green px-[18px] font-bold text-white">تبرّع الآن</Link>
                 </div>
               );
             })}
-            <span className="text-[13px] text-ink-mute">الإيقاف والإلغاء يسريان على بطاقتك فورًا، ولا يُخصم بعدهما شيء.</span>
+            <span className="text-[13px] text-ink-mute">هذه تذكيرات فقط بالبريد أو واتساب: لا يُخصم من بطاقتك شيء تلقائيًا، وتتبرع بنفسك متى شئت.</span>
           </div>
         )}
 

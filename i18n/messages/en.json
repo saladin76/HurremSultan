@@ -9,10 +9,10 @@
     "whatsapp": "WhatsApp",
     "legal": "Operating under the laws of the Republic of Türkiye, supervised by the General Directorate of Foundations · Central Registry No. 7071 · Official Gazette 16.10.2022 No. 31985"
   },
-  "common": { "donate": "Donate", "donateNow": "Donate now", "addToCart": "Add to cart", "learnMore": "Learn more", "otherAmount": "Other amount", "once": "One-time", "monthly": "Monthly", "of": "of", "raised": "raised", "allProjects": "All projects", "allNews": "All news", "arabicOnly": "This page is currently available in Arabic." },
+  "common": { "donate": "Donate", "donateNow": "Donate now", "addToCart": "Add to cart", "learnMore": "Learn more", "otherAmount": "Other amount", "once": "One-time", "remindMonthly": "Remind me monthly · no automatic charge", "of": "of", "raised": "raised", "allProjects": "All projects", "allNews": "All news", "arabicOnly": "This page is currently available in Arabic." },
   "home": {
     "trust": ["Secure 3D payment", "Instant email receipt", "Zakat and sadaqah in one place", "Regular reports on our work"],
-    "quick": "Quick donation", "quickSub": "in one step", "project": "Project", "giveWith": "Give {amount}", "giveWithMonthly": "Give {amount} monthly",
+    "quick": "Quick donation", "quickSub": "in one step", "project": "Project", "giveWith": "Give {amount}",
     "funds": ["Where it’s needed most", "Yemen Relief Fund", "Water", "Gaza Orphan Sponsorship", "Zakat"],
     "slides": [
       { "tag": "#SheIsTheSupport · Sudan", "title": "A food basket for a mother in Sudan", "text": "Millions in Sudan lack food, clean water and shelter. Your share reaches a home a woman holds together." },

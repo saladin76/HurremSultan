@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BANKS_LOCALE } from "@/lib/locales";
 import { PROJECTS, pctOf } from "@/lib/data/projects";
 import { ALL_POSTS } from "@/lib/data/news";
 import { SearchIcon } from "@/components/site/icons";
@@ -16,16 +18,17 @@ const POPULAR = ["زكاة", "غزة", "بئر", "وقف", "أيتام"];
 
 export function SearchPage() {
   const sp = useSearchParams();
+  const locale = useLocale();
   const [q, setQ] = useState(sp.get("q") ?? "");
   const groups = useMemo(() => {
     const term = q.trim();
     const m = (s: string) => !term || s.includes(term);
     return [
-      { t: "المشاريع", color: "#00745A", items: PROJECTS.filter((p) => m(p.title + p.category + p.where + p.summary)).map((p) => ({ t: p.title, s: `${p.category} · ${p.goal ? `${pctOf(p)}%` : p.note}`, href: `/project/${p.slug}` })) },
-      { t: "صفحات", color: "#C764A6", items: PAGES.filter((x) => m(x[0] + x[1])).map((x) => ({ t: x[0], s: x[1], href: x[2] })) },
+      { t: "المشاريع", color: "#00745A", items: PROJECTS.filter((p) => m(p.title + p.category + p.where + p.summary)).map((p) => ({ t: p.title, s: `${p.category} · ${p.goal ? `${pctOf(p)}%` : p.note}`, href: `/${p.slug}` })) },
+      { t: "صفحات", color: "#C764A6", items: PAGES.filter((x) => (x[2] !== "/bank-accounts" || locale === BANKS_LOCALE) && m(x[0] + x[1])).map((x) => ({ t: x[0], s: x[1], href: x[2] })) },
       { t: "الأخبار والمدونة", color: "#215292", items: ALL_POSTS.filter((p) => m(p.title + p.tag + p.excerpt)).map((p) => ({ t: p.title, s: `${p.kind === "blog" ? "المدونة · " : ""}${p.date}`, href: `/blog/${p.slug}` })) },
     ].filter((g) => g.items.length);
-  }, [q]);
+  }, [q, locale]);
 
   return (
     <>

@@ -13,7 +13,7 @@ import { getProject } from "@/lib/data/projects";
 import { NEWS } from "@/lib/data/news";
 import { IMPACT_NUMBERS } from "@/lib/data/site";
 
-const CAMPAIGNS = ["solar-well-6", "bridal-support", "yemen-relief", "gaza-orphans", "gaza-tents", "zakat-palestine"];
+const CAMPAIGNS = ["solar-well-6", "bridal-support", "yemen-relief", "gaza-orphans", "install-shelter-tents-gaza", "zakat-palestine"];
 const DOORS = [
   { href: "/zakat", cls: "bg-green-mint", title: "text-green" },
   { href: "/waqf", cls: "bg-gold-cream", title: "text-gold-ink" },

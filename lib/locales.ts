@@ -15,4 +15,7 @@ export function isLocale(value: string): value is Locale {
 }
 
 /** Mock display rate until the payment gateway supplies live FX. Cart totals are kept in USD. */
+/** Bank-account page is on the Turkish site only (checklist §4 item 29). */
+export const BANKS_LOCALE = "tr";
+
 export const TRY_PER_USD = 34;
