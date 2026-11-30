@@ -18,7 +18,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <span className="font-bold text-pink">تواصل معنا</span>
         <h1 className="mt-3 text-[clamp(42px,5.6vw,76px)] font-extrabold leading-none">نسمعك<span className="text-green">.. ونجيبك</span></h1>
         <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <a href={ORG.whatsappLink} className={`${ch} bg-green text-white`}><b className="font-display text-2xl">واتساب</b><span dir="ltr" className="self-start text-lg">{ORG.whatsapp}</span><span className="text-[13px] opacity-85">الأسرع للأسئلة والإيصالات</span></a>
+          <a href={ORG.whatsappLink} className="flex flex-col gap-1.5 rounded-[22px] bg-green p-5 text-white"><b className="font-display text-2xl">واتساب</b><span dir="ltr" className="self-start text-lg">{ORG.whatsapp}</span><span className="text-[13px] opacity-85">الأسرع للأسئلة والإيصالات</span></a>
           <a href="tel:+902125251953" className={ch}><b className="font-display text-2xl">الهاتف</b><span dir="ltr" className="self-start text-lg">{ORG.phone}</span><span className="text-[13px] text-ink-mute">في أوقات الدوام الرسمي</span></a>
           <a href={`mailto:${ORG.email}`} className={ch}><b className="font-display text-2xl">البريد</b><span className="text-[17px]">{ORG.email}</span><span className="text-[13px] text-ink-mute">للشراكات والتقارير</span></a>
           <div className={ch}><b className="font-display text-2xl">العنوان</b><span className="text-[15px] leading-[1.7]">Topkapı Mah. Pazar Tekkesi Sk. No:17<br />34093 الفاتح / إسطنبول</span></div>

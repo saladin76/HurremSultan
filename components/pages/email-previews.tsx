@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EMAIL_GROUPS, EMAIL_TEMPLATES } from "@/emails/templates";
 import { renderEmail, renderWhatsApp } from "@/emails/render";
 import { MARK } from "@/lib/data/images";
@@ -12,7 +12,9 @@ export function EmailPreviews() {
   const [view, setView] = useState<"email" | "wa">("email");
   const [mobile, setMobile] = useState(false);
   const t = EMAIL_TEMPLATES.find((x) => x.key === key)!;
-  const html = useMemo(() => renderEmail(t, {}, { baseUrl: typeof window !== "undefined" ? window.location.origin : "" }), [t]);
+  const [origin, setOrigin] = useState("");
+  useEffect(() => { setOrigin(window.location.origin); }, []);
+  const html = useMemo(() => renderEmail(t, {}, { baseUrl: origin }), [t, origin]);
 
   return (
     <div className="container flex flex-col gap-6 py-8 lg:flex-row">

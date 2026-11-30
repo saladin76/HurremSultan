@@ -26,7 +26,7 @@ export function AccountPage() {
   const [paused, setPaused] = useState<Record<number, boolean>>({});
   const [remind, setRemind] = useState(true);
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => { setMounted(true); }, []);
 
   const RF = ["الكل", "زكاة", "وقف", "صدقة"];
   const receipts = [

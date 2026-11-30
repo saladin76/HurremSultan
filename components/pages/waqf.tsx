@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useCart } from "@/lib/store/cart";
 import { IMG, NISA } from "@/lib/data/images";
@@ -51,7 +51,9 @@ export function WaqfPage() {
   const [s, setS] = useState(1);
   const [w, setW] = useState(1);
   const [name, setName] = useState("");
-  const hijri = useMemo(() => new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(new Date()), []);
+  // Hijri date is formatted on the client only: server and browser ICU data can differ (hydration mismatch).
+  const [hijri, setHijri] = useState("");
+  useEffect(() => { setHijri(new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(new Date())); }, []);
   const n = SHARES[s], total = n * PRICE, monthly = f === 1;
   const nm = name || "الاسم";
   const who = [`عن ${nm}`, `عن والدَي ${nm}`, `عن روح ${nm}`, `هديةً إلى ${nm}`][w];
