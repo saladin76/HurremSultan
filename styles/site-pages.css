@@ -1,0 +1,5 @@
+@config "../tailwind.site.config.ts";
+@tailwind components;
+@tailwind utilities;
+
+/* Pages rebuilt from the approved design (components/site). See tailwind.site.config.ts. */
