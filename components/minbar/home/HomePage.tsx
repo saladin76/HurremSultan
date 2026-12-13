@@ -35,6 +35,7 @@ export default function HomePage({
   banners,
   signedIn,
   ramadanSection = null,
+  hero = null,
 }: {
   /** The visible sections after the quick-donation bar, in display order. */
   sections: HomeSectionId[];
@@ -46,6 +47,8 @@ export default function HomePage({
   signedIn: boolean;
   /** Ramadan scheduling section, only while the dashboard shows it (server-decided). */
   ramadanSection?: ReactNode;
+  /** The dashboard's hero slider (`HeroSlider`) when it has active slides; else the built-in hero. */
+  hero?: ReactNode;
 }) {
   const video = useVideoModal();
 
@@ -90,7 +93,7 @@ export default function HomePage({
         }}
       />
 
-      <Hero onPlayIntro={video.open} />
+      {hero ?? <Hero onPlayIntro={video.open} />}
       {/* Sticky under the header from here on  the design places it right under the hero. */}
       <QuickDonateBar config={quick.config} projects={quick.projects} />
       {ramadanSection}

@@ -57,6 +57,10 @@ On Windows PowerShell, set the variable first: `$env:SEED_ADMIN_EMAIL="you@examp
 | 3 | `npm run db:indexes` | Creates the indexes the content editor needs |
 | 4 | `npm run db:seed` | Checks the 8 languages and creates the first admin |
 
+Optional, after `db:setup`: `npm run db:seed:design` adds the approved design's categories, projects, news and blog posts, hero slides and home FAQs, all as **drafts** (nothing published, nothing raised). Review and publish them from the dashboard. Running it again never overwrites an admin's edits.
+
+**Local demo data (never production):** `npm run db:seed:demo` runs the design seed, publishes it, and adds made-up donors, donations, a waqf, a gift, a monthly subscription, comments, qurbani share campaigns and two bank accounts with fake IBANs. It only accepts a database on this machine (127.0.0.1 / localhost). It prints two password logins: `admin@demo.local` and `donor@demo.local`. When you run the site against it, blank the payment, email and WhatsApp keys, so nothing is charged or sent.
+
 **About migrations:** MongoDB has no Prisma migration history. The schema is applied with `prisma db push`, and the only migration script kept is the index migration in `prisma/mongodb-migrations/`. The one-off scripts that repaired Minber's old data were removed.
 
 **About the other two schemas:** `prisma/dashboard-foundation.schema.prisma` and `prisma/content-runtime.schema.prisma` are review-only drafts. They are never pushed.

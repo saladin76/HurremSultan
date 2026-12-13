@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { miaPath } from "@/lib/minbar/routes";
 import { sitePartnerName, siteName } from "@/lib/site-config";
 import SitePage, { forwardArrow } from "../SitePage";
-import { PARTNER_LOGO, SITE_IMG } from "../images";
+import { PARTNER_LOGO } from "../images";
+import { sitePageImages } from "@/lib/site-pages/service";
 import Personas, { type Persona } from "./Personas";
 import AmbassadorRequest from "./AmbassadorRequest";
 
@@ -33,6 +34,7 @@ export default async function SheIsTheSupportPage({
   articles: HerArticleSlugs;
 }) {
   const t = await getTranslations({ locale, namespace: "sitePages.sheIsTheSupport" });
+  const images = await sitePageImages("sheIsTheSupport");
   const arrow = forwardArrow(locale);
   const ring = "absolute aspect-square overflow-hidden rounded-full border-white";
 
@@ -78,13 +80,13 @@ export default async function SheIsTheSupportPage({
           {/* The photo cluster is a picture, not text: it keeps the design's placement in both directions. */}
           <div dir="ltr" className="relative mx-auto h-[360px] w-full max-w-[520px] md:h-[520px]">
             <div className={`${ring} left-[6%] top-0 w-[66%] border-[10px] shadow-[0_20px_50px_rgba(155,63,125,.25)]`}>
-              <Image src={SITE_IMG.women} alt="" fill sizes="360px" className="object-cover" priority />
+              <Image src={images.heroMain} alt="" fill sizes="360px" className="object-cover" priority />
             </div>
             <div className={`${ring} bottom-0 right-[2%] w-[56%] border-[10px] shadow-[0_20px_50px_rgba(155,63,125,.25)]`}>
-              <Image src={SITE_IMG.family} alt="" fill sizes="300px" className="object-cover" />
+              <Image src={images.heroSecond} alt="" fill sizes="300px" className="object-cover" />
             </div>
             <div className={`${ring} bottom-[8%] left-0 w-[32%] border-8 shadow-[0_20px_50px_rgba(155,63,125,.2)]`}>
-              <Image src={SITE_IMG.sudan} alt="" fill sizes="170px" className="object-cover object-[72%_50%]" />
+              <Image src={images.heroThird} alt="" fill sizes="170px" className="object-cover object-[72%_50%]" />
             </div>
             <span dir="auto" className="absolute right-0 top-10 rounded-full bg-white px-5 py-2.5 font-display text-2xl font-bold text-pink shadow-card">
               {t("hero.hashtag")}

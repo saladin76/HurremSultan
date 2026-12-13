@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Nos recommandations en vidéo",
     "endVideosPageLead": "Témoignages et recommandations de savants, personnalités, soutiens et partenaires de terrain sur le travail de l'association  chaque vidéo publiée ici apparaît automatiquement sur la page d'accueil.",
     "endViewAll": "Toutes les vidéos de recommandations",
-    "tagTezkiye": "Recommandation"
+    "tagTezkiye": "Recommandation",
+    "slider": {
+      "label": "Campagnes à la une",
+      "donate": "Faire un don",
+      "learnMore": "En savoir plus",
+      "previous": "Diapositive précédente",
+      "next": "Diapositive suivante",
+      "pause": "Mettre le diaporama en pause",
+      "play": "Lancer le diaporama",
+      "goTo": "Diapositive {n} : {title}",
+      "position": "{n} sur {total}",
+      "trust1": "Paiement sécurisé 3D Secure",
+      "trust2": "Reçu immédiat par e-mail",
+      "trust3": "Zakat et sadaqa au même endroit",
+      "trust4": "Rapports réguliers sur nos actions"
+    }
   },
   "legal": {
     "tocLabel": "Sommaire",

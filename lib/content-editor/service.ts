@@ -3,6 +3,7 @@ import { validateWorkspaceSettings } from "./workspace-settings";
 import { saveWorkspaceRelations } from "./workspace-relations";
 import { SUPPORTED_LOCALES } from "../locales";
 import { pickLocaleSlug, slugify } from "../slug";
+import { isReservedRootSlug } from "../minbar/reserved-slugs";
 import { HAS_IMPACT_BACKING_CAMPAIGNS } from "./site-capabilities";
 import {
   CONFIG,
@@ -561,7 +562,9 @@ export async function generateEditorialSlug(db: Store, kind: ContentKind, title:
     const namespace = sharedPath ? "projects" : kind;
     const reservation = await db.model("contentRouteReservation").findUnique({ where: { id: namespace + ":" + slug } });
     const reserved = reservation && (reservation.kind !== kind || reservation.contentId !== id);
-    if (!collision && !alias && !other && !reserved) return slug;
+    // Projects answer at the site root, so a page's word (`zakat`, `cart`…) is never a project slug.
+    const pageWord = sharedPath && isReservedRootSlug(slug);
+    if (!collision && !alias && !other && !reserved && !pageWord) return slug;
   }
   throw new ContentError("تعذر إنشاء رابط فريد", 409);
 }

@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Os nossos avales em vídeo",
     "endVideosPageLead": "Testemunhos e avales de sábios, personalidades, apoiantes e parceiros de terreno sobre o trabalho da organização  cada vídeo publicado aqui aparece automaticamente na página inicial.",
     "endViewAll": "Todos os vídeos de avales",
-    "tagTezkiye": "Aval"
+    "tagTezkiye": "Aval",
+    "slider": {
+      "label": "Campanhas em destaque",
+      "donate": "Doe agora",
+      "learnMore": "Saiba mais",
+      "previous": "Slide anterior",
+      "next": "Próximo slide",
+      "pause": "Pausar apresentação",
+      "play": "Reproduzir apresentação",
+      "goTo": "Slide {n}: {title}",
+      "position": "{n} de {total}",
+      "trust1": "Pagamento seguro 3D Secure",
+      "trust2": "Recibo imediato por e-mail",
+      "trust3": "Zakat e sadaqah num só lugar",
+      "trust4": "Relatórios regulares do nosso trabalho"
+    }
   },
   "legal": {
     "tocLabel": "Índice",

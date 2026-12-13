@@ -83,6 +83,7 @@ export const DASHBOARD_NAV_GROUPS: DashboardNavGroup[] = [
   {
     get group() { return dt("الصفحة الرئيسية"); },
     items: [
+      { key: "siteContent", get title() { return dt("محتوى صفحات الموقع"); }, href: "/dashboard/site-pages", icon: "fileText", keywords: ["pages", "content", "text", "copy", "images", "identity", "contact", "social", "صفحات", "نصوص", "محتوى", "صور", "بيانات المؤسسة", "تواصل"] },
       { key: "siteContent", get title() { return dt("ترتيب الصفحة الرئيسية"); }, href: "/dashboard/homepage-layout", icon: "layoutTemplate", keywords: ["homepage", "home", "layout", "order", "sections", "arrange", "الرئيسية", "ترتيب", "أقسام", "فعاليات", "تزكيات", "أولوية", "priority"] },
       { key: "slides", get title() { return dt("الشرائح"); }, href: "/dashboard/slides", icon: "images", keywords: ["slides", "slider", "hero"] },
       { key: "siteContent", get title() { return dt("البانرات"); }, href: "/dashboard/urgent-banners", icon: "alertTriangle", keywords: ["urgent", "banner", "banners", "emergency", "طوارئ", "بانر", "بانرات", "عاجل", "شد الرحال", "placement"] },

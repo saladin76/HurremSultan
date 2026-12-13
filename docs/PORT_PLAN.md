@@ -1,5 +1,7 @@
 # PORT_PLAN: Hürrem Sultan design → this app
 
+> **Superseded for status and rounds by [DESIGN_PORT_AUDIT.md](DESIGN_PORT_AUDIT.md)** (2026-12-09). That file has the section-by-section comparison, the backend for each section and the work rounds. This file is kept for its route and decision history.
+
 The approved design lives in `../HurremSultan-design`. It is **read-only**: never edit it.
 
 ## The rule

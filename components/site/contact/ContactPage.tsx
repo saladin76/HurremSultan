@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { miaPath } from "@/lib/minbar/routes";
-import { SITE_CONFIG, SITE_TEL, SITE_WHATSAPP_URL, siteName, siteSocialLinks } from "@/lib/site-config";
+import { siteName } from "@/lib/site-config";
+import { identitySocialLinks, identityTelHref, identityWhatsappUrl } from "@/lib/site-pages/identity";
+import { getSiteIdentity } from "@/lib/site-pages/service";
 import SitePage from "../SitePage";
 import ContactForm from "./ContactForm";
 
 /**
  * Contact us, built from the approved design (`app/[locale]/contact-us/page.tsx`).
- * Contact details and social accounts come from `SITE_CONFIG`; the form posts to the
+ * Contact details and social accounts come from the site identity (`/dashboard/site-pages/identity`); the form posts to the
  * dashboard inbox (see `ContactForm`).
  *
  * `hasBanks`: the "I paid by bank transfer" card links to the account list only when
@@ -15,10 +17,11 @@ import ContactForm from "./ContactForm";
  */
 export default async function ContactPage({ locale, hasBanks }: { locale: string; hasBanks: boolean }) {
   const t = await getTranslations({ locale, namespace: "sitePages.contact" });
-  const { contact } = SITE_CONFIG;
+  const identity = await getSiteIdentity();
+  const { contact } = identity;
   const [street, ...rest] = contact.address.split(", ");
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;
-  const social = siteSocialLinks();
+  const social = identitySocialLinks(identity);
   const card = "flex flex-col gap-1.5 rounded-[22px] bg-white p-5";
   const link = (href: string) =>
     function RichLink(chunks: React.ReactNode) {
@@ -38,12 +41,12 @@ export default async function ContactPage({ locale, hasBanks }: { locale: string
           <span className="text-green">{t("titleLine2")}</span>
         </h1>
         <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <a href={SITE_WHATSAPP_URL} className="flex flex-col gap-1.5 rounded-[22px] bg-green p-5 text-white">
+          <a href={identityWhatsappUrl(identity)} className="flex flex-col gap-1.5 rounded-[22px] bg-green p-5 text-white">
             <b className="font-display text-2xl">{t("whatsapp")}</b>
             <span dir="ltr" className="self-start text-lg">{contact.whatsappDisplay}</span>
             <span className="text-[13px] opacity-85">{t("whatsappNote")}</span>
           </a>
-          <a href={SITE_TEL} className={card}>
+          <a href={identityTelHref(identity)} className={card}>
             <b className="font-display text-2xl">{t("phone")}</b>
             <span dir="ltr" className="self-start text-lg">{contact.phone}</span>
             <span className="text-[13px] text-ink-mute">{t("phoneNote")}</span>

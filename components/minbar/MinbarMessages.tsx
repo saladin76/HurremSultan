@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import IntlProviderClient from "@/app/[locale]/IntlProviderClient";
 import { SHELL_NAMESPACES, pickNamespaces } from "@/i18n/locale-messages";
+import { mergeTree } from "@/lib/site-pages/tree";
+import { siteTextOverrides } from "@/lib/site-pages/service";
 
 /**
  * Provides a page with exactly the message namespaces it renders.
@@ -19,8 +21,11 @@ import { SHELL_NAMESPACES, pickNamespaces } from "@/i18n/locale-messages";
  *   <MinbarMessages locale={locale} namespaces={["homepage", "achievements", "quran"]}>
  *     <ZakatPage />
  *   </MinbarMessages>
+ *
+ * `sitePages` carries the copy admins edit at `/dashboard/site-pages`: their
+ * strings are laid over the message files here, as in `i18n/request.ts`.
  */
-export default function MinbarMessages({
+export default async function MinbarMessages({
   locale,
   namespaces,
   children,
@@ -29,7 +34,11 @@ export default function MinbarMessages({
   namespaces: readonly string[];
   children: ReactNode;
 }) {
-  const messages = pickNamespaces(locale, [...SHELL_NAMESPACES, ...namespaces]);
+  let messages = pickNamespaces(locale, [...SHELL_NAMESPACES, ...namespaces]);
+  if (messages.sitePages) {
+    const overrides = await siteTextOverrides(locale);
+    if (Object.keys(overrides).length) messages = { ...messages, sitePages: mergeTree(messages.sitePages, overrides) };
+  }
   return (
     <IntlProviderClient locale={locale} messages={messages}>
       {children}

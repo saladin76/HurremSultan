@@ -3,9 +3,10 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CmsDocument } from "@/lib/minbar/cms";
 import { miaPath } from "@/lib/minbar/routes";
-import { SITE_CONFIG, siteName, sitePartnerName, siteTagline } from "@/lib/site-config";
+import { siteName, sitePartnerName, siteTagline } from "@/lib/site-config";
+import { getSiteIdentity, sitePageImages } from "@/lib/site-pages/service";
 import Faq from "../Faq";
-import { PARTNER_LOGO, SITE_IMG } from "../images";
+import { PARTNER_LOGO } from "../images";
 import SitePage, { forwardArrow } from "../SitePage";
 
 const GOALS = ["g1", "g2", "g3", "g4", "g5", "g6"] as const;
@@ -28,7 +29,7 @@ const RINGS = [
 /**
  * About us, built from the approved design (`app/[locale]/about-us/page.tsx`).
  *
- * Brand copy comes from messages; the registry number and gazette from `SITE_CONFIG.legal`;
+ * Brand copy comes from messages; the registry number and gazette from the site identity (`/dashboard/site-pages/identity`);
  * the catalogue from the dashboard's booklets (`/dashboard/booklets`); the bank-accounts link
  * shows only when accounts are published to this locale.
  */
@@ -43,8 +44,9 @@ export default async function AboutPage({
 }) {
   const t = await getTranslations({ locale, namespace: "sitePages.about" });
   const name = siteName(locale);
-  const video = SITE_CONFIG.media.aboutVideo;
-  const { registryNumber, gazette } = SITE_CONFIG.legal;
+  const [identity, images] = await Promise.all([getSiteIdentity(), sitePageImages("about")]);
+  const video = identity.media.aboutVideo;
+  const { registryNumber, gazette } = identity.legal;
   const [gazetteDate, gazetteNumber] = gazette.split("·").map((s) => s.trim());
   const rights = RIGHTS.map((k, i) => ({ q: `0${i + 1} · ${t(`rights.${k}Title`)}`, a: t(`rights.${k}Text`) }));
   const [catalogue, ...moreBooklets] = booklets;
@@ -86,7 +88,7 @@ export default async function AboutPage({
             <div className="relative aspect-square w-[min(100%,440px)]">
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-pink-line" />
               <div className="absolute inset-[12%] overflow-hidden rounded-full border-[10px] border-white shadow-[0_20px_50px_rgba(0,0,0,0.2)] shadow-pink-deep/20">
-                <Image src={SITE_IMG.women} alt="" fill sizes="440px" className="object-cover" priority />
+                <Image src={images.hero} alt="" fill sizes="440px" className="object-cover" priority />
               </div>
               <span className="absolute bottom-[4%] end-0 flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-card">
                 <Image src={PARTNER_LOGO.src} alt={sitePartnerName(locale)} width={PARTNER_LOGO.width} height={PARTNER_LOGO.height} className="h-11 w-auto" />

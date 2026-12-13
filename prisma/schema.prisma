@@ -622,6 +622,8 @@ model CategoryTranslation {
 model Slide {
   id           String             @id @default(auto()) @map("_id") @db.ObjectId
   title        String // Arabic default
+  /// Short label over the title (the design's pill: "اليمن", "#هي_السند · السودان").
+  tag          String?
   description  String?
   image        String?
   showButton   Boolean            @default(true)
@@ -637,6 +639,7 @@ model SlideTranslation {
   slideId     String  @db.ObjectId
   locale      String
   title       String
+  tag         String?
   description String?
   buttonText  String?
   slide       Slide   @relation(fields: [slideId], references: [id], onDelete: Cascade)
@@ -1938,6 +1941,21 @@ model RecurringPageSettings {
   configuration Json
   revision      String
   updatedAt     DateTime @updatedAt
+}
+
+/// Admin-edited copy and images of the public pages built from the design
+/// (`docs/DESIGN_PORT_AUDIT.md`, section 2). One row per page key
+/// (`lib/site-pages/registry.ts`), plus the row `identity` for the site's
+/// contact, social and legal details.
+///
+/// Page rows: `{ text: { <locale>: <partial tree of i18n sitePages.<key>> },
+/// images: { <slot>: <url> } }`. Only what an admin changed is stored; every
+/// missing string falls back to `i18n/messages`, so an empty row is the design.
+model SitePageContent {
+  id        String   @id @map("_id")
+  content   Json
+  revision  String
+  updatedAt DateTime @updatedAt
 }
 
 model GlobalSettings {

@@ -45,8 +45,16 @@ export default {
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+        /* Home hero slider: the text of a new slide, and the timer of the current one. */
+        "hero-in": { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
+        "hero-progress": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
       },
-      animation: { "accordion-down": "accordion-down 0.2s ease-out", "accordion-up": "accordion-up 0.2s ease-out" },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "hero-in": "hero-in .5s ease-out",
+        "hero-progress": "hero-progress 7s linear forwards",
+      },
       boxShadow: {
         card: "0 2px 16px rgba(23,62,72,.06)",
         lift: "0 12px 40px rgba(23,62,72,.10)",

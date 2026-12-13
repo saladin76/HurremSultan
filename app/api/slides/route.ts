@@ -20,13 +20,14 @@ export async function GET(request: NextRequest) {
       select: {
         id: true,
         title: true,
+        tag: true,
         description: true,
         image: true,
         showButton: true,
         buttonText: true,
         buttonLink: true,
         order: true,
-        translations: { where: translationLocaleWhere(locale), take: 2, select: { locale: true, title: true, description: true, buttonText: true } },
+        translations: { where: translationLocaleWhere(locale), take: 2, select: { locale: true, title: true, tag: true, description: true, buttonText: true } },
       },
     });
 
@@ -35,6 +36,7 @@ export async function GET(request: NextRequest) {
       return {
         id: s.id,
         title: t?.title ?? s.title,
+        tag: t?.tag || s.tag || '',
         description: t?.description ?? s.description ?? '',
         image: s.image,
         showButton: s.showButton,

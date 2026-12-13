@@ -38,6 +38,7 @@ import {
   whereByIdOrAnyLocaleSlug,
   whereByIdOrLocaleSlug,
 } from "@/lib/slug";
+import { isReservedRootSlug } from "@/lib/minbar/reserved-slugs";
 import { EMPTY_TIPTAP_DOC_JSON } from "@/lib/tiptap-empty-doc";
 import { normalizeCategoryIdsInput, parseCategoryPriorities } from "@/lib/campaign/categories";
 import { NOT_SOFT_DELETED } from "@/lib/campaign/soft-delete-filter";
@@ -632,6 +633,7 @@ export async function PUT(
       updateData.slug = await generateUniqueSlug(prisma.campaign as any, base, {
         fallbackPrefix: "campaign",
         currentId: id,
+        reserved: isReservedRootSlug,
       });
     }
 
@@ -791,6 +793,7 @@ export async function PUT(
                 locale,
                 fallbackPrefix: "campaign",
                 currentTranslationId: existingTrans?.id,
+                reserved: isReservedRootSlug,
               }
             );
           } else if (!existingSlug) {
@@ -801,6 +804,7 @@ export async function PUT(
                 locale,
                 fallbackPrefix: "campaign",
                 currentTranslationId: existingTrans?.id,
+                reserved: isReservedRootSlug,
               }
             );
           }

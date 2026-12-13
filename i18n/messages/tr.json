@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Videolarla Tezkiyelerimiz",
     "endVideosPageLead": "Âlimlerden, şahsiyetlerden, destekçilerden ve saha ortaklarından derneğin çalışmalarına dair şahitlik ve tezkiyeler  burada yayımlanan her video otomatik olarak ana sayfada görünür.",
     "endViewAll": "Tüm Tezkiye Videoları",
-    "tagTezkiye": "Tezkiye"
+    "tagTezkiye": "Tezkiye",
+    "slider": {
+      "label": "Öne çıkan kampanyalar",
+      "donate": "Hemen bağış yap",
+      "learnMore": "Detaylar",
+      "previous": "Önceki slayt",
+      "next": "Sonraki slayt",
+      "pause": "Slayt gösterisini durdur",
+      "play": "Slayt gösterisini başlat",
+      "goTo": "Slayt {n}: {title}",
+      "position": "{n} / {total}",
+      "trust1": "Güvenli 3D ödeme",
+      "trust2": "Anında e-posta makbuzu",
+      "trust3": "Zekât ve sadaka tek yerde",
+      "trust4": "Düzenli faaliyet raporları"
+    }
   },
   "legal": {
     "tocLabel": "İçindekiler",

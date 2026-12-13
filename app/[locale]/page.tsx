@@ -9,7 +9,8 @@ import { getPublicServerSession } from "@/lib/auth/public-session";
 import { LOCALE_SEO } from "@/lib/seo";
 import { siteIdentitySchemas, withInstitutionalHomeIdentity } from "@/lib/site-identity";
 import type { Locale } from "@/lib/seo";
-import { listProjects } from "@/lib/minbar/projects";
+import { listProjects, listSlides } from "@/lib/minbar/projects";
+import HeroSlider from "@/components/site/home/HeroSlider";
 import { readQuickDonation } from "@/lib/minbar/quick-donation-read";
 import { selectQuickDonationProjectOptions } from "@/lib/minbar/quick-donation-display";
 import { readHomeLayout, resolveHomeLists, visibleSections } from "@/lib/minbar/home-layout-read";
@@ -39,16 +40,18 @@ const cachedHomeData = unstable_cache(
   async (locale: string) => {
     const projectsRead = listProjects(locale);
     const layoutRead = readHomeLayout();
-    const [projects, quick, layout, lists] = await Promise.all([
+    const [projects, quick, layout, lists, slides] = await Promise.all([
       projectsRead,
       readQuickDonation(),
       layoutRead,
       layoutRead.then((l) => resolveHomeLists(locale, l, projectsRead)),
+      listSlides(locale),
     ]);
     const quickProjects = selectQuickDonationProjectOptions(quick, projects);
-    return { quick, quickProjects, layout, lists };
+    /* The hero slider shows only slides with a photo: the design's slide is a photograph. */
+    return { quick, quickProjects, layout, lists, slides: slides.filter((s) => s.image) };
   },
-  ["minbar-home-data"],
+  ["minbar-home-data", "slides-v1"],
   { revalidate: 60, tags: ["minbar-home"] }
 );
 
@@ -81,8 +84,6 @@ export default async function Home({ params }: Props) {
   // Bots probe /<anything>; the layout 404s them, but the page renders in
   // parallel and Intl throws on a made-up locale first (RangeError in the logs).
   if (!(SUPPORTED_LOCALES as readonly string[]).includes(locale)) notFound();
-  const poster = heroPosterSources(locale);
-  preload(poster.src, { as: "image", imageSrcSet: poster.srcSet, imageSizes: poster.sizes, fetchPriority: "high" });
 
   // Every section's content is read here, in parallel, so the whole homepage is
   // in the first HTML response rather than filled in by client fetches. Which
@@ -90,11 +91,17 @@ export default async function Home({ params }: Props) {
   // dashboard's homepage layout (`lib/minbar/home-layout.ts`); its defaults are
   // the approved design. The quick-donation select lists whatever its own
   // settings allow, which may be every project.
-  const [{ quick, quickProjects, layout, lists }, session, ramadan] = await Promise.all([
+  const [{ quick, quickProjects, layout, lists, slides }, session, ramadan] = await Promise.all([
+
     cachedHomeData(locale),
     getPublicServerSession(),
     publicRamadanSettings().catch(() => null),
   ]);
+  /* The built-in hero's poster is its LCP image; the slider's first photo is preloaded by next/image. */
+  if (!slides.length) {
+    const poster = heroPosterSources(locale);
+    preload(poster.src, { as: "image", imageSrcSet: poster.srcSet, imageSizes: poster.sizes, fetchPriority: "high" });
+  }
   // Ramadan scheduling on the homepage: each piece has its own dashboard switch and needs the
   // service itself switched on, so a visitor is never sent to a hidden page.
   const showRamadanBanner = Boolean(ramadan?.enabled && ramadan.homeBanner), showRamadanSection = Boolean(ramadan?.enabled && ramadan.homeSection);
@@ -128,6 +135,7 @@ export default async function Home({ params }: Props) {
           }}
           signedIn={!!session?.user}
           ramadanSection={showRamadanSection && ramadanProps ? <RamadanHomeSection {...ramadanProps} /> : null}
+          hero={slides.length ? <HeroSlider slides={slides} /> : null}
         />
       </MinbarMessages>
     </>

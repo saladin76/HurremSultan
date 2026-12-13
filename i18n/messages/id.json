@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Rekomendasi Kami dalam Video",
     "endVideosPageLead": "Kesaksian dan rekomendasi dari para ulama, tokoh, pendukung, dan mitra lapangan tentang kerja perkumpulan  setiap video yang diterbitkan di sini otomatis tampil di beranda.",
     "endViewAll": "Semua Video Rekomendasi",
-    "tagTezkiye": "Rekomendasi"
+    "tagTezkiye": "Rekomendasi",
+    "slider": {
+      "label": "Kampanye pilihan",
+      "donate": "Donasi sekarang",
+      "learnMore": "Selengkapnya",
+      "previous": "Slide sebelumnya",
+      "next": "Slide berikutnya",
+      "pause": "Jeda tayangan slide",
+      "play": "Putar tayangan slide",
+      "goTo": "Slide {n}: {title}",
+      "position": "{n} dari {total}",
+      "trust1": "Pembayaran aman 3D Secure",
+      "trust2": "Tanda terima instan via email",
+      "trust3": "Zakat dan sedekah di satu tempat",
+      "trust4": "Laporan rutin kegiatan kami"
+    }
   },
   "legal": {
     "tocLabel": "Daftar Isi",

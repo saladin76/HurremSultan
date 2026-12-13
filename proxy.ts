@@ -10,6 +10,7 @@ import { currencyForCountry } from './lib/geo/country-to-currency';
 import { localeForCountry } from './lib/geo/country-to-locale';
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from './lib/locales';
 import { redirectLegacyPath } from './lib/minbar/slug-routing';
+import { redirectLiveSitePath } from './lib/minbar/live-site-redirects';
 
 // Single source of truth (enabled/public locales)  see `lib/locales.ts`.
 const LOCALES = SUPPORTED_LOCALES;
@@ -72,6 +73,15 @@ function localizedResponse(req: NextRequest) {
   // Every page has one slug in every locale. The Arabic spellings the site
   // used to have are still indexed and shared, so a request for one  under
   // any locale prefix  is 301'd to the canonical URL (`lib/minbar/slug-routing`).
+  // URLs of the current live site (hurremsultanvakfi.org): each lands on its page here,
+  // so links, bookmarks and search results keep working after the switch.
+  const liveSite = redirectLiveSitePath(pathname);
+  if (liveSite) {
+    const url = req.nextUrl.clone();
+    url.pathname = liveSite.path;
+    url.hash = liveSite.hash;
+    return NextResponse.redirect(url, 301);
+  }
   const legacy = redirectLegacyPath(pathname);
   if (legacy) {
     const url = req.nextUrl.clone();

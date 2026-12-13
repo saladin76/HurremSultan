@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import type { MinbarProject } from "@/lib/minbar/projects";
 import { miaPath } from "@/lib/minbar/routes";
 import type { SitePageFaq } from "@/lib/minbar/site-pages";
-import { SITE_CONFIG, sitePartnerName } from "@/lib/site-config";
+import { sitePartnerName } from "@/lib/site-config";
+import { getSiteIdentity } from "@/lib/site-pages/service";
 import { cn } from "@/lib/utils";
 import Faq from "../Faq";
 import { PARTNER_LOGO } from "../images";
@@ -33,7 +34,7 @@ const STATUS_KEY = { working: "statusWorking", raising: "statusRaising", prepari
 /**
  * Waqf, built from the approved design (`components/pages/waqf.tsx`).
  *
- *  - hero + timeline: brand copy; the 2022 node quotes the registry from `SITE_CONFIG.legal`;
+ *  - hero + timeline: brand copy; the 2022 node quotes the registry from the site identity;
  *  - designer (`#build`): the site's waqf purposes and share price (`lib/minbar/waqf.ts`);
  *  - waqf circle: the design's own illustrative example (circles are not built yet), both
  *    buttons lead to the ambassador section of "She is the support";
@@ -42,13 +43,14 @@ const STATUS_KEY = { working: "statusWorking", raising: "statusRaising", prepari
  */
 export default async function WaqfPage({ locale, donorName, projects, faqs }: { locale: string; donorName: string | null; projects: MinbarProject[]; faqs: SitePageFaq[] }) {
   const t = await getTranslations({ locale, namespace: "sitePages.waqf" });
+  const identity = await getSiteIdentity();
   const initials = t("circleInitials").split("|");
   const circleHref = `${miaPath("sheIsTheSupport", locale)}#ambassador`;
   const faqItems = faqs.length ? faqs : [1, 2, 3].map((i) => ({ q: t(`faqQ${i}`), a: t(`faqA${i}`) }));
 
   return (
     <SitePage>
-      <WaqfTimeline registry={SITE_CONFIG.legal.registryNumber} gazette={SITE_CONFIG.legal.gazette} />
+      <WaqfTimeline registry={identity.legal.registryNumber} gazette={identity.legal.gazette} />
 
       <WaqfDesigner donorName={donorName} />
 

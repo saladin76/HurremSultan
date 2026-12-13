@@ -22,7 +22,8 @@ import HeaderSearch from "./HeaderSearch";
 /**
  * Site header. Behaviour ported from `Minbar/Header.dc.html`; look from the brand
  * identity (HurremSultan-design `components/site/header.tsx`): a navy top strip over a
- * white bar with the mark, the name in the display face, the Nisa al-Ihsan logo,
+ * white bar with the mark, the name in the display face (the Nisa al-Ihsan logo is left to the
+ * #هي_السند page, owner 2026-12-13),
  * round icon buttons and the green donate pill.
  *
  * Carries the main navigation, the language picker (8 languages; ar is
@@ -351,14 +352,6 @@ export default function Header({
               <span className="mia-brand__name">{siteName(locale)}</span>
             </span>
           </Link>
-          <img
-            className="mia-brand__partner"
-            src={SITE_CONFIG.logo.partner.src}
-            alt=""
-            width={SITE_CONFIG.logo.partner.width}
-            height={SITE_CONFIG.logo.partner.height}
-            style={{ height: 50, width: "auto", objectFit: "contain", display: "block", flex: "0 0 auto" }}
-          />
 
           <nav
             className="mia-rail"

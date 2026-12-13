@@ -90,6 +90,7 @@
   "lib/content-editor/suggestion-batch.ts",
   "lib/content-editor/suggestion-tasks.ts",
   "lib/attribution/source-signals.ts",
-  "lib/dashboard/site-notifications.ts"
+  "lib/dashboard/site-notifications.ts",
+  "lib/site-pages/registry.ts"
  ]
 }

@@ -48,9 +48,9 @@ type Delegate = {
 export async function generateUniqueSlug(
   delegate: Delegate,
   base: string,
-  options: { fallbackPrefix?: string; currentId?: string } = {}
+  options: { fallbackPrefix?: string; currentId?: string; reserved?: (slug: string) => boolean } = {}
 ): Promise<string> {
-  const { fallbackPrefix = "item", currentId } = options;
+  const { fallbackPrefix = "item", currentId, reserved } = options;
   let slug = slugify(base);
   if (!slug) slug = `${fallbackPrefix}-${Date.now().toString(36)}`;
 
@@ -62,7 +62,7 @@ export async function generateUniqueSlug(
     const value = suffix === 1 ? candidate : `${candidate}-${suffix}`;
     const where: any = { slug: value };
     if (currentId) where.id = { not: currentId };
-    const existing = await delegate.findFirst({ where, select: { id: true } });
+    const existing = reserved?.(value) ? { id: "reserved" } : await delegate.findFirst({ where, select: { id: true } });
     if (!existing) return value;
     suffix += 1;
     if (suffix > 1000) {
@@ -193,9 +193,11 @@ export async function generateUniqueLocaleSlug(
     fallbackPrefix?: string;
     /** Exclude this translation row when checking  used during updates. */
     currentTranslationId?: string;
+    /** Words the slug may not take (e.g. page slugs at the site root). */
+    reserved?: (slug: string) => boolean;
   }
 ): Promise<string> {
-  const { locale, fallbackPrefix = "item", currentTranslationId } = options;
+  const { locale, fallbackPrefix = "item", currentTranslationId, reserved } = options;
   let slug = slugify(base);
   if (!slug) slug = `${fallbackPrefix}-${Date.now().toString(36)}`;
 
@@ -205,7 +207,7 @@ export async function generateUniqueLocaleSlug(
     const value = suffix === 1 ? candidate : `${candidate}-${suffix}`;
     const where: any = { locale, slug: value };
     if (currentTranslationId) where.id = { not: currentTranslationId };
-    const existing = await translationDelegate.findFirst({
+    const existing = reserved?.(value) ? { id: "reserved" } : await translationDelegate.findFirst({
       where,
       select: { id: true },
     });

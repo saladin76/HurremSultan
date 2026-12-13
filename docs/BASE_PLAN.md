@@ -24,6 +24,10 @@ Items marked **QUESTION** need a decision before anyone acts on them. Nothing in
 4. **Qurbani (owner, 2026-12-04):** campaigns plus cart fields. Each animal and country is an ordinary share campaign in the category bound to the qurbani page; the order line carries the intention and one name per share. Checkout, receipts and the dashboard are reused.
 5. **Ambassadors (owner, 2026-12-04):** reuse Referrals (`/dashboard/referrals`). Waqf circles stay a link for later.
 6. **About-us documents (owner, 2026-12-04):** uploaded from the dashboard, through the existing Booklets screen.
+7. **Page copy (owner, 2026-12-09):** every designed page's text and photos are editable from the dashboard through a new `SitePageContent` store (`/dashboard/site-pages`), with the message files as the design's defaults. See docs/DESIGN_PORT_AUDIT.md section 2.
+8. **Design seed (owner, 2026-12-09):** the design's projects, posts, slides and FAQs are seeded as drafts with nothing raised (`npm run db:seed:design`).
+9. **Monthly giving (owner, 2026-12-09):** keep real recurring payments, and add the design's "reminder only, no charge" option next to them.
+10. **Impact numbers and header (owner, 2026-12-09):** impact numbers are typed in a dashboard setting (empty shows "—"). The header follows the design exactly; "monthly giving" and "blog" move to the footer.
 
 ---
 

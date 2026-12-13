@@ -1894,3 +1894,4 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 - **en, tr, fr, de, es, id, pt** were translated from it for this release and need a native check: every key under `sitePages` in each locale file.
 - `sitePages.bank`, `sitePages.contact`, `sitePages.search`: added 2026-12-04.
 - `sitePages.waqf`, `sitePages.qurbani`, `sitePages.sheIsTheSupport`, `sitePages.getInvolved`, `sitePages.about`, and the extra page entries in `sitePages.search`: added 2026-12-04. The hashtag #هي_السند is kept in Arabic in every locale.
+- `homepage.slider` (home hero slider and trust strip): added 2026-12-13. ar, en and tr are the design's copy; fr, de, es, id and pt were translated and need a native check.

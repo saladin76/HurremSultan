@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Our Endorsements in Video",
     "endVideosPageLead": "Testimonies and endorsements from scholars, public figures, supporters and field partners about the organisation's work  every video published here appears automatically on the homepage.",
     "endViewAll": "All Endorsement Videos",
-    "tagTezkiye": "Endorsement"
+    "tagTezkiye": "Endorsement",
+    "slider": {
+      "label": "Featured campaigns",
+      "donate": "Donate now",
+      "learnMore": "Learn more",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "goTo": "Slide {n}: {title}",
+      "position": "{n} of {total}",
+      "trust1": "Secure 3D payment",
+      "trust2": "Instant email receipt",
+      "trust3": "Zakat and sadaqah in one place",
+      "trust4": "Regular reports on our work"
+    }
   },
   "legal": {
     "tocLabel": "Contents",

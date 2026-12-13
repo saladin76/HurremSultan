@@ -1,5 +1,5 @@
 /** UI-only review for slide translations. No database writes or schema changes. */
-export const SLIDE_LOCALE_FIELDS = ["title", "description", "buttonText"] as const;
+export const SLIDE_LOCALE_FIELDS = ["title", "tag", "description", "buttonText"] as const;
 
 type Field = (typeof SLIDE_LOCALE_FIELDS)[number];
 type SlideDraft = Record<string, unknown>;
@@ -23,7 +23,7 @@ export function reviewSlideTranslations(draft: SlideDraft, locales: readonly str
   const review: SlideTranslationReview = { complete: [], missing: [], incomplete: [] };
   for (const locale of locales) {
     const title = formField(draft, "title", locale);
-    const hasOtherText = Boolean(formField(draft, "description", locale) || formField(draft, "buttonText", locale));
+    const hasOtherText = Boolean(formField(draft, "tag", locale) || formField(draft, "description", locale) || formField(draft, "buttonText", locale));
     if (title) review.complete.push(locale);
     else if (hasOtherText) review.incomplete.push(locale);
     else review.missing.push(locale);
@@ -33,13 +33,14 @@ export function reviewSlideTranslations(draft: SlideDraft, locales: readonly str
 
 type SavedSlide = {
   title?: unknown;
+  tag?: unknown;
   description?: unknown;
   image?: unknown;
   showButton?: unknown;
   buttonText?: unknown;
   buttonLink?: unknown;
   isActive?: unknown;
-  translations?: Array<{ locale: string; title?: unknown; description?: unknown; buttonText?: unknown }>;
+  translations?: Array<{ locale: string; title?: unknown; tag?: unknown; description?: unknown; buttonText?: unknown }>;
 };
 
 /**
@@ -49,7 +50,7 @@ type SavedSlide = {
  */
 export function slidePersistenceIssues(draft: SlideDraft, saved: SavedSlide, locales: readonly string[]): string[] {
   const issues: string[] = [];
-  const scalars = ["title", "description", "image", "buttonText", "buttonLink"] as const;
+  const scalars = ["title", "tag", "description", "image", "buttonText", "buttonLink"] as const;
   for (const field of scalars) {
     if (cleaned(draft[field]) !== cleaned(saved[field])) issues.push(field);
   }

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { miaPath } from "@/lib/minbar/routes";
-import { SITE_WHATSAPP_URL, siteSocialLinks } from "@/lib/site-config";
+import { identitySocialLinks, identityWhatsappUrl } from "@/lib/site-pages/identity";
+import { getSiteIdentity } from "@/lib/site-pages/service";
 import SitePage, { forwardArrow } from "../SitePage";
 import VolunteerForm from "./VolunteerForm";
 
@@ -10,7 +11,7 @@ import VolunteerForm from "./VolunteerForm";
  *
  * Four doors (donate, volunteer, ambassador, gift), the volunteer application (posted to the
  * dashboard inbox, see `VolunteerForm`) and the "stay informed" band, whose channels are the
- * foundation's WhatsApp plus the social accounts configured in `SITE_CONFIG.social`.
+ * foundation's WhatsApp plus the social accounts configured in the site identity.
  *
  * The design's sidebar note about attaching a criminal record / proof of residence is left
  * out together with the form's file field: the app has no upload endpoint fit for private
@@ -18,11 +19,12 @@ import VolunteerForm from "./VolunteerForm";
  */
 export default async function GetInvolvedPage({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "sitePages.getInvolved" });
+  const identity = await getSiteIdentity();
   const arrow = forwardArrow(locale);
   const door = "flex min-h-[220px] flex-col gap-2.5 rounded-[26px] p-7";
   const channels = [
-    { network: "whatsapp", href: SITE_WHATSAPP_URL },
-    ...siteSocialLinks().map((s) => ({ network: s.network as string, href: s.href })),
+    { network: "whatsapp", href: identityWhatsappUrl(identity) },
+    ...identitySocialLinks(identity).map((s) => ({ network: s.network as string, href: s.href })),
   ];
 
   return (

@@ -24,10 +24,11 @@ import { reviewSlideTranslations, slidePersistenceIssues } from "../../_componen
 
 const LOCALE_FIELDS: readonly LocaleFormField[] = [
   { name: 'title', get label() { return dt("العنوان"); } },
+  { name: 'tag', get label() { return dt("الوسم فوق العنوان"); } },
   { name: 'description', get label() { return dt("الوصف"); }, multiline: true },
   { name: 'buttonText', get label() { return dt("نص الزر"); } },
 ];
-const LOCALE_FIELD_NAMES = ['title', 'description', 'buttonText'] as const;
+const LOCALE_FIELD_NAMES = ['title', 'tag', 'description', 'buttonText'] as const;
 type LocaleShape = { [K in `${(typeof LOCALE_FIELD_NAMES)[number]}_${TranslationLocale}`]: z.ZodOptional<z.ZodString> };
 const LOCALE_SHAPE = Object.fromEntries(
   TRANSLATION_LOCALES.flatMap((locale) => LOCALE_FIELD_NAMES.map((f) => [localeKey(f, locale), z.string().optional()]))
@@ -35,6 +36,7 @@ const LOCALE_SHAPE = Object.fromEntries(
 
 const schema = z.object({
   title: z.string().min(1, dt("مطلوب")),
+  tag: z.string().optional(),
   description: z.string().optional(),
   image: z.string().optional(),
   showButton: z.boolean(),
@@ -55,7 +57,7 @@ export default function EditSlidePage() {
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      title: '', description: '', image: '', showButton: true, buttonText: '', buttonLink: '#quick_donate', isActive: true,
+      title: '', tag: '', description: '', image: '', showButton: true, buttonText: '', buttonLink: '#quick_donate', isActive: true,
       ...localeDefaults(LOCALE_FIELD_NAMES),
     },
   });
@@ -67,6 +69,7 @@ export default function EditSlidePage() {
         const getTr = (locale: string) => d.translations?.find((t: { locale: string }) => t.locale === locale);
         form.reset({
           title: d.title ?? '',
+          tag: d.tag ?? '',
           description: d.description ?? '',
           image: d.image ?? '',
           showButton: d.showButton ?? true,
@@ -108,6 +111,7 @@ export default function EditSlidePage() {
     try {
       await axios.put('/api/slides/' + params.id, {
         title: values.title,
+        tag: values.tag,
         description: values.description,
         image: values.image,
         showButton: values.showButton,
@@ -183,6 +187,7 @@ export default function EditSlidePage() {
             arabic={
               <Card className="p-6 space-y-4">
                 <FormField control={form.control} name="title" render={({ field }) => (<FormItem><FormLabel>{dt("العنوان")}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="tag" render={({ field }) => (<FormItem><FormLabel>{dt("الوسم فوق العنوان")}</FormLabel><FormControl><Input {...field} placeholder={dt("مثال: اليمن")} /></FormControl></FormItem>)} />
                 <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>{dt("الوصف")}</FormLabel><FormControl><Textarea {...field} rows={3} /></FormControl></FormItem>)} />
                 <FormField control={form.control} name="buttonText" render={({ field }) => (<FormItem><FormLabel>{dt("نص الزر")}</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>)} />
               </Card>

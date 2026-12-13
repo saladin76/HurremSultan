@@ -20,6 +20,7 @@ import { isKnownLocale } from "@/lib/locales";
 export const SLIDE_WITH_TRANSLATIONS_SELECT = {
   id: true,
   title: true,
+  tag: true,
   description: true,
   image: true,
   showButton: true,
@@ -28,13 +29,14 @@ export const SLIDE_WITH_TRANSLATIONS_SELECT = {
   isActive: true,
   order: true,
   translations: {
-    select: { locale: true, title: true, description: true, buttonText: true },
+    select: { locale: true, title: true, tag: true, description: true, buttonText: true },
   },
 } as const;
 
 export interface SlideTranslationInput {
   locale: string;
   title: string;
+  tag: string;
   description: string;
   buttonText: string;
 }
@@ -55,7 +57,7 @@ function str(v: unknown): string {
 }
 
 /**
- * `translations` is `{ [locale]: { title, description, buttonText } }`.
+ * `translations` is `{ [locale]: { title, tag, description, buttonText } }`.
  * Arabic lives on the base model, so an `ar` key is always ignored.
  */
 export function parseSlideTranslations(translations: unknown): ParsedSlideTranslations {
@@ -75,6 +77,7 @@ export function parseSlideTranslations(translations: unknown): ParsedSlideTransl
     write.push({
       locale,
       title,
+      tag: str(t.tag),
       description: str(t.description),
       buttonText: str(t.buttonText),
     });
@@ -89,6 +92,7 @@ export function parseSlideTranslations(translations: unknown): ParsedSlideTransl
 export function buildSlideScalars(body: Record<string, unknown>) {
   return {
     title: str(body.title),
+    tag: str(body.tag),
     description: str(body.description),
     image: str(body.image),
     showButton: body.showButton !== false,
@@ -109,6 +113,7 @@ export function buildSlideScalars(body: Record<string, unknown>) {
 export function buildSlideScalarPatch(body: Record<string, unknown>) {
   const patch: Record<string, unknown> = {};
   if (body.title !== undefined) patch.title = str(body.title);
+  if (body.tag !== undefined) patch.tag = str(body.tag);
   if (body.description !== undefined) patch.description = str(body.description);
   if (body.image !== undefined) patch.image = str(body.image);
   if (body.showButton !== undefined) patch.showButton = body.showButton !== false;

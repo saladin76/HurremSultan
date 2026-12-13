@@ -19,9 +19,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const slide = await prisma.slide.findUnique({
       where: { id },
       select: {
-        id: true, title: true, description: true, image: true,
+        id: true, title: true, tag: true, description: true, image: true,
         showButton: true, buttonText: true, buttonLink: true, isActive: true, order: true,
-        translations: { select: { locale: true, title: true, description: true, buttonText: true } },
+        translations: { select: { locale: true, title: true, tag: true, description: true, buttonText: true } },
       },
     });
     if (!slide) return NextResponse.json({ error: 'Slide not found' }, { status: 404 });
@@ -30,6 +30,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return NextResponse.json({
       ...slide,
       title: t?.title ?? slide.title,
+      tag: t?.tag ?? slide.tag,
       description: t?.description ?? slide.description,
       buttonText: t?.buttonText ?? slide.buttonText,
     });
@@ -74,8 +75,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
                   ? {
                       upsert: write.map((t) => ({
                         where: { slideId_locale: { slideId: id, locale: t.locale } },
-                        update: { title: t.title, description: t.description, buttonText: t.buttonText },
-                        create: { locale: t.locale, title: t.title, description: t.description, buttonText: t.buttonText },
+                        update: { title: t.title, tag: t.tag, description: t.description, buttonText: t.buttonText },
+                        create: { locale: t.locale, title: t.title, tag: t.tag, description: t.description, buttonText: t.buttonText },
                       })),
                     }
                   : {}),

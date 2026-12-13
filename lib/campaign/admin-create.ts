@@ -16,6 +16,7 @@ import { parseSuggestedShareCounts } from "./campaign-modes";
 import { parseShareLabels } from "./share-labels";
 import { parseCategoryPriorities } from "./categories";
 import { generateUniqueLocaleSlug, generateUniqueSlug } from "@/lib/slug";
+import { isReservedRootSlug } from "@/lib/minbar/reserved-slugs";
 
 function asInputJson(value: unknown): Prisma.InputJsonValue | undefined {
   if (value === undefined || value === null) return undefined;
@@ -114,11 +115,13 @@ export async function createAdminCampaign(
             generateCampaignSlug: (base) =>
               generateUniqueSlug(tx.campaign, base, {
                 fallbackPrefix: "campaign",
+                reserved: isReservedRootSlug,
               }),
             generateTranslationSlug: (locale, base) =>
               generateUniqueLocaleSlug(tx.campaignTranslation, base, {
                 locale,
                 fallbackPrefix: "campaign",
+                reserved: isReservedRootSlug,
               }),
             createCampaign: (data) =>
               tx.campaign.create({

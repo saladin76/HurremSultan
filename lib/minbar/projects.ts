@@ -18,6 +18,7 @@ import { selectProjectImages } from "@/lib/minbar/project-image-fallback";
 import { mergeProjectPriorityGroups } from "@/lib/minbar/project-order";
 import { parseCategoryPriorities } from "@/lib/campaign/categories";
 import { orderProjectsInCategory } from "@/lib/content-editor/project-order";
+import { localizeSlideLink } from "@/lib/minbar/slide-link";
 import { RANKED_CAMPAIGNS, UNRANKED_CAMPAIGNS } from "@/lib/campaign/priority-filter";
 import type { CartFreqKey } from "@/lib/minbar/cart";
 import type { Prisma } from "@prisma/client";
@@ -650,8 +651,14 @@ export async function listProjectsByRegion(
 export interface MinbarSlide {
   id: string;
   title: string;
+  /** The pill over the title; empty when none. */
+  tag: string;
+  /** The line under the title; empty when none. */
+  text: string;
+  /** The button's label; empty means the page's default ("Donate now"). */
+  buttonText: string;
   image: string | null;
-  /** Where the slide leads. Empty when the editor set no link. */
+  /** Where the slide leads, as a path in this locale (`localizeSlideLink`). Empty when the editor set no link. */
   href: string;
 }
 
@@ -663,13 +670,16 @@ export async function listSlides(locale: string): Promise<MinbarSlide[]> {
       select: {
         id: true,
         title: true,
+        tag: true,
+        description: true,
+        buttonText: true,
         image: true,
         buttonLink: true,
         showButton: true,
         translations: {
           where: translationLocaleWhere(locale),
           take: 2,
-          select: { locale: true, title: true },
+          select: { locale: true, title: true, tag: true, description: true, buttonText: true },
         },
       },
     });
@@ -679,10 +689,15 @@ export async function listSlides(locale: string): Promise<MinbarSlide[]> {
       return {
         id: row.id,
         title: t?.title || row.title,
+        /* A translation replaces the whole slide's wording, so its blank fields stay blank
+           rather than showing the Arabic beside a translated title. */
+        tag: (t ? t.tag : row.tag) || "",
+        text: (t ? t.description : row.description) || "",
+        buttonText: (t ? t.buttonText : row.buttonText) || "",
         image: row.image || null,
         /* A slide with its button switched off is still a slide; it just does
            not carry a destination. */
-        href: row.showButton ? (row.buttonLink ?? "") : "",
+        href: row.showButton ? localizeSlideLink(row.buttonLink, locale) : "",
       };
     });
   } catch (err) {

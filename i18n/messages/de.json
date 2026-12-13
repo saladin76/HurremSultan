@@ -1947,7 +1947,22 @@
     "endVideosPageTitle": "Unsere Empfehlungen im Video",
     "endVideosPageLead": "Zeugnisse und Empfehlungen von Gelehrten, Persönlichkeiten, Unterstützern und Feldpartnern über die Arbeit der Organisation  jedes hier veröffentlichte Video erscheint automatisch auf der Startseite.",
     "endViewAll": "Alle Empfehlungsvideos",
-    "tagTezkiye": "Empfehlung"
+    "tagTezkiye": "Empfehlung",
+    "slider": {
+      "label": "Ausgewählte Kampagnen",
+      "donate": "Jetzt spenden",
+      "learnMore": "Mehr erfahren",
+      "previous": "Vorherige Folie",
+      "next": "Nächste Folie",
+      "pause": "Diashow anhalten",
+      "play": "Diashow abspielen",
+      "goTo": "Folie {n}: {title}",
+      "position": "{n} von {total}",
+      "trust1": "Sichere 3D-Secure-Zahlung",
+      "trust2": "Sofortige Quittung per E-Mail",
+      "trust3": "Zakat und Sadaqa an einem Ort",
+      "trust4": "Regelmäßige Berichte über unsere Arbeit"
+    }
   },
   "legal": {
     "tocLabel": "Inhalt",
