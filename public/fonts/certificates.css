@@ -91,9 +91,54 @@
 /* ── Brand faces (Hürrem Sultan identity) ─────────────────────────────────
    Used by the receipt and certificate sheets. Hand-maintained: note that
    scripts/vendor-google-fonts.mjs regenerates this file with Cairo/Amiri only.
-   Thmanyah Serif Display (the licensed Arabic display face) is not declared:
-   its files are not in public/fonts yet; the sheets name it first and fall
-   back to IBM Plex Sans Arabic. Add its @font-face here once the files exist. */
+   Thmanyah Serif Display is the only Arabic face of the sheets (checklist
+   item 1). Its files are licensed and git-ignored (docs/BRAND.md); without
+   them the sheets fall back to IBM Plex Sans Arabic. */
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Light.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Regular.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Medium.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Black.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+066A-066D;
+}
 
 /* IBM Plex Sans Arabic arabic */
 @font-face {

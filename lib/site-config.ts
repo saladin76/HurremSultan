@@ -167,18 +167,18 @@ export const SITE_CONFIG = {
     /** Phone for calls, human-readable. */
     phone: "+90 212 525 19 53",
     /** WhatsApp, human-readable. */
-    whatsappDisplay: "+90 501 031 38 93",
+    whatsappDisplay: "+90 501 031 37 93",
     /** WhatsApp, digits only (wa.me). */
-    whatsapp: "905010313893",
+    whatsapp: "905010313793",
     address: "Topkapı Mah. Pazar Tekkesi Sk. No:17, 34093 Fatih / İstanbul",
   },
 
   /** Official accounts. Empty string = the foundation has no account there; it is not rendered. */
   social: {
     youtube: "https://www.youtube.com/@hurremsultanvakfi",
-    instagram: "",
-    facebook: "",
-    x: "",
+    instagram: "https://www.instagram.com/hurremsultanvakfiar/",
+    facebook: "https://www.facebook.com/hurremsultanvakfiar/",
+    x: "https://x.com/hurremsultanvar",
     telegram: "",
   },
 

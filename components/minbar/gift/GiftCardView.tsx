@@ -3,8 +3,10 @@ import type { CSSProperties } from "react";
 import type { GiftCard } from "@/lib/donations/gift-order";
 import { CARD_THEMES } from "@/lib/minbar/gift-page";
 
-const SERIF = "Amiri, 'Noto Naskh Arabic', 'Traditional Arabic', serif";
-const FONTS: Record<GiftCard["font"], string> = { naskh: SERIF, ruqaa: "'Aref Ruqaa', " + SERIF, modern: "inherit" };
+/* Every card text is in the brand face (checklist item 77: no second Arabic
+   font). `card.font` is still stored for old cards, but no longer changes it. */
+const SERIF = `"Thmanyah Serif Display", "IBM Plex Sans Arabic", serif`;
+const FONTS: Record<GiftCard["font"], string> = { naskh: SERIF, ruqaa: SERIF, modern: SERIF };
 const SIZES = { s: 15, m: 17, l: 20 } as const;
 export const GIFT_LOGO_SRC = SITE_CONFIG.logo.full.src;
 export const GIFT_SEAL_SRC = SITE_CONFIG.logo.seal;

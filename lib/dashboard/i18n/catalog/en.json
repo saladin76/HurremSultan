@@ -10301,5 +10301,12 @@
   "الصورة الثانية في الواجهة": "Second hero image",
   "الصورة الصغيرة في الواجهة": "Small hero image",
   "الوسم فوق العنوان": "Tag above the title",
-  "مثال: اليمن": "e.g. Yemen"
+  "مثال: اليمن": "e.g. Yemen",
+  "بوابة بنك زراعات (Nestpay) بنمط 3D Pay. عند اختيارها تمر التبرعات بالبطاقة لمرة واحدة عبرها، بعملة المتبرع إن قبلها حساب البنك وإلا بالليرة.": "Ziraat Bankası gateway (Nestpay), 3D Pay mode. When selected, one-time card donations go through it, in the donor's currency if the bank account accepts it, otherwise in lira.",
+  "غير مهيّأة على الخادم. أضف القيم": "Not configured on the server. Add the values",
+  "وتعمل التبرعات حتى ذلك الحين عبر البركة.": "Until then, donations run through Albaraka.",
+  "مشتركو النشرة البريدية": "Newsletter subscribers",
+  "مؤكَّدون": "Confirmed",
+  "بانتظار التأكيد": "Awaiting confirmation",
+  "تنزيل المؤكَّدين (CSV)": "Download confirmed (CSV)"
 }

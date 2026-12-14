@@ -24,6 +24,7 @@
  */
 
 import { parseLocalAmount, type LocalAmount } from "@/lib/minbar/donation-amount";
+import { PUBLIC_RECURRING, isReminderCadence, type ReminderCadence } from "@/lib/minbar/giving-policy";
 
 /** Donation kind. Drives which proof path (receipt / certificate) applies. */
 export type CartTypeKey = "project" | "zakat" | "waqf" | "recurring" | "extra";
@@ -164,7 +165,46 @@ export const CART_UPDATED_EVENT = "mia:basket-updated";
 export const CART_SCHEMA_VERSION = 2;
 
 export function canToggleCartMonthly(item: Pick<MinbarCartItem, "freqKey">): boolean {
+  if (!PUBLIC_RECURRING) return false;
   return item.freqKey === "once" || item.freqKey === "monthly";
+}
+
+/** Where the donor's reminder choice is kept until the order is placed. */
+export const REMINDER_CHOICE_KEY = "mia_reminder";
+
+/** The reminder the donor asked for in this browser, if any. */
+export function readReminderChoice(): ReminderCadence | null {
+  if (!isBrowser()) return null;
+  try {
+    const value = window.localStorage.getItem(REMINDER_CHOICE_KEY);
+    return isReminderCadence(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeReminderChoice(value: ReminderCadence | null): void {
+  if (!isBrowser()) return;
+  try {
+    if (value) window.localStorage.setItem(REMINDER_CHOICE_KEY, value);
+    else window.localStorage.removeItem(REMINDER_CHOICE_KEY);
+  } catch {
+    /* Private mode: the reminder is simply not offered again. */
+  }
+}
+
+/**
+ * A row as the public site may take it: always one-time while
+ * `PUBLIC_RECURRING` is off. A Friday or monthly row (an old cart, a link,
+ * an old screen) becomes a one-time gift plus a reminder at that cadence.
+ */
+export function oneTimeRow(item: MinbarCartItem): MinbarCartItem {
+  if (PUBLIC_RECURRING || item.freqKey === "once") return item;
+  if (item.freqKey === "friday" || item.freqKey === "monthly") writeReminderChoice(item.freqKey);
+  const next: MinbarCartItem = { ...item, freqKey: "once" };
+  delete next._autoMonthly;
+  delete next.schedule;
+  return next;
 }
 
 /** A monthly shortcut must never replace a daily or Friday commitment. */
@@ -323,7 +363,7 @@ export function readCart(resolveTitle?: (title: string) => string | undefined): 
     if (!Array.isArray(stored)) return [];
     return stored
       .filter((row): row is Record<string, unknown> => !!row && typeof row === "object")
-      .map((row) => migrateItem(row, resolveTitle));
+      .map((row) => oneTimeRow(migrateItem(row, resolveTitle)));
   } catch {
     // A corrupt value must not take the whole page down; an empty cart is
     // recoverable, a thrown render is not.
@@ -347,7 +387,7 @@ export function writeCart(items: MinbarCartItem[]): void {
 
 /** Append an item and persist. Returns the new cart. */
 export function addToCart(item: MinbarCartItem): MinbarCartItem[] {
-  const next = [...readCart(), item];
+  const next = [...readCart(), oneTimeRow(item)];
   writeCart(next);
   return next;
 }

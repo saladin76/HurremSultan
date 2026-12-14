@@ -52,10 +52,12 @@ import {
 } from "@/lib/minbar/checkout";
 import { firstChargeAfterCheckout, frequencyOfOrderType, scheduleRuleFor } from "@/lib/donations/recurring-schedule";
 import { withDonationToken } from "@/lib/donations/access-token-link";
-import { clearCart, holdCartForPayment, readTeamSupport, readTeamSupportLocal, readTeamSupportRecurring, rememberCheckoutAttempt, teamSupportIsRecurring } from "@/lib/minbar/cart";
+import { clearCart, holdCartForPayment, readReminderChoice, readTeamSupport, readTeamSupportLocal, readTeamSupportRecurring, rememberCheckoutAttempt, teamSupportIsRecurring, writeReminderChoice } from "@/lib/minbar/cart";
+import { PUBLIC_RECURRING, type ReminderCadence } from "@/lib/minbar/giving-policy";
 import { fetchGlobalSettings } from "@/lib/global-settings-client";
 import { useReferralCode } from "@/hooks/useReferralCode";
 import { resolveGateway, type MainGateway } from "@/lib/payment-gateway";
+import { ziraatCardFields } from "@/lib/ziraat-card";
 import type { MinbarProject } from "@/lib/minbar/projects";
 import type { MinbarCategoryTitle } from "@/lib/minbar/category-page";
 import { CardPreview } from "./CardPreview";
@@ -104,6 +106,11 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
   const tCert = useTranslations("certificates");
   const { lineTooSmall, minLabel, lineValue, inLocal } = useDonationAmount();
   const tGive = useTranslations("CardGive");
+  const tRemind = useTranslations("reminders");
+  /* A free Friday / monthly reminder, never a charge (BASE_PLAN decision 9). */
+  const [reminder, setReminder] = useState<ReminderCadence | null>(null);
+  useEffect(() => { if (!PUBLIC_RECURRING) setReminder(readReminderChoice()); }, []);
+  const chooseReminder = (value: ReminderCadence | null) => { setReminder(value); writeReminderChoice(value); };
   const { items, hydrated, replace } = useMinbarCart();
   useHealLegacyRows(items, replace, hydrated);
 
@@ -183,6 +190,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
     albarakaUseOOS: boolean;
     albarakaConfigured: boolean;
     albarakaRecurringReady: boolean;
+    ziraatConfigured: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -198,6 +206,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
           albarakaUseOOS: settings.albarakaUseOOS,
           albarakaConfigured: settings.albarakaConfigured,
           albarakaRecurringReady: settings.albarakaRecurringReady === true,
+          ziraatConfigured: settings.ziraatConfigured === true,
         });
       })
       .catch(() => {
@@ -273,6 +282,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
   const fallbackGateway = resolveGateway({
     mainGateway: gatewayConfig?.mainGateway ?? "STRIPE",
     payforEnabled: gatewayConfig?.payforEnabled ?? true,
+    ziraatReady: gatewayConfig?.ziraatConfigured ?? false,
     currency,
     donationType: orderTypeForCart,
   });
@@ -304,7 +314,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
   useEffect(() => {
     const abort = new AbortController();
     setSavedCards([]); setSelectedCardId(""); setCardCvc("");
-    if (session?.user?.id && needsOwnCardForm && (gateway === "ALBARAKA" || gateway === "PAYFOR")) {
+    if (session?.user?.id && needsOwnCardForm && (gateway === "ALBARAKA" || gateway === "PAYFOR" || gateway === "ZIRAAT")) {
       void fetch("/api/credit-cards", { signal: abort.signal, cache: "no-store" }).then(async response => {
         if (!response.ok) return;
         const data = await response.json();
@@ -413,6 +423,11 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
         guest: { firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim(), phone: phone.trim() },
       });
       rememberCheckoutAttempt(donation.id);
+      /* Asked before the bank page opens: a navigation would cancel it. Never blocks the payment. */
+      if (!PUBLIC_RECURRING && reminder) {
+        await fetch("/api/reminders", { method: "POST", signal: AbortSignal.timeout(4000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ donationId: donation.id, cadence: reminder }) }).catch(() => undefined);
+        writeReminderChoice(null);
+      }
 
       if (gateway === "STRIPE") {
         /* The route returns the secret; the browser confirms it with the card
@@ -472,7 +487,10 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
               Cvv2: cardCvc,
               CardHolderName: cardName,
             }
-          : gateway === "PAYFOR" ? { Cvv2: cardCvc } : {};
+          : gateway === "PAYFOR" ? { Cvv2: cardCvc }
+          : gateway === "ZIRAAT"
+            ? cardToUse ? { cv2: cardCvc } : ziraatCardFields({ number: cardNumber, month: expiryMonth, year: expiryYear, cvv: cardCvc })
+            : {};
 
       /* The basket is held under this order, not emptied: a donor who comes back
          from the bank page, or is declined, still finds it. CartPendingCheck
@@ -785,7 +803,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
               <div className="flex justify-between gap-3 border-t pt-3 text-lg font-bold"><span>{tCart("totalForCurrency", { currency })}</span><b dir="ltr">{pricingReady ? money.formatLocal(payableDisplayTotal, { maximumFractionDigits: 2 }) : tSystem("processing")}</b></div>
             </section>
             {method === "card" && (currency === "USD" || inLocal) ? <PaymentCurrencyNotice gateway={gateway} currency={currency} amount={payableDisplayTotal} phone={phone} /> : null}
-            {requiresVerificationChoice ? <AlbarakaVerificationChoice value={verificationMode} onChange={setVerificationMode} disabled={submitting} invalid={!verificationMode && error === t("verificationRequired")} /> : method === "card" && (gateway === "PAYFOR" || (gateway === "ALBARAKA" && planFrequency)) ? <AlbarakaVerificationChoice value={gateway === "PAYFOR" ? "3D" : albarakaSecurityMode} onChange={() => {}} fixed /> : null}
+            {requiresVerificationChoice ? <AlbarakaVerificationChoice value={verificationMode} onChange={setVerificationMode} disabled={submitting} invalid={!verificationMode && error === t("verificationRequired")} /> : method === "card" && (gateway === "PAYFOR" || gateway === "ZIRAAT" || (gateway === "ALBARAKA" && planFrequency)) ? <AlbarakaVerificationChoice value={gateway === "PAYFOR" || gateway === "ZIRAAT" ? "3D" : albarakaSecurityMode} onChange={() => {}} fixed /> : null}
 
             {belowMinimum ? (
               <div role="alert" style={{ display: "grid", gap: 6, fontSize: 13, lineHeight: 1.7, fontWeight: 800, color: "var(--red)", padding: "10px 12px", background: "rgba(0,116,90,.06)", border: "1px solid rgba(0,116,90,.3)", borderRadius: 8 }}>
@@ -804,6 +822,21 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
                 <span>{recurringBillingPolicy(locale, planFrequency)}</span>
                 <span style={{ color: "var(--muted)" }}>{tRecurring("nextChargeOn", { date: nextChargeText })}</span>
               </div>
+            ) : null}
+
+            {!PUBLIC_RECURRING ? (
+              <details className="pay-reminder" open={reminder !== null} style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "10px 14px", background: "#fff" }}>
+                <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 800, color: "var(--deep)" }}>{tRemind("optIn")}</summary>
+                <div role="radiogroup" aria-label={tRemind("title")} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+                  {([null, "friday", "monthly"] as const).map((value) => (
+                    <label key={value ?? "none"} style={{ display: "inline-flex", alignItems: "center", gap: 7, minHeight: 40, padding: "0 14px", borderRadius: 999, border: `1px solid ${reminder === value ? "var(--red)" : "var(--line)"}`, background: reminder === value ? "var(--brand-primary-soft)" : "#fff", fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>
+                      <input type="radio" name="reminder" checked={reminder === value} onChange={() => chooseReminder(value)} style={{ accentColor: "var(--red)" }} />
+                      {tRemind(value ?? "none")}
+                    </label>
+                  ))}
+                </div>
+                <p style={{ margin: "8px 0 0", fontSize: 12.5, lineHeight: 1.7, color: "var(--muted)" }}>{tRemind("noCharge")} {reminder ? tRemind("afterPayment") : null}</p>
+              </details>
             ) : null}
 
             <button

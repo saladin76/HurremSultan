@@ -12,6 +12,7 @@ import { Prisma } from "@prisma/client";
 import { isMainGateway, parseMainGateway } from "@/lib/payment-gateway";
 import { albaraka2DConfig, isAlbarakaConfigured, isAlbarakaRecurringCheckoutReady } from "@/lib/albaraka";
 import { auditActorFromDashboardSession, writeAuditLog } from "@/lib/audit-log";
+import { isZiraatConfigured } from "@/lib/ziraat";
 import { parseCartUpsell, validateCartUpsellBody } from "@/lib/minbar/cart-upsell";
 
 /** Fetch the single GlobalSettings record, creating an empty one on first read. */
@@ -53,6 +54,8 @@ export async function GET() {
       albarakaUseOOS: false,
       albarakaConfigured: isAlbarakaConfigured(albaraka),
       albarakaRecurringReady: isAlbarakaRecurringCheckoutReady(),
+      // Ziraat Bankası (Nestpay) has its env values; a ZIRAAT main gateway without them runs on Albaraka.
+      ziraatConfigured: isZiraatConfigured(),
     });
   } catch (e) {
     console.error("Error fetching global settings:", e);
@@ -164,7 +167,7 @@ export async function PUT(request: NextRequest) {
     if (body.mainGateway !== undefined) {
       if (!isMainGateway(body.mainGateway)) {
         return NextResponse.json(
-          { error: 'mainGateway must be "STRIPE", "ALBARAKA" or "PAYFOR"' },
+          { error: 'mainGateway must be "STRIPE", "ALBARAKA", "PAYFOR" or "ZIRAAT"' },
           { status: 400 }
         );
       }
@@ -183,6 +186,9 @@ export async function PUT(request: NextRequest) {
       // PayFor as main needs PayFor switched on (this request or already saved).
       if (body.mainGateway === "PAYFOR" && (body.payforEnabled === false || (body.payforEnabled === undefined && (await prisma.globalSettings.findFirst({ orderBy: { createdAt: "asc" }, select: { payforEnabled: true } }))?.payforEnabled === false))) {
         return NextResponse.json({ error: "Turn PayFor on before making it the main gateway." }, { status: 400 });
+      }
+      if (body.mainGateway === "ZIRAAT" && !isZiraatConfigured()) {
+        return NextResponse.json({ error: "Ziraat Bankası is not configured on the server (ZIRAAT_CLIENT_ID, ZIRAAT_STORE_KEY and ZIRAAT_3D_URL are needed)." }, { status: 400 });
       }
       updateData.mainGateway = body.mainGateway;
     }

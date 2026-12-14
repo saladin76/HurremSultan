@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
 import { useSearchParams } from "next/navigation";
+import Cookies from "js-cookie";
+import { CURRENCY_COOKIE_UPDATED_EVENT } from "@/components/CurrencyFromUrlSync";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { Toaster, toast } from "react-hot-toast";
@@ -94,6 +97,8 @@ export default function DonationFailedPage() {
   const searchParams = useSearchParams();
   const donationId = searchParams?.get("donationId") ?? "";
   const requestToken = searchParams?.get("t") ?? "";
+  /* The bank refused the card's currency (Ziraat callback, checklist 43). */
+  const currencyRefused = searchParams?.get("reason") === "currency";
 
   const [donation, setDonation] = useState<DonationDetails | null>(null);
   const [loading, setLoading] = useState(Boolean(donationId));
@@ -156,7 +161,8 @@ export default function DonationFailedPage() {
   const route: "sameCard" | "otherCard" | "alternate" = !donation ? "sameCard"
     : ROOT_CAUSE_KEYS.includes(resolved.key) || ROOT_CAUSE_CODES.includes(String(donation.providerProcReturnCode ?? "").trim()) ? "alternate"
     : resolved.retryableSameCard ? "sameCard" : "otherCard";
-  const alternateSection = (
+  // Bank transfer is offered on the Turkish site only (checklist item 29).
+  const alternateSection = !showsBankAccounts(locale) ? null : (
     <>
         {/* ───────────── Donate another way: bank transfer ──────────────── */}
         {/* When the card rails themselves refuse, the reliable alternative is an
@@ -215,6 +221,16 @@ export default function DonationFailedPage() {
 
   const isMonthly = Boolean(donation?.subscriptionId);
 
+  /** Same basket, charged in Turkish lira: the currency every Turkish account takes. */
+  const continueInTry = () => {
+    if (!donation || retrying) return;
+    setRetrying(true);
+    Cookies.set("currency", "TRY", { expires: 365 });
+    window.dispatchEvent(new CustomEvent(CURRENCY_COOKIE_UPDATED_EVENT, { detail: { code: "TRY" } }));
+    restoreCheckoutAttempt(donation.id);
+    window.location.assign(miaPath("checkout", locale));
+  };
+
   const handleRetry = async () => {
     if (!donation || retrying) return;
     if (donation.paidAt) {
@@ -238,7 +254,7 @@ export default function DonationFailedPage() {
        back sends the donor straight to the card fields, in their own currency.
        No clone is created here: it could never be charged from this page, and
        every one used to be left behind as an abandoned order. */
-    const cardRail = ["PAYFOR", "ALBARAKA", "STRIPE"].includes((donation.provider ?? "").toUpperCase());
+    const cardRail = ["PAYFOR", "ALBARAKA", "STRIPE", "ZIRAAT"].includes((donation.provider ?? "").toUpperCase());
     if (cardRail) {
       toast.success(t("retry.payforHint"));
       router.push(`/${slugFor("projects", locale)}`);
@@ -461,6 +477,15 @@ export default function DonationFailedPage() {
               )}
             </div>
 
+            {currencyRefused && donation.currency !== "TRY" && !isMonthly ? (
+              <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                <p className="mb-3">{t("retry.currencyRefused")}</p>
+                <Button onClick={continueInTry} disabled={retrying} size="lg" className="w-full sm:w-auto bg-[#A5243D] hover:bg-[#7D1830] text-white font-semibold gap-2 px-6">
+                  {t("retry.continueInTry")}
+                  <Arrow className="w-4 h-4" />
+                </Button>
+              </div>
+            ) : null}
             <Button
               onClick={handleRetry}
               disabled={retrying}

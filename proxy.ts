@@ -152,6 +152,13 @@ function localizedResponse(req: NextRequest) {
     }
   }
 
+  // Checklist 26: a link in one language stays in that language; the shell
+  // offers the visitor's own (from their country) in a small bar instead.
+  const suggestedLocale = localeForCountry(countryFromHeaders(req));
+  if (suggestedLocale && req.cookies.get('suggested_locale')?.value !== suggestedLocale) {
+    response.cookies.set('suggested_locale', suggestedLocale, { maxAge: 60 * 60 * 24, path: '/', sameSite: 'lax' });
+  }
+
   if (normalized) {
     response.cookies.set('currency', normalized, {
       maxAge: CURRENCY_COOKIE_MAX_AGE,

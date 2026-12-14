@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { LIVE_SITE_REDIRECTS, redirectLiveSitePath } from "../../lib/minbar/live-site-redirects";
 import { redirectLegacyPath } from "../../lib/minbar/slug-routing";
-import { SLUGS, type MinbarRoute } from "../../lib/minbar/routes";
+import { SLUGS, miaPath, type MinbarRoute } from "../../lib/minbar/routes";
 import { DESIGN_CATEGORIES, DESIGN_POSTS, DESIGN_PROJECTS } from "../../prisma/seed-design/data";
 
 /** Every URL in the live site's sitemaps (hurremsultanvakfi.org, read 2026-12-13). */
@@ -69,4 +69,10 @@ test("hero slide links written the short way land on a page", async () => {
   assert.equal(localizeSlideLink("#quick_donate", "ar"), "#quick_donate");
   assert.equal(localizeSlideLink("https://example.org/x", "ar"), "https://example.org/x");
   assert.equal(localizeSlideLink("  ", "ar"), "");
+});
+
+test("the bank-accounts page is on the Turkish site only (checklist item 29)", () => {
+  assert.equal(redirectLiveSitePath("/ar/hsabatna-albnkya")?.path, miaPath("contact", "ar"));
+  assert.equal(redirectLiveSitePath("/en/our-bank-accounts")?.path, miaPath("contact", "en"));
+  assert.equal(redirectLiveSitePath("/tr/banka-hesaplarimiz")?.path, miaPath("bankAccounts", "tr"));
 });

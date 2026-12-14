@@ -122,6 +122,7 @@ export default async function Rootlayout({
     (pickNamespaces(locale, ["homepage"]).homepage as Record<string, string> | undefined)
       ?.orgDescription ?? ""
   );
+  const skipLabel = String((messages.navigation as Record<string, string> | undefined)?.skipToContent ?? "");
   // Direction comes from the locale catalog, not a hand-written check  Urdu is
   // RTL too, and the previous `locale === "ar"` test silently rendered it LTR.
   const dir = localeDirection(locale);
@@ -158,6 +159,8 @@ export default async function Rootlayout({
               <CurrencyFromUrlSync />
             </Suspense>
             <SessionProvider>
+              {/* Checklist 21: first stop for keyboard and screen-reader users. */}
+              <a href="#main-content" className="mia-skip">{skipLabel}</a>
               <PreferredLangSync />
               <ScrollToTop />
               <Header signedIn={!!session?.user} isAdmin={session?.user?.role === "ADMIN"} categories={navCategories} superCategories={superCategories} />
@@ -167,7 +170,7 @@ export default async function Rootlayout({
               {/* No top padding here: the header renders its own spacer, sized
                   from its measured height, because that height changes with the
                   language, the back button and the viewport. */}
-              <main><DonationPauseBanner locale={locale} />{children}</main>
+              <main id="main-content" tabIndex={-1}><DonationPauseBanner locale={locale} />{children}</main>
               <FieldGallery locale={locale} />
               {/* The tagline is the footer's one string from the `homepage`
                   namespace. Passing it in keeps a 10KB bundle out of the shell

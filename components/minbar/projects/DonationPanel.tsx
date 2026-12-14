@@ -6,7 +6,8 @@ import { useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { miaPath } from "@/lib/minbar/routes";
-import { addToCart, type CartFreqKey } from "@/lib/minbar/cart";
+import { addToCart, readReminderChoice, writeReminderChoice, type CartFreqKey } from "@/lib/minbar/cart";
+import { PUBLIC_RECURRING } from "@/lib/minbar/giving-policy";
 import { useMinbarMoney } from "@/hooks/useMinbarMoney";
 import { shareProgress, useShareWording } from "@/hooks/useShareWording";
 import { useProjectPricing } from "@/hooks/useProjectPricing";
@@ -59,6 +60,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
   const pricingReady = code === "USD" || (rate != null && rate > 0);
   const { fromLocal, fromChip, tooSmall, minLabel } = useDonationAmount();
   const tGive = useTranslations("CardGive");
+  const tRemind = useTranslations("reminders");
   const tGift = useTranslations("Gift");
   const shares = project.shares;
   const { t: tShares, unitWord, countLabel } = useShareWording(shares);
@@ -76,6 +78,8 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
   const [picked, setPicked] = useState(0);
   const [custom, setCustom] = useState("");
   const [freq, setFreq] = useState<CartFreqKey>("once");
+  /* No "monthly" charge: an optional free monthly reminder instead (checklist item 86). */
+  const [remind, setRemind] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftError, setGiftError] = useState(false);
   const [giftName, setGiftName] = useState("");
@@ -172,11 +176,19 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
       : {}),
   });
 
+  /* The reminder choice is kept for the order; the checkout sends it with the donation. */
+  const keepReminder = () => {
+    if (PUBLIC_RECURRING) return;
+    if (remind) writeReminderChoice("monthly");
+    else if (readReminderChoice() === "monthly") writeReminderChoice(null);
+  };
+
   const onDonate = () => {
     if (!pricingReady) return;
     if (!(amount > 0)) return;
     if (giftConfigured && !giftReady) { setGiftError(true); setGiftOpen(true); return; }
     if (belowMinimum) return setMinHint(true);
+    keepReminder();
     addToCart(buildItem());
     router.push(miaPath("cart", locale));
   };
@@ -186,6 +198,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
     if (!(amount > 0)) return;
     if (giftConfigured && !giftReady) { setGiftError(true); setGiftOpen(true); return; }
     if (belowMinimum) return setMinHint(true);
+    keepReminder();
     addToCart(buildItem());
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2400);
@@ -318,6 +331,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
         />
       </div>
 
+      {PUBLIC_RECURRING ? (
       <div style={{ display: "grid", gap: 8 }}>
         <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "var(--muted)" }}>{t("frequency")}</span>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 6 }}>
@@ -328,6 +342,15 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
           ))}
         </div>
       </div>
+      ) : (
+        <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13.5, fontWeight: 700, color: "var(--deep)", cursor: "pointer" }}>
+          <input type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, accentColor: "var(--red)", flex: "0 0 auto" }} />
+          <span style={{ display: "grid", gap: 2 }}>
+            {tRemind("projectOptIn")}
+            <span style={{ fontSize: 12, fontWeight: 500, color: "var(--muted)" }}>{tRemind("noCharge")}</span>
+          </span>
+        </label>
+      )}
 
       {/* ── Dedication ─────────────────────────────────────────────────── */}
       <div style={{ display: "grid", gap: 10, paddingTop: 14, borderTop: "1px solid var(--border)" }}>

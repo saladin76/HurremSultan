@@ -26,8 +26,13 @@ Items marked **QUESTION** need a decision before anyone acts on them. Nothing in
 6. **About-us documents (owner, 2026-12-04):** uploaded from the dashboard, through the existing Booklets screen.
 7. **Page copy (owner, 2026-12-09):** every designed page's text and photos are editable from the dashboard through a new `SitePageContent` store (`/dashboard/site-pages`), with the message files as the design's defaults. See docs/DESIGN_PORT_AUDIT.md section 2.
 8. **Design seed (owner, 2026-12-09):** the design's projects, posts, slides and FAQs are seeded as drafts with nothing raised (`npm run db:seed:design`).
-9. **Monthly giving (owner, 2026-12-09):** keep real recurring payments, and add the design's "reminder only, no charge" option next to them.
+9. **Monthly giving (owner, 2026-12-14, replaces the 2026-12-09 answer):** the public site offers a monthly **reminder only**, with no charge, because the bank does not offer automatic monthly debit (checklist). The real recurring code, dashboard and existing subscribers keep working, but new donors cannot choose it.
 10. **Impact numbers and header (owner, 2026-12-09):** impact numbers are typed in a dashboard setting (empty shows "—"). The header follows the design exactly; "monthly giving" and "blog" move to the footer.
+11. **Source of truth (owner, 2026-12-14):** the approved demo (Hurrem-Vakfi-Website-Presentation.pdf) and the 161-item Website-Checklist.pdf come first. `../HurremSultan-design` supplies layout only where the checklist does not contradict it. Progress per item is in docs/CHECKLIST_STATUS.md.
+12. **Languages (owner, 2026-12-14):** keep the 8 locales. The checklist's 6 (with Urdu) is not followed.
+13. **Payments (owner, 2026-12-14):** add a Ziraat 3D Pay card gateway next to Albaraka, PayFor and Stripe. It stays off until its env values are set. Which Ziraat the foundation banks with is not known, so both rails are ready: PayFor (Ziraat Katılım) and ZIRAAT (Ziraat Bankası, Nestpay). See docs/ZIRAAT_SETUP.md. No PayPal, LinkPay or bank-transfer checkout.
+14. **Name and fonts (owner, 2026-12-14):** the Arabic name is spelled حُرّم سلطان. Arabic uses Thmanyah Serif Display only, as checklist item 1 requires (see docs/BRAND.md).
+15. **Concept pages (owner, 2026-12-14):** waqf circles (a band, no backend), qurbani, volunteering and #هي_السند all stay.
 
 ---
 
@@ -276,6 +281,7 @@ Routing lives in `lib/payment-gateway.ts`.
 |---|---|---|
 | **Albaraka Türk EPOS (Posnet 3D, 2D, recurring)** | KEEP | `lib/albaraka.ts`, `lib/donations/albaraka-{3d-verification,checkout-mode,recurring,settlement}.ts`, `app/api/albaraka/{3d/initiate,3d/callback,2d/result}`, crons `recurring-charges` and `monthly-billing`, `lib/card-crypto.ts`, `components/minbar/checkout/{AlbarakaVerificationChoice,SavedCardPicker,CardPreview}.tsx` |
 | **PayFor = Ziraat Katılım 3D Pay** ("ziraat" is not a separate gateway) | KEEP | `lib/payfor.ts`, `app/api/payfor/3dpay/{initiate,ok,fail}`, `components/PayForCardForm.tsx` |
+| **ZIRAAT = Ziraat Bankası Nestpay 3D Pay** (added 2026-12-14; a different bank from PayFor; off until `ZIRAAT_*` is set) | NEW | `lib/ziraat.ts`, `lib/ziraat-card.ts`, `app/api/ziraat/3dpay/{initiate,callback}`, `docs/ZIRAAT_SETUP.md` |
 | **Stripe** | KEEP | `lib/stripe-client.ts`, `lib/stripe-amount.ts`, `lib/donations/reconcile-stripe-donation.ts`, `app/api/stripe/{charge,checkout,fallback,intent,subscribe,webhook}`, `components/StripeCardForm.tsx`, `components/StripePaymentStep.tsx` |
 | Shared routing | KEEP | `lib/donations/payment-routing*.ts`, `donor-gateway-override.ts` (+ `app/api/admin/donor-gateway-override`), `app/api/payments/route`, `lib/donations/bank-operations-*.ts` (refund, reverse and inquiry for Albaraka/PayFor; this is **not** bank transfer) |
 | **PayPal** (Orders v2 + vault) | **REMOVE** | See the PayPal list below |

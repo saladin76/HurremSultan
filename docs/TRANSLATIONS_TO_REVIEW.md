@@ -1895,3 +1895,12 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 - `sitePages.bank`, `sitePages.contact`, `sitePages.search`: added 2026-12-04.
 - `sitePages.waqf`, `sitePages.qurbani`, `sitePages.sheIsTheSupport`, `sitePages.getInvolved`, `sitePages.about`, and the extra page entries in `sitePages.search`: added 2026-12-04. The hashtag #هي_السند is kept in Arabic in every locale.
 - `homepage.slider` (home hero slider and trust strip): added 2026-12-13. ar, en and tr are the design's copy; fr, de, es, id and pt were translated and need a native check.
+
+## Giving reminders (`reminders.*`, `navigation.getInvolved/qurbani/sheIsTheSupport`)
+
+- Added 2026-12-14. **ar** and **en** were written for this release; **tr, fr, de, es, id, pt** were translated and need a native check: every key under `reminders`, plus the three new `navigation` keys.
+
+## Newsletter, skip link, currency refusal (2026-12-14)
+
+- `newsletter.*` (footer signup and its emails), `navigation.skipToContent`, `DonationFailed.retry.currencyRefused` / `continueInTry`. **ar** and **en** were written for this release; **tr, fr, de, es, id, pt** were translated and need a native check.
+- `navigation.localeSuggestText` / `localeSuggestAction` / `localeSuggestDismiss` (language suggestion bar), 2026-12-14: each locale names itself; tr, fr, de, es, id, pt need a native check.

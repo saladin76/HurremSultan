@@ -42,6 +42,7 @@
     "quality:ci": "npm run test:integration-settings && npm run typecheck:baseline && npm run lint:ci",
     "test:content-editors": "node --import tsx --test tests/content-editor/*.test.ts",
     "test:site-pages": "node --import tsx --test tests/site-pages/*.test.ts",
+    "test:payments": "node --import tsx --test tests/payments/*.test.ts tests/reminders/*.test.ts",
     "test:content-editors:browser": "node --import tsx scripts/content-editor-browser-test.mjs",
     "typecheck:content-editor-service": "tsc -p tsconfig.content-editor.json",
     "preflight:release-metadata": "node scripts/finalize-reviewed-dashboard.mjs --check-runtime"

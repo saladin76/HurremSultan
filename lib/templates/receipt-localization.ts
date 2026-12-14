@@ -45,7 +45,8 @@ export function confirmedTryCharge(donation: ReceiptPaymentEvidence): number | n
   if (!donation.paidAt || !Number.isFinite(new Date(donation.paidAt).getTime()) || donation.status && donation.status !== "PAID" || !donation.providerOrderId) return null;
   const raw = record(donation.providerRaw);
   const requests = donation.provider === "ALBARAKA" ? [record(raw.albarakaRequest), record(raw.albarakaRecurring)]
-    : donation.provider === "PAYFOR" ? [record(raw.payforRequest)] : [];
+    : donation.provider === "PAYFOR" ? [record(raw.payforRequest)]
+    : donation.provider === "ZIRAAT" ? [record(raw.ziraatRequest)] : [];
   for (const request of requests) {
     if (request.orderId !== donation.providerOrderId) continue;
     if (donation.provider === "ALBARAKA") {

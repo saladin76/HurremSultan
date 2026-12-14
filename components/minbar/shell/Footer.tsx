@@ -8,6 +8,7 @@ import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
 import { SITE_CONFIG, siteName, siteSocialLinks, type SocialNetwork } from "@/lib/site-config";
 import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 import SocialIcon, { type SocialIconName } from "./SocialIcon";
+import FooterNewsletter from "./FooterNewsletter";
 import type { NavCategory } from "@/lib/minbar/categories";
 import { imageSrcSet, imageUrl } from "@/lib/minbar/image-url";
 
@@ -41,7 +42,7 @@ const COLUMNS: readonly FooterColumn[] = [
       { route: "projects", key: "allProjects" },
       { route: "zakatCalculator", key: "zakatCalculator" },
       { route: "waqf", key: "waqf" },
-      { route: "recurring", key: "recurring" },
+      { route: "qurbani", key: "qurbani" },
       { route: "cart", key: "cart" },
     ],
   },
@@ -186,6 +187,8 @@ export default function Footer({
               "linear-gradient(180deg, rgba(23,62,72,.96) 0%, rgba(23,62,72,.92) 36%, rgba(23,62,72,.66) 58%, rgba(23,62,72,.2) 78%, rgba(23,62,72,0) 100%)",
           }}
         />
+
+        <FooterNewsletter />
 
         <div
           className="cols"

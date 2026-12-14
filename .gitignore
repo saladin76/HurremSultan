@@ -68,5 +68,5 @@ e2e/.artifacts/
 /.artifacts/
 
 # Thmanyah Serif Display is licensed: embed it in the built site, never commit or host the files
-# for download (see docs/BRAND.md). Put thmanyahserifdisplay-{Light,Regular,Medium,Bold,Black}.woff2 here.
+# for download (see docs/BRAND.md). Layout: <family>/woff2/<family>-<Weight>.woff2 for thmanyahserifdisplay, thmanyahseriftext, thmanyahsans.
 public/fonts/thmanyah/

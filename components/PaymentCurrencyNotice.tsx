@@ -5,7 +5,7 @@ import type { ResolvedGateway } from "@/lib/payment-gateway";
 import { withLatn } from "@/lib/i18n/latn";
 export function PaymentCurrencyNotice({ gateway, currency, amount, phone = "" }: { gateway: ResolvedGateway; currency: string; amount: number; phone?: string }) {
  const t = useTranslations("DonationDialog"), locale = useLocale();
- const enabled = gateway === "PAYFOR" && currency !== "TRY" && amount > 0;
+ const enabled = (gateway === "PAYFOR" || gateway === "ZIRAAT") && currency !== "TRY" && amount > 0;
  const key = JSON.stringify([currency, amount, phone]);
  const [quote, setQuote] = useState<{ key: string; amount: number } | null>(null);
  useEffect(() => {
@@ -14,7 +14,7 @@ export function PaymentCurrencyNotice({ gateway, currency, amount, phone = "" }:
   const timer = setTimeout(() => {
    void fetch("/api/payments/route", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ currency, amount, phone }) }).then(async response => {
     const result = await response.json();
-    if (response.ok && result.gateway === "PAYFOR" && typeof result.quote?.amountTRY === "number" && !controller.signal.aborted) setQuote({ key, amount: result.quote.amountTRY });
+    if (response.ok && (result.gateway === "PAYFOR" || result.gateway === "ZIRAAT") && typeof result.quote?.amountTRY === "number" && !controller.signal.aborted) setQuote({ key, amount: result.quote.amountTRY });
    }).catch(() => undefined);
   }, 250);
   return () => { clearTimeout(timer); controller.abort(); };

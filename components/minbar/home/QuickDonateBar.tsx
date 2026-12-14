@@ -8,6 +8,7 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { LOCALES } from "@/lib/locales";
 import { miaPath } from "@/lib/minbar/routes";
 import { addToCart, type CartFreqKey } from "@/lib/minbar/cart";
+import { PUBLIC_RECURRING } from "@/lib/minbar/giving-policy";
 import { formatMoney } from "@/lib/minbar/money";
 import { useMinbarMoney } from "@/hooks/useMinbarMoney";
 import {
@@ -127,7 +128,7 @@ export default function QuickDonateBar({ config, projects }: { config: QuickDona
   /* ── State ──────────────────────────────────────────────────────────── */
 
   const [destination, setDestination] = useState<string>(initialDestination);
-  const [freq, setFreq] = useState<CartFreqKey>(config.defaultFrequency);
+  const [freq, setFreq] = useState<CartFreqKey>(PUBLIC_RECURRING ? config.defaultFrequency : "once");
   const [amount, setAmount] = useState<number>(presets.amounts[suggested]);
   /** "" = a preset is selected; digits = the free field is in use. */
   const [custom, setCustom] = useState("");
@@ -185,7 +186,8 @@ export default function QuickDonateBar({ config, projects }: { config: QuickDona
   if (!config.enabled || (!config.dockDesktop && !config.dockMobile)) return null;
 
   const hasDestinations = config.genericDestinations.length + shownProjects.length > 1;
-  const hasFrequencies = config.frequencies.length > 1;
+  // Project, amount and pay in one line, no "monthly" (checklist item 60).
+  const hasFrequencies = PUBLIC_RECURRING && config.frequencies.length > 1;
 
   /* ── The destination select ───────────────────────────────────────────
      Radix in a portal, so the list is never clipped by the bar (which clips

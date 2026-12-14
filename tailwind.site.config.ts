@@ -48,12 +48,15 @@ export default {
         /* Home hero slider: the text of a new slide, and the timer of the current one. */
         "hero-in": { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
         "hero-progress": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
+        /* Slow zoom on the current slide photo (Ken Burns, checklist item 45). */
+        "ken-burns": { from: { transform: "scale(1)" }, to: { transform: "scale(1.09)" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "hero-in": "hero-in .5s ease-out",
         "hero-progress": "hero-progress 7s linear forwards",
+        "ken-burns": "ken-burns 9s ease-out forwards",
       },
       boxShadow: {
         card: "0 2px 16px rgba(23,62,72,.06)",

@@ -3,6 +3,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/options";
 import { resolveDashboardPageAccess } from "@/lib/dashboard/page-access";
 import { EmailChannelDashboard } from "./_components/EmailChannelDashboard";
+import { NewsletterSubscribersCard } from "./_components/NewsletterSubscribersCard";
+import { userHasDashboardPermission } from "@/lib/dashboard/permissions";
 import { dt } from "@/lib/dashboard/i18n";
 
 export const dynamic = "force-dynamic";
@@ -16,5 +18,10 @@ export default async function EmailChannelPage() {
   const access = resolveDashboardPageAccess(await getServerSession(authOptions), "messages");
   if (!access.allowed) redirect(access.redirectTo);
 
-  return <EmailChannelDashboard />;
+  return (
+    <>
+      <NewsletterSubscribersCard canExport={userHasDashboardPermission(access.session.user, "reportsExport")} />
+      <EmailChannelDashboard />
+    </>
+  );
 }

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolvedGateway } from "@/lib/payment-gateway";
 import { normalizeCurrencyCode } from "@/lib/exchange/convert";
-const valid = (v: unknown): v is ResolvedGateway => typeof v === "string" && ["PAYFOR", "ALBARAKA", "STRIPE"].includes(v);
+const valid = (v: unknown): v is ResolvedGateway => typeof v === "string" && ["PAYFOR", "ALBARAKA", "STRIPE", "ZIRAAT"].includes(v);
 export function usePaymentRouting({ enabled, currency, phone, fallback }: { enabled: boolean; currency: string; phone: string; fallback: ResolvedGateway }) {
  const code = normalizeCurrencyCode(currency), key = JSON.stringify([code, phone]);
  const [route, setRoute] = useState<{ key: string; gateway: ResolvedGateway } | null>(null), generation = useRef(0);

@@ -15,6 +15,8 @@ import { useDonationAmount, useHealLegacyRows } from "@/hooks/useDonationAmount"
 import { useShareWording } from "@/hooks/useShareWording";
 import { sharePriceFor } from "@/hooks/useProjectPricing";
 import {
+  addToCart,
+  writeReminderChoice,
   cartHasRecurring,
   canToggleCartMonthly,
   toggleCartMonthly,
@@ -98,6 +100,36 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
   const { unitWordFor, countLabelFor } = useShareWording();
   const { items, replace, remove, hydrated } = useMinbarCart();
   useHealLegacyRows(items, replace, hydrated);
+
+  /* "Donate now" from a giving reminder email (`?reminder=<token>`): the last
+     gift's lines go back in the basket, editable before paying. Once only. */
+  const tRemind = useTranslations("reminders");
+  const [reminderAdded, setReminderAdded] = useState(false);
+  useEffect(() => {
+    if (!hydrated) return;
+    const url = new URL(window.location.href);
+    const token = url.searchParams.get("reminder");
+    if (!token) return;
+    url.searchParams.delete("reminder");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    fetch(`/api/reminders/${encodeURIComponent(token)}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { reminder?: { cadence: "FRIDAY" | "MONTHLY"; currency: string; lines: Array<{ kind: string; id: string; title?: string | null; amount: number; amountUSD?: number | null }> } } | null) => {
+        const reminder = data?.reminder;
+        if (!reminder?.lines.length) return;
+        for (const line of reminder.lines) {
+          const usd = line.amountUSD ?? (reminder.currency === "USD" ? line.amount : null);
+          if (!usd || !(usd > 0)) continue;
+          const local = reminder.currency !== "USD" ? { local: { amount: line.amount, currency: reminder.currency } } : {};
+          if (line.kind === "category") addToCart({ categoryId: line.id, title: line.title ?? undefined, freqKey: "once", amount: usd, currency: "USD", ...local });
+          else addToCart({ projectId: line.id, title: line.title ?? undefined, typeKey: "project", freqKey: "once", amount: usd, currency: "USD", ...local });
+        }
+        // The donor is already reminded; do not ask for a second reminder on this order.
+        writeReminderChoice(null);
+        setReminderAdded(true);
+      })
+      .catch(() => undefined);
+  }, [hydrated]);
 
   const [editing, setEditing] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
@@ -386,6 +418,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
     <div style={{ position: "relative" }}>
       <section style={{ padding: "16px 0 6px" }}>
         <CheckoutSteps id="cart-steps" steps={steps} />
+        {reminderAdded ? <p role="status" style={{ margin: "10px 0 0", padding: "10px 14px", borderRadius: 12, background: "var(--brand-primary-soft)", color: "var(--deep)", fontSize: 14, fontWeight: 700 }}>{tRemind("addedToCart")}</p> : null}
       </section>
 
       <section style={{ padding: "16px 0 14px" }}>

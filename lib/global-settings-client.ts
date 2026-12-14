@@ -36,6 +36,8 @@ export type GlobalSettings = {
   /** False when ALBARAKA_ENC_KEY is missing, i.e. the gateway can't sign anything. */
   albarakaConfigured: boolean;
   albarakaRecurringReady?: boolean;
+  /** Ziraat Bankası (Nestpay) has its env values. */
+  ziraatConfigured?: boolean;
   /**
    * False (default): every donation line is worth at least $1. True: any
    * positive amount in the donor's currency, exactly as given.
@@ -81,6 +83,7 @@ export async function fetchGlobalSettings(
             albarakaUseOOS?: unknown;
             albarakaConfigured?: unknown;
             albarakaRecurringReady?: unknown;
+            ziraatConfigured?: unknown;
             allowAnyAmount?: unknown;
             minDonation?: unknown;
           }
@@ -99,6 +102,7 @@ export async function fetchGlobalSettings(
         albarakaUseOOS: data?.albarakaUseOOS === true,
         albarakaConfigured: data?.albarakaConfigured === true,
         albarakaRecurringReady: data?.albarakaRecurringReady === true,
+        ziraatConfigured: data?.ziraatConfigured === true,
         allowAnyAmount: data?.allowAnyAmount === true,
         minDonation: parseMinDonation(data?.minDonation),
       };

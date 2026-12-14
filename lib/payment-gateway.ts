@@ -7,6 +7,9 @@
  *                as the admin leaves its switch on.
  *   - STRIPE    the original main gateway.
  *   - ALBARAKA  Albaraka Türk EPOS 3D Secure, an alternative main gateway.
+ *   - ZIRAAT    Ziraat Bankası Nestpay 3D Pay (`lib/ziraat.ts`), a main gateway
+ *                an admin can pick once its env values are set. Not PayFor,
+ *                which is Ziraat *Katılım*.
  *
  * New recurring baskets use Albaraka 2D only. PayFor handles one-time TRY only.
  */
@@ -16,15 +19,15 @@
 /** PAYFOR as main (2026-11-22, Albaraka outage E999): one-time card donations in every currency go through
  *  PayFor (the path Saudi donors already use); recurring stays on Albaraka; with PayFor's switch off it falls back
  *  to Albaraka, so the main gateway can never point at a disabled rail. */
-export type MainGateway = "STRIPE" | "ALBARAKA" | "PAYFOR";
+export type MainGateway = "STRIPE" | "ALBARAKA" | "PAYFOR" | "ZIRAAT";
 
 /** Gateway actually used to charge a specific donation. */
-export type ResolvedGateway = "STRIPE" | "ALBARAKA" | "PAYFOR";
+export type ResolvedGateway = "STRIPE" | "ALBARAKA" | "PAYFOR" | "ZIRAAT";
 
-export const MAIN_GATEWAYS: readonly MainGateway[] = ["STRIPE", "ALBARAKA", "PAYFOR"] as const;
+export const MAIN_GATEWAYS: readonly MainGateway[] = ["STRIPE", "ALBARAKA", "PAYFOR", "ZIRAAT"] as const;
 
 export function isMainGateway(value: unknown): value is MainGateway {
-  return value === "STRIPE" || value === "ALBARAKA" || value === "PAYFOR";
+  return value === "STRIPE" || value === "ALBARAKA" || value === "PAYFOR" || value === "ZIRAAT";
 }
 
 /** Normalises anything stored/received into a valid main gateway, defaulting to Stripe. */
@@ -35,6 +38,12 @@ export function parseMainGateway(value: unknown): MainGateway {
 export type GatewayResolutionInput = {
   mainGateway: MainGateway;
   payforEnabled: boolean;
+  /**
+   * Ziraat Bankası has all its env values. False sends a ZIRAAT main gateway
+   * to Albaraka, so an emptied env never leaves the site without a card rail.
+   * Omitted on the browser, which receives the effective main gateway already.
+   */
+  ziraatReady?: boolean;
   /** ISO currency the donor is giving in, e.g. "TRY". */
   currency: string;
   /**
@@ -52,6 +61,7 @@ export type GatewayResolutionInput = {
 export function resolveGateway({
   mainGateway,
   payforEnabled,
+  ziraatReady = true,
   currency,
   donationType = "ONE_TIME",
   forceStripe = false,
@@ -68,14 +78,15 @@ export function resolveGateway({
     return "PAYFOR";
   }
   if (mainGateway === "PAYFOR") return payforEnabled ? "PAYFOR" : "ALBARAKA";
+  if (mainGateway === "ZIRAAT") return ziraatReady ? "ZIRAAT" : "ALBARAKA";
   return mainGateway;
 }
 
 /** Lower-case name used by the analytics/pixel layer. */
 export function gatewayAnalyticsName(
   gateway: ResolvedGateway
-): "stripe" | "albaraka" | "payfor" {
-  return gateway.toLowerCase() as "stripe" | "albaraka" | "payfor";
+): "stripe" | "albaraka" | "payfor" | "ziraat" {
+  return gateway.toLowerCase() as "stripe" | "albaraka" | "payfor" | "ziraat";
 }
 
 /** True when the gateway needs raw card inputs rendered on our own checkout step. */

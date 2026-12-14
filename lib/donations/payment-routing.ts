@@ -12,9 +12,9 @@ export function routingPhoneCountry(value: unknown): string | null {
 export type DonorGatewayOverride = "PAYFOR" | "ALBARAKA";
 /** "Donors from this country use this gateway", matched by phone, IP, or either. */
 export type CountryGatewayRule = { country: string; gateway: DonorGatewayOverride; matchBy: "ANY" | "IP" | "PHONE" };
-export function decideNewCardRoute(input: { mainGateway: MainGateway; payforEnabled: boolean; saudiEnabled: boolean; currency: string; phone?: unknown; ipCountry?: string | null; donationType?: "ONE_TIME" | "DAILY" | "FRIDAY" | "MONTHLY"; donorOverride?: DonorGatewayOverride | null; countryRules?: readonly CountryGatewayRule[] | null; now?: Date }): RoutingSnapshot {
+export function decideNewCardRoute(input: { mainGateway: MainGateway; payforEnabled: boolean; ziraatReady?: boolean; saudiEnabled: boolean; currency: string; phone?: unknown; ipCountry?: string | null; donationType?: "ONE_TIME" | "DAILY" | "FRIDAY" | "MONTHLY"; donorOverride?: DonorGatewayOverride | null; countryRules?: readonly CountryGatewayRule[] | null; now?: Date }): RoutingSnapshot {
  const currency = normalizeCurrencyCode(input.currency), type = input.donationType ?? "ONE_TIME";
- const baseline = resolveGateway({ mainGateway: input.mainGateway, payforEnabled: input.payforEnabled, currency, donationType: type });
+ const baseline = resolveGateway({ mainGateway: input.mainGateway, payforEnabled: input.payforEnabled, ziraatReady: input.ziraatReady ?? false, currency, donationType: type });
  const ipCountry = /^[A-Z]{2}$/.test(input.ipCountry ?? "") ? input.ipCountry! : null, phoneCountry = routingPhoneCountry(input.phone);
  const saIp = ipCountry === "SA", saPhone = phoneCountry === "SA";
  const trialMatched = type === "ONE_TIME" && input.payforEnabled && input.saudiEnabled && (saIp || saPhone);
@@ -39,5 +39,5 @@ export function decideNewCardRoute(input: { mainGateway: MainGateway; payforEnab
 export function frozenPaymentRoute(raw: unknown): RoutingSnapshot | null {
  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
  const route = (raw as { paymentRouting?: Partial<RoutingSnapshot> }).paymentRouting;
- return route?.version === 1 && ["PAYFOR", "ALBARAKA", "STRIPE"].includes(route.gateway ?? "") ? route as RoutingSnapshot : null;
+ return route?.version === 1 && ["PAYFOR", "ALBARAKA", "STRIPE", "ZIRAAT"].includes(route.gateway ?? "") ? route as RoutingSnapshot : null;
 }

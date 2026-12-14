@@ -14,8 +14,8 @@ const PAGE_FOLDERS = [
   "about-us", "accessibility", "account", "auth", "bagislar", "bank-accounts", "become-a-partner", "blog",
   "campaign", "campaigns", "cart", "category", "certificates", "checkout", "contact-us", "cookie-policy",
   "donation-failed", "donation-policy", "error", "get-involved", "gift", "maintenance", "msharya-alqds-alwqfy",
-  "news", "payment-cancelled", "payment-failed", "payment-processing", "privacy", "profile", "qurbani",
-  "ramadan", "receipt", "recurring-donation", "search", "she-is-the-support", "success", "terms", "volunteer",
+  "news", "newsletter", "payment-cancelled", "payment-failed", "payment-processing", "privacy", "profile", "qurbani",
+  "ramadan", "receipt", "recurring-donation", "reminders", "search", "she-is-the-support", "success", "terms", "volunteer",
   "waqf", "zakat-calculator",
 ] as const;
 

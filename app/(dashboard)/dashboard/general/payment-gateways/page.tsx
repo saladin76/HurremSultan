@@ -27,6 +27,7 @@ type SettingsResponse = {
   payforSaudiRoutingEnabled?: boolean;
   mainGateway?: string;
   albarakaConfigured?: boolean;
+  ziraatConfigured?: boolean;
   albarakaRecurringReady?: boolean;
   albarakaUseOOS?: boolean;
   allowAnyAmount?: boolean;
@@ -60,6 +61,13 @@ const MAIN_GATEWAY_CARDS: {
     icon: Landmark,
     tone: "bg-amber-50 text-amber-700",
   },
+  {
+    value: "ZIRAAT",
+    name: "Ziraat Bankası",
+    get description() { return dt("بوابة بنك زراعات (Nestpay) بنمط 3D Pay. عند اختيارها تمر التبرعات بالبطاقة لمرة واحدة عبرها، بعملة المتبرع إن قبلها حساب البنك وإلا بالليرة."); },
+    icon: Landmark,
+    tone: "bg-rose-50 text-rose-700",
+  },
 ];
 
 export default function PaymentGatewaysPage() {
@@ -73,6 +81,7 @@ export default function PaymentGatewaysPage() {
   const [savingSaudi, setSavingSaudi] = useState(false);
   const [mainGateway, setMainGateway] = useState<MainGateway>("STRIPE");
   const [albarakaConfigured, setAlbarakaConfigured] = useState(true);
+  const [ziraatConfigured, setZiraatConfigured] = useState(false);
   const [albarakaRecurringReady, setAlbarakaRecurringReady] = useState(false);
   const [albarakaUseOOS, setAlbarakaUseOOS] = useState(false);
   const [allowAnyAmount, setAllowAnyAmount] = useState(false);
@@ -94,6 +103,7 @@ export default function PaymentGatewaysPage() {
         setSaudiEnabled(res.data?.payforSaudiRoutingEnabled === true);
         setMainGateway(parseMainGateway(res.data?.mainGateway));
         setAlbarakaConfigured(res.data?.albarakaConfigured === true);
+        setZiraatConfigured(res.data?.ziraatConfigured === true);
         setAlbarakaRecurringReady(res.data?.albarakaRecurringReady === true);
         setAlbarakaUseOOS(res.data?.albarakaUseOOS === true);
         setAllowAnyAmount(res.data?.allowAnyAmount === true);
@@ -258,7 +268,8 @@ export default function PaymentGatewaysPage() {
                 const disabled =
                   savingGateway ||
                   (gateway.value === "ALBARAKA" && !albarakaConfigured) ||
-                  (gateway.value === "PAYFOR" && !payforEnabled);
+                  (gateway.value === "PAYFOR" && !payforEnabled) ||
+                  (gateway.value === "ZIRAAT" && !ziraatConfigured && !selected);
                 const Icon = gateway.icon;
                 return (
                   <Card
@@ -309,6 +320,14 @@ export default function PaymentGatewaysPage() {
                               <span>
                                 {dt("غير مهيّأة على الخادم  أضف مفتاح التشفير")}<code className="mx-1 font-mono">ALBARAKA_ENC_KEY</code>
                                 {dt("من شاشة «Anahtar Yaratma» في البنك.")}</span>
+                            </p>
+                          )}
+                          {gateway.value === "ZIRAAT" && !ziraatConfigured && (
+                            <p className="text-xs text-amber-700 mt-2 flex items-start gap-1.5">
+                              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" />
+                              <span>
+                                {dt("غير مهيّأة على الخادم. أضف القيم")}<code className="mx-1 font-mono">ZIRAAT_CLIENT_ID · ZIRAAT_STORE_KEY · ZIRAAT_3D_URL</code>
+                                {dt("وتعمل التبرعات حتى ذلك الحين عبر البركة.")}</span>
                             </p>
                           )}
                           {gateway.value === "ALBARAKA" &&

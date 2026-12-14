@@ -38,15 +38,17 @@ The CSS variable `--red` is a legacy name: it holds the **primary green**.
 
 ## Fonts
 
-- **Arabic:** Thmanyah Serif Display only, five weights:
+- **Arabic:** Thmanyah Serif Display **only**, for every Arabic text: headings, body, buttons, numbers, menus, forms, gift card, receipt, certificate (checklist items 1–3). Five weights:
   - 300: large or decorative numerals
   - 400: body and forms
   - 500: subheads, buttons, menus
   - 700: headings
   - 900: hero and slider
+  - The delivered folder also has Serif Text and Sans. They are declared in `styles/brand-fonts.css` but unused; `--font-ar-text` and `--font-ar-ui` in `styles/minbar/minbar.css` switch them on.
 - **Thmanyah licence:** the font may be embedded in the built site. Its files must not be made downloadable from a file host.
   - So `public/fonts/thmanyah/` is git-ignored.
-  - Deploy these files with the site: `thmanyahserifdisplay-{Light,Regular,Medium,Bold,Black}.woff2`.
+  - Layout: `public/fonts/thmanyah/<family>/woff2/<family>-<Weight>.woff2`, for `thmanyahserifdisplay`, `thmanyahseriftext` and `thmanyahsans`. The otf copies are not used.
+  - Deploy these files with the site. A deploy built from git alone will not have them.
   - Without them, Arabic falls back to **IBM Plex Sans Arabic** (OFL, committed).
 - **Latin and Turkish:** Barlow for text, Barlow Condensed for display. These stand in for DIN Next until its licence is available.
 - **Qur'anic text** uses the Arabic face too (the identity has one Arabic face).

@@ -3,7 +3,7 @@ export type SiteNotification = { id: string; at: string; title: string; message:
 /** Explicit public-site origins; a staff action can never enter by its title alone. */
 export const SITE_ACTIVITY_WHERE = { OR: [{ stream: "SITE" }, { stream: "DONOR", actorRole: "DONOR" }] };
 export const SITE_PAYMENT_WHERE = {
-  provider: { in: ["ALBARAKA", "PAYFOR", "STRIPE"] },
+  provider: { in: ["ALBARAKA", "PAYFOR", "ZIRAAT", "STRIPE"] },
   providerOrderId: { not: null },
   OR: [{ billingReason: { not: "subscription_test_cycle" } }, { billingReason: null }, { billingReason: { isSet: false } }],
 };

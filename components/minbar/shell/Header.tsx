@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { LOCALES, SUPPORTED_LOCALES, localeDirection } from "@/lib/locales";
 import { SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
 import { CURRENCY_COOKIE_UPDATED_EVENT } from "@/components/CurrencyFromUrlSync";
+import LocaleSuggestionBar from "./LocaleSuggestionBar";
 import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
 import { useMinbarCartCount } from "@/hooks/useMinbarCart";
 import { CART_BUMP_EVENT, CART_TARGET_ATTR } from "@/lib/minbar/cart-feedback";
@@ -18,6 +19,7 @@ import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 import type { NavCategory } from "@/lib/minbar/categories";
 import type { NavSuperCategory } from "@/lib/minbar/super-category";
 import HeaderSearch from "./HeaderSearch";
+import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
 
 /**
  * Site header. Behaviour ported from `Minbar/Header.dc.html`; look from the brand
@@ -50,13 +52,19 @@ import HeaderSearch from "./HeaderSearch";
  *    otherwise (`[AUTH-INTEGRATION]`).
  */
 
-/** Main navigation. `[route, i18n key in the navigation namespace]`. */
+/** Main navigation. `[route, i18n key in the navigation namespace]`.
+ *  Mirrors the menu of the current site (hurremsultanvakfi.org): about us,
+ *  projects, zakat, our activities (news), what you can do, blog, plus the
+ *  #هي_السند campaign page (checklist item 18). Waqf, qurbani, gift and the
+ *  monthly reminder are in the "all pages" index. */
 const NAV: ReadonlyArray<readonly [MinbarRoute, string]> = [
+  ["about", "about"],
   ["projects", "projects"],
   ["zakatCalculator", "zakat"],
-  ["waqf", "waqf"],
-  ["recurring", "recurring"],
+  ["news", "news"],
+  ["getInvolved", "getInvolved"],
   ["blog", "blog"],
+  ["sheIsTheSupport", "sheIsTheSupport"],
 ];
 
 /** The "all pages" index, grouped exactly as `Component.MENU_GROUPS`. */
@@ -70,7 +78,8 @@ const MENU_GROUPS: ReadonlyArray<{
       ["projects", "allProjects"],
       ["zakatCalculator", "zakatCalculator"],
       ["waqf", "waqf"],
-      ["recurring", "recurring"],
+      ["qurbani", "qurbani"],
+      ["sheIsTheSupport", "sheIsTheSupport"],
       ["bankAccounts", "bankAccounts"],
     ],
   },
@@ -84,9 +93,10 @@ const MENU_GROUPS: ReadonlyArray<{
   {
     titleKey: "groupFoundation",
     items: [
+      ["about", "about"],
+      ["getInvolved", "getInvolved"],
       ["contact", "contact"],
       ["volunteer", "volunteer"],
-      ["partner", "partner"],
     ],
   },
 ];
@@ -141,6 +151,8 @@ export default function Header({
   /* The desktop pill opens both lists side by side; on a phone the language
      and the currency each have their own labelled button and open only theirs. */
   const [localePanel, setLocalePanel] = useState<"both" | "language" | "currency">("both");
+  /** Where the open panel hangs: under the top strip (desktop) or the main row (phones). */
+  const [localeAnchor, setLocaleAnchor] = useState<"strip" | "row">("row");
   const [menuOpen, setMenuOpen] = useState(false);
   const hasSupers = superCategories.length > 0;
   /* The "all pages" menu lists categories and programmes when there are any. */
@@ -173,6 +185,7 @@ export default function Header({
   const headRef = useRef<HTMLElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
+  const stripPopRef = useRef<HTMLDivElement>(null);
 
   const href = useCallback(
     (route: MinbarRoute, key?: string) =>
@@ -255,7 +268,7 @@ export default function Header({
     if (!localeOpen && !menuOpen) return;
     const onPointer = (event: MouseEvent) => {
       const target = event.target as Node;
-      if (popRef.current && !popRef.current.contains(target)) {
+      if (![popRef, stripPopRef].some((ref) => ref.current?.contains(target))) {
         setLocaleOpen(false);
         setMenuOpen(false);
       }
@@ -296,9 +309,96 @@ export default function Header({
   const accountHref = signedIn
     ? profileHref(locale)
     : `/auth/signin?callbackUrl=${encodeURIComponent(profileHref(locale))}`;
-  const localeA11yLabel = `${tNav("language")} · ${tNav("currency")}`;
 
   const rowClass = "mia-row";
+
+  /* The language and currency lists. Opened from the top strip on desktop
+     (checklist item 15) and from the two pills of the main row on phones. */
+  const localePanelEl = (
+                <div className="mia-pop mia-pop--locale" data-panel={localePanel}>
+                  {localePanel !== "currency" ? (
+                  <div
+                    style={{
+                      padding: 16,
+                      borderInlineEnd: localePanel === "both" ? "1px solid var(--line)" : 0,
+                      minWidth: 0,
+                      display: "grid",
+                      gap: 10,
+                      alignContent: "start",
+                    }}
+                  >
+                    <span style={popTitleStyle}>
+                      <GlobeIcon stroke="var(--red)" size={14} />
+                      {tNav("language")}
+                    </span>
+                    <div style={popListStyle}>
+                      {SUPPORTED_LOCALES.map((code) => {
+                        const meta = LOCALES[code];
+                        const on = code === locale;
+                        return (
+                          <button
+                            key={code}
+                            type="button"
+                            onClick={() => selectLocale(code)}
+                            data-pick={on ? "1" : undefined}
+                            className={rowClass}
+                          >
+                            {/* Green dot = page bodies translated, per
+                                LOCALIZATION_STATUS.md. All 19 completed the
+                                Core Website Localization Pass. */}
+                            <span
+                              aria-hidden="true"
+                              style={{ width: 6, height: 6, borderRadius: "50%", flex: "0 0 auto", background: "#009879" }}
+                            />
+                            <span dir={meta.direction} style={{ minWidth: 0, whiteSpace: "nowrap", flex: "1 1 auto" }}>
+                              {meta.nativeLabel}
+                            </span>
+                            {on ? <CheckIcon /> : null}
+                            <span dir="ltr" style={{ color: "var(--muted)", fontSize: 10, fontWeight: 700, unicodeBidi: "isolate" }}>
+                              {code}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  ) : null}
+
+                  {localePanel !== "language" ? (
+                  <div style={{ padding: 16, minWidth: 0, display: "grid", gap: 10, alignContent: "start" }}>
+                    <span style={popTitleStyle}>
+                      <CurrencyIcon />
+                      {tNav("currency")}
+                    </span>
+                    <div style={popListStyle}>
+                      {SUPPORTED_CURRENCY_OPTIONS.map((c) => {
+                        const on = c.code === currency;
+                        return (
+                          <button
+                            key={c.code}
+                            type="button"
+                            onClick={() => selectCurrency(c.code)}
+                            data-pick={on ? "1" : undefined}
+                            className={rowClass}
+                          >
+                            <span
+                              dir="ltr"
+                              style={{ unicodeBidi: "isolate", color: "var(--red)", fontWeight: 700, width: 24, flex: "0 0 24px", fontSize: 13 }}
+                            >
+                              {c.symbol}
+                            </span>
+                            <span dir="ltr" style={{ unicodeBidi: "isolate", fontWeight: 700, fontSize: 13, flex: "1 1 auto" }}>
+                              {c.code}
+                            </span>
+                            {on ? <CheckIcon /> : null}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  ) : null}
+                </div>
+  );
 
   return (
     <>
@@ -306,14 +406,64 @@ export default function Header({
 
       <header ref={headRef} className="mia-head" dir={dir} data-dir={dir}>
 
-        {/* ── Top strip (owner, 2026-11-30): bank accounts, gift, zakat ─────
+        {/* ── Top strip: phone and email (checklist item 15), then gift and
+            zakat. Bank accounts are on the Turkish site only (item 29).
             A div, not <nav>: the header hides its nav elements on phones. */}
+        {/* Inside the fixed header, so the measured spacer makes room for it. */}
+        <LocaleSuggestionBar />
         <div className="mia-topstrip" role="navigation" aria-label={tStrip("aria")}>
           <div className="mia-topstrip__in">
-            <Link href={miaPath("bankAccounts", locale)}>
+            <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`} dir="ltr" className="mia-topstrip__contact">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+              <span>{SITE_CONFIG.contact.phone}</span>
+            </a>
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} dir="ltr" className="mia-topstrip__contact">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <span>{SITE_CONFIG.contact.email}</span>
+            </a>
+            <div ref={stripPopRef} className="mia-topstrip__locale mia-desk-only">
+              <button
+                type="button"
+                className="mia-topstrip__pick"
+                aria-label={`${tNav("language")}: ${currentLocaleMeta.nativeLabel}`}
+                aria-expanded={localeOpen && localeAnchor === "strip" && localePanel === "language"}
+                onClick={() => {
+                  setLocaleAnchor("strip");
+                  setLocalePanel("language");
+                  setLocaleOpen((v) => !(v && localeAnchor === "strip" && localePanel === "language"));
+                  setMenuOpen(false);
+                }}
+              >
+                <GlobeIcon size={14} />
+                <span dir="ltr" className="mia-topstrip__code">{locale.toUpperCase()}</span>
+                <span aria-hidden="true">·</span>
+                <span dir={dir}>{currentLocaleMeta.nativeLabel}</span>
+                <ChevronIcon />
+              </button>
+              <button
+                type="button"
+                className="mia-topstrip__pick"
+                aria-label={`${tNav("currency")}: ${currency}`}
+                aria-expanded={localeOpen && localeAnchor === "strip" && localePanel === "currency"}
+                onClick={() => {
+                  setLocaleAnchor("strip");
+                  setLocalePanel("currency");
+                  setLocaleOpen((v) => !(v && localeAnchor === "strip" && localePanel === "currency"));
+                  setMenuOpen(false);
+                }}
+              >
+                <span dir="ltr" className="mia-topstrip__code">{currency}</span>
+                <span aria-hidden="true">·</span>
+                <span dir="rtl">{CURRENCY_SYMBOLS[currency] ?? "$"}</span>
+                <ChevronIcon />
+              </button>
+              {localeOpen && localeAnchor === "strip" ? localePanelEl : null}
+            </div>
+            <span className="mia-topstrip__gap" aria-hidden="true" />
+            {showsBankAccounts(locale) ? <Link href={miaPath("bankAccounts", locale)}>
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10h18L12 4 3 10Z" /><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></svg>
               <span>{tStrip("bank")}</span>
-            </Link>
+            </Link> : null}
             <Link href={`/${locale}/gift`}>
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M5 12v9h14v-9M12 8c-1.5-3.5-5.5-3.5-5.5-1 0 1 1 1 5.5 1ZM12 8c1.5-3.5 5.5-3.5 5.5-1 0 1-1 1-5.5 1Z" /></svg>
               <span>{tStrip("gift")}</span>
@@ -519,67 +669,13 @@ export default function Header({
           <div ref={popRef} style={{ display: "contents" }}>
             {/* Language + currency */}
             <div data-pop="locale" style={{ position: "relative", flex: "0 0 auto" }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setLocalePanel("both");
-                  setLocaleOpen((v) => !(v && localePanel === "both"));
-                  setMenuOpen(false);
-                }}
-                title={localeA11yLabel}
-                aria-label={localeA11yLabel}
-                aria-expanded={localeOpen && localePanel === "both"}
-                className="mia-locale-btn mia-pill mia-desk-only"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 9,
-                  height: 44,
-                  paddingInline: "14px 6px",
-                  borderRadius: 999,
-                  background: "#fff",
-                  border: "1px solid var(--line)",
-                  color: "var(--deep)",
-                  fontFamily: "inherit",
-                  fontSize: 14,
-                  fontWeight: 500,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  transition: "all .18s ease",
-                }}
-              >
-                <GlobeIcon />
-                <span className="mia-locale-label">
-                  {currentLocaleMeta.nativeLabel} · {currency}
-                </span>
-                <span
-                  dir="ltr"
-                  style={{
-                    display: "grid",
-                    placeItems: "center",
-                    minWidth: 22,
-                    height: 22,
-                    padding: "0 4px",
-                    borderRadius: 999,
-                    background: "var(--brand-primary-soft)",
-                    color: "var(--red)",
-                    flex: "0 0 auto",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    unicodeBidi: "isolate",
-                    lineHeight: 1,
-                  }}
-                >
-                  {CURRENCY_SYMBOLS[currency] ?? "$"}
-                </span>
-              </button>
-
               {/* Phones: the language and the currency as two buttons that say
                   what is chosen ("العربية", "$ USD"), each opening its own list. */}
               <div className="mia-phone-only mia-phone-pills">
                 <button
                   type="button"
                   onClick={() => {
+                    setLocaleAnchor("row");
                     setLocalePanel("language");
                     setLocaleOpen((v) => !(v && localePanel === "language"));
                     setMenuOpen(false);
@@ -595,6 +691,7 @@ export default function Header({
                 <button
                   type="button"
                   onClick={() => {
+                    setLocaleAnchor("row");
                     setLocalePanel("currency");
                     setLocaleOpen((v) => !(v && localePanel === "currency"));
                     setMenuOpen(false);
@@ -610,91 +707,7 @@ export default function Header({
                 </button>
               </div>
 
-              {localeOpen ? (
-                <div className="mia-pop mia-pop--locale" data-panel={localePanel}>
-                  {localePanel !== "currency" ? (
-                  <div
-                    style={{
-                      padding: 16,
-                      borderInlineEnd: localePanel === "both" ? "1px solid var(--line)" : 0,
-                      minWidth: 0,
-                      display: "grid",
-                      gap: 10,
-                      alignContent: "start",
-                    }}
-                  >
-                    <span style={popTitleStyle}>
-                      <GlobeIcon stroke="var(--red)" size={14} />
-                      {tNav("language")}
-                    </span>
-                    <div style={popListStyle}>
-                      {SUPPORTED_LOCALES.map((code) => {
-                        const meta = LOCALES[code];
-                        const on = code === locale;
-                        return (
-                          <button
-                            key={code}
-                            type="button"
-                            onClick={() => selectLocale(code)}
-                            data-pick={on ? "1" : undefined}
-                            className={rowClass}
-                          >
-                            {/* Green dot = page bodies translated, per
-                                LOCALIZATION_STATUS.md. All 19 completed the
-                                Core Website Localization Pass. */}
-                            <span
-                              aria-hidden="true"
-                              style={{ width: 6, height: 6, borderRadius: "50%", flex: "0 0 auto", background: "#009879" }}
-                            />
-                            <span dir={meta.direction} style={{ minWidth: 0, whiteSpace: "nowrap", flex: "1 1 auto" }}>
-                              {meta.nativeLabel}
-                            </span>
-                            {on ? <CheckIcon /> : null}
-                            <span dir="ltr" style={{ color: "var(--muted)", fontSize: 10, fontWeight: 700, unicodeBidi: "isolate" }}>
-                              {code}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  ) : null}
-
-                  {localePanel !== "language" ? (
-                  <div style={{ padding: 16, minWidth: 0, display: "grid", gap: 10, alignContent: "start" }}>
-                    <span style={popTitleStyle}>
-                      <CurrencyIcon />
-                      {tNav("currency")}
-                    </span>
-                    <div style={popListStyle}>
-                      {SUPPORTED_CURRENCY_OPTIONS.map((c) => {
-                        const on = c.code === currency;
-                        return (
-                          <button
-                            key={c.code}
-                            type="button"
-                            onClick={() => selectCurrency(c.code)}
-                            data-pick={on ? "1" : undefined}
-                            className={rowClass}
-                          >
-                            <span
-                              dir="ltr"
-                              style={{ unicodeBidi: "isolate", color: "var(--red)", fontWeight: 700, width: 24, flex: "0 0 24px", fontSize: 13 }}
-                            >
-                              {c.symbol}
-                            </span>
-                            <span dir="ltr" style={{ unicodeBidi: "isolate", fontWeight: 700, fontSize: 13, flex: "1 1 auto" }}>
-                              {c.code}
-                            </span>
-                            {on ? <CheckIcon /> : null}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  ) : null}
-                </div>
-              ) : null}
+              {localeOpen && localeAnchor === "row" ? localePanelEl : null}
             </div>
 
             {/* All pages */}
@@ -854,7 +867,7 @@ export default function Header({
                       >
                         {tNav(group.titleKey)}
                       </span>
-                      {group.items.map(([route, key]) => (
+                      {group.items.filter(([route]) => route !== "bankAccounts" || showsBankAccounts(locale)).map(([route, key]) => (
                         <Link
                           key={key}
                           href={href(route, key)}

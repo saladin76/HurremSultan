@@ -81,7 +81,7 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
 
   return (
     <SitePage>
-      <section className="site-container mt-5 md:mt-7">
+      <section>
         <h1 className="sr-only">{t("heroTitle")}</h1>
         <div
           role="region"
@@ -95,19 +95,25 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
           onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false); }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="relative flex h-[min(560px,128vw)] min-h-[460px] overflow-hidden rounded-[28px] bg-navy md:h-[540px] md:min-h-0"
+          className="relative h-[min(600px,135vw)] min-h-[480px] overflow-hidden bg-navy md:h-[min(640px,76vh)] md:min-h-[520px]"
         >
+          {/* Full-width photos (checklist item 45): a slow Ken Burns zoom on the
+              current one and a soft crossfade between them. The first loads at
+              once, the others lazily (item 52). */}
           {slides.map((slide, k) =>
             slide.image ? (
-              <Image
-                key={slide.id}
-                src={slide.image}
-                alt=""
-                fill
-                priority={k === 0}
-                sizes="(max-width:1240px) 100vw, 1240px"
-                className={`object-cover transition-opacity duration-700 ${k === index ? "opacity-100" : "opacity-0"}`}
-              />
+              <div key={slide.id} aria-hidden="true" className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-out ${k === index ? "opacity-100" : "opacity-0"}`}>
+                <Image
+                  key={k === index ? `on-${index}` : "off"}
+                  src={slide.image}
+                  alt=""
+                  fill
+                  priority={k === 0}
+                  loading={k === 0 ? undefined : "lazy"}
+                  sizes="100vw"
+                  className={`object-cover ${k === index && !reducedMotion ? "animate-ken-burns motion-reduce:animate-none" : ""}`}
+                />
+              </div>
             ) : null,
           )}
           <div
@@ -115,13 +121,14 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
             className="absolute inset-0 bg-[linear-gradient(0deg,rgba(23,62,72,.96)_0%,rgba(23,62,72,.6)_55%,rgba(23,62,72,.12)_100%)] md:bg-[linear-gradient(270deg,rgba(23,62,72,.92)_0%,rgba(23,62,72,.7)_38%,rgba(23,62,72,0)_70%)] md:ltr:bg-[linear-gradient(90deg,rgba(23,62,72,.92)_0%,rgba(23,62,72,.7)_38%,rgba(23,62,72,0)_70%)]"
           />
 
+          <div className="site-container relative flex h-full">
           <div
             key={s.id}
             role="group"
             aria-roledescription="slide"
             aria-label={t("slider.position", { n: index + 1, total: count })}
             aria-live={running ? "off" : "polite"}
-            className="relative flex w-full max-w-[620px] animate-hero-in motion-reduce:animate-none flex-col justify-end gap-3.5 p-6 pb-16 md:gap-4 md:p-14"
+            className="relative flex w-full max-w-[620px] animate-hero-in motion-reduce:animate-none flex-col justify-end gap-3.5 pb-20 pt-6 md:justify-center md:gap-4 md:py-14"
           >
             {s.tag ? <span className="self-start rounded-full bg-pink-blush px-3.5 py-1.5 text-sm font-bold text-pink-deep">{s.tag}</span> : null}
             <h2 className="m-0 text-[clamp(30px,5vw,60px)] font-extrabold leading-[1.08] text-white">{s.title}</h2>
@@ -140,7 +147,7 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
 
           {many ? (
             <>
-              {/* Phones: dots and the pause button along the bottom edge. */}
+              {/* Phones: dots, the counter and the pause button along the bottom edge. */}
               <div className="absolute inset-x-6 bottom-5 flex items-center gap-2 md:hidden">
                 {slides.map((slide, k) => (
                   <button
@@ -152,11 +159,12 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
                     className={`h-2 cursor-pointer rounded-full border-0 p-0 transition-all ${k === index ? "w-8 bg-white" : "w-2 bg-white/40"}`}
                   />
                 ))}
-                <PauseButton paused={paused || reducedMotion} onToggle={toggle} t={t} className="ms-auto" />
+                <Counter index={index} count={count} className="ms-auto" />
+                <PauseButton paused={paused || reducedMotion} onToggle={toggle} t={t} />
               </div>
 
               {/* Desktop: the design's numbered list, with the timer on the current one. */}
-              <div className="absolute inset-y-7 end-7 hidden w-[300px] flex-col justify-center gap-1.5 md:flex">
+              <div className="absolute inset-y-7 end-6 hidden w-[300px] flex-col justify-center gap-1.5 md:flex">
                 {slides.map((slide, k) => {
                   const active = k === index;
                   return (
@@ -181,21 +189,54 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
                     </button>
                   );
                 })}
-                <PauseButton paused={paused || reducedMotion} onToggle={toggle} t={t} className="mt-1 self-end" />
+                {/* Arrows, the 01 / 05 counter and pause (checklist item 51). */}
+                <div className="mt-2 flex items-center gap-2 self-end">
+                  <ArrowButton label={t("slider.previous")} onClick={() => go(index - 1)} back />
+                  <Counter index={index} count={count} />
+                  <ArrowButton label={t("slider.next")} onClick={() => go(index + 1)} />
+                  <PauseButton paused={paused || reducedMotion} onToggle={toggle} t={t} />
+                </div>
               </div>
             </>
           ) : null}
+          </div>
         </div>
 
         {/* The design's trust strip: a pill over the slider's edge on desktop, chips on phones. */}
-        <div className="relative z-[1] mx-auto -mt-6 hidden max-w-[1040px] flex-wrap justify-around gap-3 rounded-full bg-white px-8 py-4 text-[15px] font-medium text-ink shadow-[0_8px_30px_rgba(23,62,72,.08)] md:flex">
+        <div className="relative z-[1] mx-auto -mt-7 hidden max-w-[1040px] flex-wrap justify-around gap-3 rounded-full bg-white px-8 py-4 text-[15px] font-medium text-ink shadow-[0_8px_30px_rgba(23,62,72,.08)] md:flex">
           {trust.map((x) => <span key={x}><span aria-hidden="true" className="text-green">✓ </span>{x}</span>)}
         </div>
-        <div className="mt-3 flex flex-wrap justify-center gap-2 text-[13px] text-ink md:hidden">
+        <div className="site-container mt-3 flex flex-wrap justify-center gap-2 text-[13px] text-ink md:hidden">
           {trust.slice(0, 3).map((x) => <span key={x} className="rounded-full bg-white px-3 py-1.5"><span aria-hidden="true" className="text-green">✓ </span>{x}</span>)}
         </div>
       </section>
     </SitePage>
+  );
+}
+
+function Counter({ index, count, className = "" }: { index: number; count: number; className?: string }) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return (
+    <span dir="ltr" aria-hidden="true" className={`min-w-[64px] text-center text-[13px] font-bold tracking-wider text-white ${className}`}>
+      {pad(index + 1)} <span className="text-white/50">/ {pad(count)}</span>
+    </span>
+  );
+}
+
+/** Previous / next. The chevron follows the reading direction (rtl:-scale-x-100). */
+function ArrowButton({ label, onClick, back = false }: { label: string; onClick: () => void; back?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-solid border-white/40 bg-navy/40 p-0 text-white hover:bg-navy/60"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
+        <path d={back ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"} />
+      </svg>
+    </button>
   );
 }
 

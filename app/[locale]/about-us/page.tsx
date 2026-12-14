@@ -1,3 +1,4 @@
+import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
 import { buildManagedPageMetadata } from "@/lib/content-editor/page-seo";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -35,7 +36,7 @@ export default async function About({ params }: Props) {
 
   return (
     <MinbarMessages locale={locale} namespaces={NAMESPACES}>
-      <AboutPage locale={locale} booklets={booklets} hasBanks={banks.length > 0} />
+      <AboutPage locale={locale} booklets={booklets} hasBanks={showsBankAccounts(locale) && banks.length > 0} />
     </MinbarMessages>
   );
 }

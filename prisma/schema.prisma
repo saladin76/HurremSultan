@@ -1943,6 +1943,29 @@ model RecurringPageSettings {
   updatedAt     DateTime @updatedAt
 }
 
+/// Footer newsletter signup (checklist: footer). Double opt-in: PENDING until the
+/// link in the confirmation email is opened; UNSUBSCRIBED keeps the row so the
+/// address is not mailed again. Not a donor and not an audience-list member.
+model NewsletterSubscriber {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  /// Lower-cased.
+  email          String    @unique
+  locale         String    @default("ar")
+  /// "PENDING" | "CONFIRMED" | "UNSUBSCRIBED".
+  status         String    @default("PENDING")
+  /// Confirm and unsubscribe links carry it; never shown elsewhere.
+  token          String    @unique
+  source         String?
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  /// Last confirmation email, to refuse resending more than once per window.
+  lastSentAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, createdAt])
+}
+
 /// Admin-edited copy and images of the public pages built from the design
 /// (`docs/DESIGN_PORT_AUDIT.md`, section 2). One row per page key
 /// (`lib/site-pages/registry.ts`), plus the row `identity` for the site's
@@ -1951,6 +1974,50 @@ model RecurringPageSettings {
 /// Page rows: `{ text: { <locale>: <partial tree of i18n sitePages.<key>> },
 /// images: { <slot>: <url> } }`. Only what an admin changed is stored; every
 /// missing string falls back to `i18n/messages`, so an empty row is the design.
+/// A free giving reminder (BASE_PLAN decision 9): monthly giving on the public
+/// site is a reminder with a payment link, never an automatic charge. Created
+/// PENDING with the order, ACTIVE once `dispatchDonationPaid` confirms it; the
+/// `giving-reminders` cron sends the link. Email, language and the lines are
+/// copied from the paid donation, so the browser only names the cadence.
+model GivingReminder {
+  id          String                @id @default(auto()) @map("_id") @db.ObjectId
+  donationId  String                @db.ObjectId
+  userId      String?               @db.ObjectId
+  email       String?
+  phone       String?
+  locale      String                @default("ar")
+  cadence     GivingReminderCadence
+  /// MONTHLY only: the day of the month (1-28) the reminder goes out.
+  dayOfMonth  Int?
+  currency    String                @default("USD")
+  /// [{ kind: "campaign" | "category", id, slug?, title?, amount }] in `currency`.
+  lines       Json
+  status      GivingReminderStatus  @default(PENDING)
+  /// Bearer token of the manage link in every reminder email.
+  token       String                @unique
+  nextAt      DateTime?
+  lastSentAt  DateTime?
+  sentCount   Int                   @default(0)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  @@index([status, nextAt])
+  @@index([donationId])
+  @@index([userId])
+}
+
+enum GivingReminderCadence {
+  FRIDAY
+  MONTHLY
+}
+
+enum GivingReminderStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  STOPPED
+}
+
 model SitePageContent {
   id        String   @id @map("_id")
   content   Json

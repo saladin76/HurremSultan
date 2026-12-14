@@ -14,6 +14,7 @@ export const GATEWAY_NAMES: Record<string, string> = {
   BANK: "Bank account",
   ALBARAKA: "Albaraka Türk",
   PAYFOR: "Ziraat Katılım (PayFor)",
+  ZIRAAT: "Ziraat Bankası",
   STRIPE: "Stripe",
   MANUAL: "Manual",
 };

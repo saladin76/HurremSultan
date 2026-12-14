@@ -19,7 +19,6 @@ export type GiftCatalog = {
 type Item = { key: string; kind: "waqf" | "impact" | "open"; name: string; note: string; icon: string; badge: string; intentions: Occasion[]; unit?: "share" | "meter"; price?: number; slug?: string; project?: string };
 
 const RED = "#7A2419", BRICK = "#AB422F", GOLD = "#CD8B2B", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574", LINE = "#E8DFCF";
-const SERIF = "Amiri, 'Noto Naskh Arabic', 'Traditional Arabic', serif";
 const STEP_KEYS = ["intention", "gift", "card", "send"] as const;
 const money = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
 const input: CSSProperties = { minHeight: 48, padding: "0 14px", borderRadius: 12, border: `1.5px solid ${LINE}`, background: "#fff", font: "inherit", fontSize: 16, color: INK, width: "100%", boxSizing: "border-box" };
@@ -51,7 +50,7 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   const [giftKey, setGiftKey] = useState<string | null>(null);
   const [theme, setTheme] = useState<GiftCard["theme"]>("dome"), [accent, setAccent] = useState<0 | 1 | 2>(0);
   const [layout, setLayout] = useState<NonNullable<GiftCard["layout"]>>("classic"), [pattern, setPattern] = useState(true);
-  const [font, setFont] = useState<GiftCard["font"]>("naskh"), [size, setSize] = useState<NonNullable<GiftCard["size"]>>("m");
+  const [font] = useState<GiftCard["font"]>("naskh"), [size, setSize] = useState<NonNullable<GiftCard["size"]>>("m");
   const [showLogo, setShowLogo] = useState(true), [showSeal, setShowSeal] = useState(true);
   const [headline, setHeadline] = useState(""), [customHead, setCustomHead] = useState(false);
   const [side, setSide] = useState<"front" | "back">("front"), [tab, setTab] = useState<"design" | "text" | "names">("design");
@@ -236,9 +235,6 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
         <button type="button" aria-pressed={customHead} onClick={() => setCustomHead(true)} style={chip(customHead)}>{t("headlineOwn")}</button>
       </div>
       {customHead ? <input aria-label={t("headlineTitle")} placeholder={t("headlinePlaceholder")} maxLength={40} value={headline} onChange={(e) => setHeadline(e.target.value)} style={input} /> : null}
-      <span role="radiogroup" aria-label={t("font")} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><span style={{ fontSize: 13, fontWeight: 700, minWidth: 52 }}>{t("font")}</span>
-        {(["naskh", "ruqaa", "modern"] as const).map((f) => <button key={f} type="button" role="radio" aria-checked={font === f} onClick={() => setFont(f)} style={{ ...chip(font === f), ...(f !== "modern" ? { fontFamily: f === "ruqaa" ? "'Aref Ruqaa', " + SERIF : SERIF, fontSize: 16 } : {}) }}>{t(`fonts.${f}`)}</button>)}
-      </span>
       <span role="radiogroup" aria-label={t("size")} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><span style={{ fontSize: 13, fontWeight: 700, minWidth: 52 }}>{t("size")}</span>
         {(["s", "m", "l"] as const).map((z) => <button key={z} type="button" role="radio" aria-checked={size === z} onClick={() => setSize(z)} style={chip(size === z)}>{t(`sizes.${z}`)}</button>)}
       </span>

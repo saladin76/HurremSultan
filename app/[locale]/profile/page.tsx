@@ -9,6 +9,7 @@ import DonationManagementRequests from "@/components/minbar/account/DonationMana
 import { subscriptionRequestNavigationCopy } from "@/lib/donations/subscription-request-navigation-copy";
 import { isSettledProfileDonation, profileDonationDate, profileDonationMatchesPeriod, successfulRecurringMonthCount } from "@/lib/minbar/profile-donation-stats";
 import PaymentCards from "@/components/minbar/account/PaymentCards";
+import ReminderManager from "@/components/minbar/account/ReminderManager";
 import { SubscriptionCardChange, SubscriptionCardChangeResult } from "@/components/minbar/account/SubscriptionCardChange";
 import { fetchDocument, saveDocument } from "@/lib/minbar/document-download";
 import { useSession, signOut } from "next-auth/react";
@@ -185,6 +186,7 @@ const ProfilePage = () => {
   const tSystem = useTranslations("system");
   /* A plan the scheduler could not charge needs its own words, not "cancelled". */
   const tRecurring = useTranslations("Recurring");
+  const tRemind = useTranslations("reminders");
   const { data: session, status: sessionStatus } = useSession();
   const locale = useLocale();
   const isRtl = locale === "ar";
@@ -194,6 +196,7 @@ const ProfilePage = () => {
     { id: "overview", label: subscriptionRequestFollowUp(locale)[11], icon: Receipt, description: t("nav.donationsDesc") },
     { id: "account", label: t("nav.myinfo"), icon: User, description: t("nav.accountDesc") },
     { id: "donations", label: t("nav.donations"), icon: HandHeart, description: t("nav.donationsDesc") },
+    { id: "reminders", label: tRemind("tab"), icon: Bell, description: tRemind("noCharge") },
     { id: "subscriptions", label: t("nav.subscriptions"), icon: Repeat, description: t("subscriptions.settingsTableTitle") },
     { id: "cards", label: cardCopy("cardsTitle"), icon: CreditCard, description: cardCopy("cardsNavDescription") },
     { id: "requests", label: subscriptionRequestNavigationCopy(locale).title, icon: ClipboardList, description: subscriptionRequestNavigationCopy(locale).description },
@@ -1030,6 +1033,8 @@ const ProfilePage = () => {
         return renderDonations(currentUser);
       case "subscriptions":
         return <><SubscriptionCardChangeResult />{renderSubscriptions(currentUser)}</>;
+      case "reminders":
+        return <ReminderManager />;
       case "cards":
         return <PaymentCards locale={locale} />;
       case "requests":

@@ -86,7 +86,9 @@ function providerLabel(d: { provider: string | null; paymentMethod: string | nul
     d.provider === "STRIPE"
       ? "Stripe"
       : d.provider === "PAYFOR"
-        ? "PayFor (Ziraat)"
+        ? "PayFor (Ziraat Katılım)"
+        : d.provider === "ZIRAAT"
+        ? "Ziraat Bankası"
         : d.provider === "ALBARAKA"
           ? "Albaraka Türk"
           : d.provider ?? "—";

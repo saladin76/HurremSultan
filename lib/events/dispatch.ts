@@ -419,6 +419,13 @@ export async function dispatchDonationPaid(donationId: string): Promise<void> {
     console.error("dispatchDonationPaid issue documents failed", { donationId, error: error instanceof Error ? error.message : String(error) });
   }
   await dispatchEvent("DONATION_PAID", { donationId });
+  /* A giving reminder asked for with this order starts now (BASE_PLAN decision 9). */
+  try {
+    const { activateRemindersForDonation } = await import("@/lib/reminders/service");
+    await activateRemindersForDonation(donationId);
+  } catch (error) {
+    console.error("dispatchDonationPaid reminder activation failed", { donationId, error: error instanceof Error ? error.message : String(error) });
+  }
   /* Gifted lines: tell the recipient, with a certificate in their name.
      Per-line idempotent; a failure is logged and the rest still runs. */
   try {

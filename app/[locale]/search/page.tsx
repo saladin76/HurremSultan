@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
 import { getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { banksFor } from "@/lib/minbar/banks-server";
@@ -51,7 +52,7 @@ export default async function Search({ params, searchParams }: Props) {
     { key: "pageShe", href: miaPath("sheIsTheSupport", locale) },
     { key: "pageQurbani", href: miaPath("qurbani", locale) },
     { key: "pageGift", href: `/${locale}/gift` },
-    ...(banks.length ? [{ key: "pageBanks", href: miaPath("bankAccounts", locale) }] : []),
+    ...(banks.length && showsBankAccounts(locale) ? [{ key: "pageBanks", href: miaPath("bankAccounts", locale) }] : []),
     { key: "pageAbout", href: miaPath("about", locale) },
     { key: "pageVolunteer", href: `${miaPath("getInvolved", locale)}#volunteer` },
     { key: "pageContact", href: miaPath("contact", locale) },

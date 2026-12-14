@@ -47,6 +47,10 @@
     {
       "path": "/api/cron/google-search-work",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/giving-reminders",
+      "schedule": "15 * * * *"
     }
   ],
   "installCommand": "npm ci --prefer-offline --no-audit --no-fund",

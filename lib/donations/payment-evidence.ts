@@ -7,7 +7,7 @@ export function donationPaymentEvidence(row: PaymentEvidenceInput) {
   const request = record(raw.albarakaRequest);
   const recurring = row.providerTxnType === "RecurringSale" || row.billingReason === "subscription_cycle" || Object.keys(record(raw.albarakaRecurring)).length > 0;
   let securityMode: "2D" | "3D" | null = null;
-  if (row.provider === "PAYFOR") securityMode = "3D";
+  if (row.provider === "PAYFOR" || row.provider === "ZIRAAT") securityMode = "3D";
   if (row.provider === "ALBARAKA") {
     if (recurring || request.mode === "2D") securityMode = "2D";
     else if (["3D", "3DS"].includes(String(request.mode))) securityMode = "3D";

@@ -1,4 +1,5 @@
 import { miaPath, type MinbarRoute } from "./routes";
+import { showsBankAccounts } from "./bank-accounts-locale";
 
 /**
  * The URLs of the current live site (hurremsultanvakfi.org) → their page on this site.
@@ -323,6 +324,8 @@ export function resolveLiveSiteTarget(target: string, locale: string): { path: s
   if (kind === "project") return { path: miaPath("projectDetail", locale, value), hash: "" };
   if (kind === "article") return { path: miaPath("article", locale, value), hash: "" };
   if (kind === "category") return { path: miaPath("projects", locale), hash: value };
+  // The bank-accounts page exists on the Turkish site only; go straight to contact elsewhere.
+  if (value === "bankAccounts" && !showsBankAccounts(locale)) return { path: miaPath("contact", locale), hash: "" };
   return { path: miaPath(value as MinbarRoute, locale), hash: "" };
 }
 

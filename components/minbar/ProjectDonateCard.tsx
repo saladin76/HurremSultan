@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "react-hot-toast";
 import { miaPath } from "@/lib/minbar/routes";
 import { addToCart, type CartFreqKey } from "@/lib/minbar/cart";
+import { PUBLIC_RECURRING } from "@/lib/minbar/giving-policy";
 import { flyToCart } from "@/lib/minbar/cart-feedback";
 import GiveFrequencyDialog, { type GiveIntent } from "@/components/minbar/GiveFrequencyDialog";
 import type { MinbarProject } from "@/lib/minbar/projects";
@@ -142,6 +143,16 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
       return;
     }
     setDialogOpen(true);
+  };
+
+  /* One-time only (checklist items 60, 86): "Donate now" goes to the cart,
+     the basket button adds and stays. No cadence dialog. */
+  const give = (intent: GiveIntent, origin: HTMLElement) => {
+    if (!(amount > 0)) {
+      setNudge((n) => n + 1);
+      return;
+    }
+    onConfirm("once", intent, origin);
   };
 
   const closeDialog = useCallback(() => setDialogOpen(false), []);
@@ -361,7 +372,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button
             type="button"
-            onClick={openDialog}
+            onClick={PUBLIC_RECURRING ? openDialog : (e) => give("donate", e.currentTarget)}
             className="mia-card-cta"
             style={{
               flex: "1 1 auto",
@@ -390,6 +401,21 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
               t("donateNow")
             )}
           </button>
+          {!PUBLIC_RECURRING ? (
+            <button
+              type="button"
+              data-icon-action=""
+              onClick={(e) => give("cart", e.currentTarget)}
+              title={t("addToCart")}
+              aria-label={t("addToCart")}
+              style={{ flex: "0 0 auto", width: 42, height: 42, display: "grid", placeItems: "center", border: "1px solid rgba(255,255,255,.34)", borderRadius: 999, background: "rgba(255,255,255,.08)", color: "#fff", cursor: "pointer", transition: "all .18s ease" }}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m4 8 2 11h12l2-11H4Z" />
+                <path d="m9 8 3-4 3 4M12 11v5M9.5 13.5h5" />
+              </svg>
+            </button>
+          ) : null}
           <button
             type="button"
             data-icon-action=""

@@ -1,4 +1,5 @@
 import { hasText } from "@/lib/content-editor/contracts";
+import { BANK_ACCOUNTS_LOCALES } from "@/lib/minbar/bank-accounts-locale";
 import { filterManagedPageSitemap } from "@/lib/content-editor/page-seo-sitemap";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL, LOCALES } from "@/lib/seo";
@@ -61,7 +62,10 @@ const DEFAULT_WEIGHT = { changeFrequency: "monthly", priority: 0.6 };
 /** Routes whose slug is only the head of a dynamic path, listed by their own shard. */
 const DETAIL_HEADS: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>(["projectDetail", "article"]);
 
-const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: number }> = [
+/** Pages published in some locales only (the bank accounts: Turkish site only, checklist item 29). */
+const ROUTE_LOCALES: Partial<Record<MinbarRoute, readonly string[]>> = { bankAccounts: BANK_ACCOUNTS_LOCALES };
+
+const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: number; locales?: readonly string[] }> = [
   ...(Object.keys(SLUGS) as MinbarRoute[])
     // Campaign and super-category detail routes are CMS-owned, not permanently
     // published static pages. Listing them here can leak inactive/404 or noindex
@@ -69,7 +73,7 @@ const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: num
     // emitted by the campaign or super-category shards instead.
     .filter((route) => !NOINDEX_ROUTES.has(route) && !DETAIL_HEADS.has(route)
       && route !== "ibadanProject")
-    .map((route) => ({ path: SLUGS[route] ? `/${SLUGS[route]}` : "", ...(ROUTE_WEIGHTS[route] ?? DEFAULT_WEIGHT) })),
+    .map((route) => ({ path: SLUGS[route] ? `/${SLUGS[route]}` : "", ...(ROUTE_WEIGHTS[route] ?? DEFAULT_WEIGHT), locales: ROUTE_LOCALES[route] })),
   /* Legacy list pages that still serve. */
   { path: "/campaigns", changeFrequency: "daily", priority: 0.9 },
 ];
@@ -85,10 +89,10 @@ function pickSlugFor(locale: string, baseSlug: string | null | undefined, transl
   return exact || english || baseSlug || fallback;
 }
 
-function staticAlternates(path: string): Record<string, string> {
+function staticAlternates(path: string, locales: readonly string[] = LOCALES): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const locale of LOCALES) languages[locale] = `${SITE_URL}/${locale}${path}`;
-  languages["x-default"] = `${SITE_URL}/ar${path}`;
+  for (const locale of LOCALES) if (locales.includes(locale)) languages[locale] = `${SITE_URL}/${locale}${path}`;
+  languages["x-default"] = languages.ar ?? Object.values(languages)[0];
   return languages;
 }
 
@@ -166,7 +170,7 @@ export async function listShardIds(): Promise<string[]> {
 export async function buildShard(id: string): Promise<SitemapEntry[] | null> {
   if (id === "static") {
     const now = new Date();
-    const statics = STATIC_PATHS.flatMap((s) => expand(staticAlternates(s.path), now, s.changeFrequency, s.priority));
+    const statics = STATIC_PATHS.flatMap((s) => expand(staticAlternates(s.path, s.locales), now, s.changeFrequency, s.priority, s.locales));
 
     /* Super categories are whole programme pages and there are only a handful,
        so they ride in the static shard rather than earning one of their own. */

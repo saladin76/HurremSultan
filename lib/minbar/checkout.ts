@@ -357,13 +357,13 @@ export async function createDonation(input: CreateDonationInput): Promise<Create
 export async function initiateBankPayment(
   donationId: string,
   locale: string,
-  gateway: "PAYFOR" | "ALBARAKA",
+  gateway: "PAYFOR" | "ALBARAKA" | "ZIRAAT",
   card?: { number: string; expiry: string; cvv: string; holder: string },
   securityMode?: "2D" | "3D",
   savedCardId?: string,
   cardLast4?: string,
 ): Promise<GatewayForm> {
-  const endpoint = gateway === "ALBARAKA" ? "/api/albaraka/3d/initiate" : "/api/payfor/3dpay/initiate";
+  const endpoint = gateway === "ALBARAKA" ? "/api/albaraka/3d/initiate" : gateway === "ZIRAAT" ? "/api/ziraat/3dpay/initiate" : "/api/payfor/3dpay/initiate";
 
   const response = await fetch(endpoint, {
     method: "POST",
@@ -392,7 +392,7 @@ export async function initiateBankPayment(
 /**
  * Post the bank's form and hand the screen over to its 3-D Secure page.
  *
- * `browserFields` are the card values the gateway does not sign  PayFor only.
+ * `browserFields` are the card values the gateway does not sign  PayFor and Ziraat only.
  * Appending anything for Albaraka would break its MAC, so the caller passes
  * nothing there.
  */

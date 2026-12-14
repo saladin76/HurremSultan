@@ -5,6 +5,7 @@ export const DONATION_PROVIDER_OPTIONS = [
   { value: "ALBARAKA", label: "Albaraka" },
   { value: "STRIPE", label: "Stripe" },
   { value: "PAYFOR", label: "PayFor" },
+  { value: "ZIRAAT", label: "Ziraat Bankası" },
 ] as const;
 
 /** Filters stored source metadata only; never invokes or changes a gateway. */

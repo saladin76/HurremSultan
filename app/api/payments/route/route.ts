@@ -4,6 +4,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/options";
 import { resolveNewCardPaymentRoute } from "@/lib/donations/payment-routing-server";
 import { getUsdBaseRatesForServer } from "@/lib/exchange/rates-service";
 import { convertAmountInCurrencyToTry } from "@/lib/exchange/convert";
+import { ziraatChargeCurrency, ziraatConfig } from "@/lib/ziraat";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store" };
@@ -14,7 +15,9 @@ export async function POST(request: NextRequest) {
  try {
   const session = await getServerSession(authOptions);
   const route = await resolveNewCardPaymentRoute(request.headers, { method: "CARD", type: "ONE_TIME", currency: body.currency, phone: body.phone, userId: session?.user?.id });
-  const quote = route?.gateway === "PAYFOR" && body.amount ? { amountTRY: convertAmountInCurrencyToTry(body.amount, body.currency, await getUsdBaseRatesForServer()), originalAmount: body.amount, originalCurrency: body.currency } : null;
+  // PayFor always charges TRY; Ziraat Bankası charges TRY when its account does not take the donor's currency.
+  const chargesTry = route?.gateway === "PAYFOR" || route?.gateway === "ZIRAAT" && ziraatChargeCurrency(body.currency, ziraatConfig()?.currencies ?? ["TRY"]) === "TRY";
+  const quote = chargesTry && body.amount ? { amountTRY: convertAmountInCurrencyToTry(body.amount, body.currency, await getUsdBaseRatesForServer()), originalAmount: body.amount, originalCurrency: body.currency } : null;
   return NextResponse.json({ gateway: route?.gateway, quote }, { headers });
  } catch { return NextResponse.json({ error: "Payment preview unavailable" }, { status: 503, headers }); }
 }

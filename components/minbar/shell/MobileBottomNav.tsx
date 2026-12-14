@@ -12,15 +12,18 @@ import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 type Item = {
   route: MinbarRoute;
   labelKey: string;
-  icon: "account" | "projects" | "video" | "home" | "waqf" | "recurring" | "zakat";
+  icon: "account" | "projects" | "video" | "home" | "waqf" | "recurring" | "zakat" | "cart";
 };
 
+/* Checklist item 20: home, projects, waqf, cart, zakat and the account (the
+   quick-donate sheet sits above the bar on phones). No "monthly": the public
+   site offers a reminder, not a recurring charge. */
 const ITEMS: readonly Item[] = [
   { route: "account", labelKey: "account", icon: "account" },
   { route: "projects", labelKey: "projects", icon: "projects" },
   { route: "home", labelKey: "home", icon: "home" },
   { route: "waqf", labelKey: "waqf", icon: "waqf" },
-  { route: "recurring", labelKey: "recurring", icon: "recurring" },
+  { route: "cart", labelKey: "cart", icon: "cart" },
   { route: "zakatCalculator", labelKey: "zakat", icon: "zakat" },
 ];
 
@@ -85,6 +88,15 @@ function NavIcon({ name }: { name: Item["icon"] }) {
       </svg>
     );
   }
+  if (name === "cart") {
+    return (
+      <svg {...common}>
+        <path d="m4 8 2 11h12l2-11H4Z" />
+        <path d="m9 8 3-4 3 4M9 12v3M15 12v3" />
+      </svg>
+    );
+  }
+
   if (name === "recurring") {
     return (
       <svg {...common}>

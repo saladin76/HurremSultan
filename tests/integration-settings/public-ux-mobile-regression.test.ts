@@ -149,7 +149,9 @@ test("mobile bottom navigation exposes the six requested destinations", () => {
   assert.match(nav, /route: "projects"/);
   assert.match(nav, /route: "home"/);
   assert.match(nav, /route: "waqf"/);
-  assert.match(nav, /route: "recurring"/);
+  // The public site offers a giving reminder, not a recurring charge (checklist 20, 60).
+  assert.doesNotMatch(nav, /route: "recurring"/);
+  assert.match(nav, /route: "cart"/);
   assert.match(nav, /route: "zakatCalculator"/);
 });
 
