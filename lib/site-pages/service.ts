@@ -10,6 +10,8 @@ import { messagesFor } from "@/i18n/locale-messages";
 import { SITE_IDENTITY_KEY, sitePageDefinition, SITE_PAGES, type SitePageKey } from "./registry";
 import { flattenTree, overrideProblem, treeFromLeaves, type MessageLeaf, type MessageTree } from "./tree";
 import { parseSiteIdentity, siteIdentitySchema, type SiteIdentity } from "./identity";
+import { ambassadorsSchema, parseAmbassadors, publicAmbassadors, SITE_AMBASSADORS_KEY, type Ambassador } from "./ambassadors";
+import { giveSceneSchema, parseGiveScene, SITE_SCENE_KEY, type GiveSceneSettings } from "./give-scene";
 
 /**
  * Admin-edited page copy, images and site identity (`SitePageContent`).
@@ -147,6 +149,30 @@ export async function saveSiteIdentityDocument(input: SiteIdentity, revision: st
   return { identity: parsed.data, revision: await writeRow(SITE_IDENTITY_KEY, parsed.data, revision) };
 }
 
+export async function readAmbassadorsDocument() {
+  const row = await readRow(SITE_AMBASSADORS_KEY);
+  return { ambassadors: parseAmbassadors(row.content), revision: row.revision };
+}
+
+export async function saveAmbassadorsDocument(input: Ambassador[], revision: string | null) {
+  const parsed = ambassadorsSchema.safeParse(input);
+  if (!parsed.success) throw new SitePageInvalid(parsed.error.issues[0]?.message || "invalid", { path: parsed.error.issues[0]?.path.join(".") });
+  const ambassadors = parsed.data as Ambassador[];
+  return { ambassadors, revision: await writeRow(SITE_AMBASSADORS_KEY, { list: ambassadors }, revision) };
+}
+
+export async function readGiveSceneDocument() {
+  const row = await readRow(SITE_SCENE_KEY);
+  return { scene: parseGiveScene(row.content), revision: row.revision };
+}
+
+export async function saveGiveSceneDocument(input: GiveSceneSettings, revision: string | null) {
+  const parsed = giveSceneSchema.safeParse(input);
+  if (!parsed.success) throw new SitePageInvalid(parsed.error.issues[0]?.message || "invalid", { path: parsed.error.issues[0]?.path.join(".") });
+  const scene = parsed.data as GiveSceneSettings;
+  return { scene, revision: await writeRow(SITE_SCENE_KEY, { items: scene }, revision) };
+}
+
 /* ── Public readers (cached; the dashboard save expires the tag) ─────────── */
 
 const readAllRows = unstable_cache(
@@ -194,4 +220,14 @@ export async function sitePageImages(key: SitePageKey): Promise<Record<string, s
 /** The site identity, falling back to `lib/site-config.ts`. */
 export async function getSiteIdentity(): Promise<SiteIdentity> {
   return parseSiteIdentity((await allRows())[SITE_IDENTITY_KEY]);
+}
+
+/** Published ambassadors with a name and a photo, in the dashboard's order. */
+export async function getPublicAmbassadors(): Promise<Ambassador[]> {
+  return publicAmbassadors(parseAmbassadors((await allRows())[SITE_AMBASSADORS_KEY]));
+}
+
+/** The scene's item → project and amount settings (`lib/site-pages/give-scene.ts`). */
+export async function getGiveScene(): Promise<GiveSceneSettings> {
+  return parseGiveScene((await allRows())[SITE_SCENE_KEY]);
 }

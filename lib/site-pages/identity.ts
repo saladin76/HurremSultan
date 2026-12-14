@@ -10,8 +10,10 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export type SiteIdentity = {
   contact: { email: string; phone: string; whatsappDisplay: string; whatsapp: string; address: string };
   social: { youtube: string; instagram: string; facebook: string; x: string; telegram: string };
-  legal: { registryNumber: string; gazette: string; taxNumber: string };
+  legal: { registryNumber: string; gazette: string; taxNumber: string; foundedYear: string };
   media: { aboutVideo: string };
+  /** Home "impact in numbers": whole numbers as typed, "" hides the counter. Real figures only (checklist 59). */
+  impact: { beneficiaries: string; wells: string; mosques: string; countries: string };
 };
 
 export const DEFAULT_SITE_IDENTITY: SiteIdentity = {
@@ -21,11 +23,14 @@ export const DEFAULT_SITE_IDENTITY: SiteIdentity = {
     registryNumber: SITE_CONFIG.legal.registryNumber,
     gazette: SITE_CONFIG.legal.gazette,
     taxNumber: SITE_CONFIG.legal.taxNumber,
+    foundedYear: "",
   },
   media: { ...SITE_CONFIG.media },
+  impact: { beneficiaries: "", wells: "", mosques: "", countries: "" },
 };
 
 const text = (max: number) => z.string().trim().max(max);
+const count = z.string().trim().max(12).refine((v) => v === "" || /^\d{1,12}$/.test(v), "invalid-number");
 const url = z.string().trim().max(500).refine((v) => v === "" || /^https:\/\/[^\s]+$/.test(v), "invalid-url");
 
 export const siteIdentitySchema = z.object({
@@ -37,8 +42,14 @@ export const siteIdentitySchema = z.object({
     address: text(300),
   }).strict(),
   social: z.object({ youtube: url, instagram: url, facebook: url, x: url, telegram: url }).strict(),
-  legal: z.object({ registryNumber: text(40), gazette: text(80), taxNumber: text(40) }).strict(),
+  legal: z.object({
+    registryNumber: text(40),
+    gazette: text(80),
+    taxNumber: text(40),
+    foundedYear: z.string().trim().refine((v) => v === "" || /^\d{4}$/.test(v), "invalid-year"),
+  }).strict(),
   media: z.object({ aboutVideo: url }).strict(),
+  impact: z.object({ beneficiaries: count, wells: count, mosques: count, countries: count }).strict(),
 }).strict();
 
 /** Stored row → identity, every field falling back to the default when absent or invalid. */

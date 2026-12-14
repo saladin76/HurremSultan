@@ -76,6 +76,8 @@ const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: num
     .map((route) => ({ path: SLUGS[route] ? `/${SLUGS[route]}` : "", ...(ROUTE_WEIGHTS[route] ?? DEFAULT_WEIGHT), locales: ROUTE_LOCALES[route] })),
   /* Legacy list pages that still serve. */
   { path: "/campaigns", changeFrequency: "daily", priority: 0.9 },
+  /* A page without a route key of its own. */
+  { path: "/videos", changeFrequency: "weekly", priority: 0.6 },
 ];
 
 type Translation = { locale: string; slug: string | null };

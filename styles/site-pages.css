@@ -3,3 +3,11 @@
 @tailwind utilities;
 
 /* Pages rebuilt from the approved design (components/site). See tailwind.site.config.ts. */
+
+/* Home "ابنِ عطاءك بيدك" scene (components/site/home/GiveScene.tsx): day by default, night
+   under the site's dark theme (`<html data-theme="dark">`). */
+.give-scene { --scene-sky-top: #CFE7EE; --scene-sky-bottom: #F6F1E6; --scene-ground: #D9C9A8; }
+.give-scene .scene-night { display: none; }
+:root[data-theme="dark"] .give-scene { --scene-sky-top: #0E2233; --scene-sky-bottom: #24405A; --scene-ground: #5E5443; }
+:root[data-theme="dark"] .give-scene .scene-night { display: inline; }
+:root[data-theme="dark"] .give-scene .scene-day { display: none; }

@@ -11,7 +11,7 @@ import { dashDir, dt, dtMaybe } from "@/lib/dashboard/i18n";
 import { useDashboardUnsavedChanges } from "@/hooks/useDashboardUnsavedChanges";
 import { LOCALE_LABELS, SUPPORTED_LOCALES, localeDirection, type SupportedLocale } from "@/lib/locales";
 import { slugFor } from "@/lib/minbar/routes";
-import { SITE_PAGE_IMAGE_LABELS, sitePageDefinition, sitePagePreviewPath } from "@/lib/site-pages/registry";
+import { SITE_PAGE_GROUP_LABELS, SITE_PAGE_IMAGE_LABELS, sitePageDefinition, sitePagePreviewPath } from "@/lib/site-pages/registry";
 import { flattenTree, treeFromLeaves, type MessageLeaf, type MessageTree } from "@/lib/site-pages/tree";
 import { ImageUploadField } from "../../_components/ImageUploadField";
 
@@ -179,7 +179,9 @@ export default function SitePageEditor() {
               <Card key={group || "_"} className="p-0">
                 <details open={items.some((leaf) => leaf.path === problemPath) || undefined} className="group">
                   <summary className="flex cursor-pointer items-center justify-between gap-3 p-4">
-                    <span className="font-semibold" dir="ltr">{group || dt("عام")}</span>
+                    <span className="font-semibold">
+                      {SITE_PAGE_GROUP_LABELS[group] ? <>{dt(SITE_PAGE_GROUP_LABELS[group])} <span className="text-xs font-normal text-slate-400" dir="ltr">{group}</span></> : <span dir="ltr">{group || dt("عام")}</span>}
+                    </span>
                     <span className="text-xs text-slate-500">{changed ? dt("{0} معدّل", [changed]) : null} · {items.length}</span>
                   </summary>
                   <div className="space-y-4 border-t p-4">

@@ -14,6 +14,8 @@ const FIELD_ERRORS: Record<string, string> = {
   "invalid-email": "البريد الإلكتروني غير صالح",
   "invalid-whatsapp": "اكتب رقم واتساب بالأرقام فقط مع رمز الدولة",
   "invalid-url": "الروابط يجب أن تبدأ بـ https://",
+  "invalid-year": "اكتب سنة التأسيس بأربعة أرقام",
+  "invalid-number": "اكتب الأرقام بالأرقام فقط، دون فواصل أو رموز",
 };
 
 /** Dashboard → site identity: contact, social, legal and media details. */

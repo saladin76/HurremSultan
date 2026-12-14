@@ -105,6 +105,8 @@ export const DONATE_TO_CATEGORY = 'category';
 export interface CategoryPageValues {
   /** "" for the category's own page, else the site page it is published as. */
   pageTemplate: string;
+  /** ISO alpha-2 country code for the home map, or "". */
+  countryCode: string;
   heroImage: string;
   heroVideoUrl: string;
   statDoneValue: string;
@@ -120,6 +122,7 @@ export interface CategoryPageValues {
 export function emptyCategoryPage(): CategoryPageValues {
   return {
     pageTemplate: '',
+    countryCode: '',
     heroImage: '',
     heroVideoUrl: '',
     statDoneValue: '',
@@ -258,6 +261,12 @@ export function CategoryPageSection({
               : dt("الافتراضي: صفحة مستقلة بالشكل الموحّد. اختر صفحة ثابتة لتُدمج الحملة فيها بدل ذلك.")}
           </span>
         </div>
+
+        <label className="block space-y-1.5">
+          <span className="text-xs font-semibold text-slate-600">{dt("رمز الدولة على خريطة «أين نعمل»")}</span>
+          <Input dir="ltr" className="w-28 uppercase" maxLength={2} placeholder="PS" value={values.countryCode} onChange={(e) => set('countryCode', e.target.value.replace(/[^a-zA-Z]/g, '').toUpperCase())} />
+          <span className="block text-[11px] text-slate-500">{dt("رمز الدولة بحرفين (ISO)، مثل PS لفلسطين وYE لليمن وSD للسودان. تظهر الحملة على خريطة الصفحة الرئيسية بعدد مشاريعها. اتركه فارغًا لحملة لا تخص دولة.")}</span>
+        </label>
 
         <div className="grid gap-4 md:grid-cols-2">
           <ImageUploadField

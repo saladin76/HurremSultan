@@ -50,6 +50,9 @@ export default {
         "hero-progress": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
         /* Slow zoom on the current slide photo (Ken Burns, checklist item 45). */
         "ken-burns": { from: { transform: "scale(1)" }, to: { transform: "scale(1.09)" } },
+        /* Home scene: a picked item appears; the child waves once the day is complete. */
+        "scene-pop": { from: { opacity: "0", transform: "scale(.6)" }, to: { opacity: "1", transform: "scale(1)" } },
+        "scene-wave": { "0%, 100%": { transform: "rotate(0deg)" }, "50%": { transform: "rotate(-18deg)" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -57,6 +60,8 @@ export default {
         "hero-in": "hero-in .5s ease-out",
         "hero-progress": "hero-progress 7s linear forwards",
         "ken-burns": "ken-burns 9s ease-out forwards",
+        "scene-pop": "scene-pop .45s cubic-bezier(.2,.9,.3,1.3) both",
+        "scene-wave": "scene-wave .9s ease-in-out 3",
       },
       boxShadow: {
         card: "0 2px 16px rgba(23,62,72,.06)",

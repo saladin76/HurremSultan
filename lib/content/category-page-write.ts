@@ -52,6 +52,12 @@ export function pageTemplate(v: unknown): CategoryPageTemplate | null {
   return (CATEGORY_PAGE_TEMPLATES as readonly string[]).includes(s) ? (s as CategoryPageTemplate) : null;
 }
 
+/** An ISO 3166-1 alpha-2 code ("ps" → "PS"); anything else clears it. */
+export function countryCode(v: unknown): string | null {
+  const s = str(v).toUpperCase();
+  return /^[A-Z]{2}$/.test(s) ? s : null;
+}
+
 const OBJECT_ID = /^[0-9a-fA-F]{24}$/;
 
 /** Ids that are not ObjectIds are dropped: Prisma rejects the whole write on a
@@ -127,6 +133,7 @@ export function buildCategoryPagePatch(body: Record<string, unknown>) {
   int("statGoalValue");
 
   if (body.pageTemplate !== undefined) patch.pageTemplate = pageTemplate(body.pageTemplate);
+  if (body.countryCode !== undefined) patch.countryCode = countryCode(body.countryCode);
 
   if (body.suggestedAmounts !== undefined) patch.suggestedAmounts = amounts(body.suggestedAmounts);
   if (body.suggestedByCurrency !== undefined) {
@@ -262,6 +269,7 @@ export function categoryChildrenWrite(body: Record<string, unknown>) {
 /** Everything the edit form needs back, on top of the category's own fields. */
 export const CATEGORY_PAGE_SELECT = {
   pageTemplate: true,
+  countryCode: true,
   heroImage: true,
   heroVideoUrl: true,
   heroLead: true,

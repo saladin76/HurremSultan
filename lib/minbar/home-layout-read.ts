@@ -44,6 +44,12 @@ export async function readHomeLayout(): Promise<HomeLayoutConfig> {
 const POST_POOL = 100;
 
 export interface HomeLists {
+  /** The urgent appeal: one project, or none. */
+  appeal: MinbarProject[];
+  /** True when an admin picked the appeal (shown as «نداء عاجل»); false for the automatic "closest to goal". */
+  appealPicked: boolean;
+  /** "Campaigns awaiting you": at most `HOME_CAMPAIGNS_MAX`. */
+  campaigns: MinbarProject[];
   events: HomeEvent[];
   endorsements: CmsVideo[];
   achievements: CmsVideo[];
@@ -55,6 +61,18 @@ export interface HomeLists {
   news: MinbarArticle[];
   faqs: CmsFaq[];
 }
+
+/** The approved demo's grid: six campaigns at most (checklist item 58). */
+export const HOME_CAMPAIGNS_MAX = 6;
+
+const projectFacts = (p: MinbarProject) => ({
+  id: p.id,
+  raised: p.raised,
+  progress: p.goal && p.goal > 0 ? p.raised / p.goal : undefined,
+});
+
+/** A project that still needs money towards a fixed goal: the only kind "closest to goal" may show. */
+const stillOpen = (p: MinbarProject) => p.goal != null && p.goal > 0 && p.raised < p.goal;
 
 const postTime = (a: MinbarArticle) => ({ id: a.id, createdAt: Date.parse(a.createdAt) || undefined });
 
@@ -90,17 +108,23 @@ export async function resolveHomeLists(locale: string, layout: HomeLayoutConfig,
 
   const byId = <T extends { id: string }>(item: T) => ({ id: item.id });
 
+  const appealConfig = lists.appeal;
+  const appealPicked = appealConfig.mode !== "auto" && appealConfig.ids.some((id) => allProjects.some((p) => p.id === id));
+  const appeal = applyHomeList(appealPicked ? allProjects : allProjects.filter(stillOpen), { ...appealConfig, limit: 1 }, projectFacts).slice(0, 1);
+  const campaignsConfig = lists.campaigns;
+  const campaigns = applyHomeList(allProjects, { ...campaignsConfig, limit: Math.min(campaignsConfig.limit || HOME_CAMPAIGNS_MAX, HOME_CAMPAIGNS_MAX) }, projectFacts)
+    .slice(0, HOME_CAMPAIGNS_MAX);
+
   return {
+    appeal,
+    appealPicked,
+    campaigns,
     events: applyHomeList([...builtinEvents, ...videoEvents], lists.events, byId),
     endorsements: applyHomeList(endorsements, lists.endorsements, byId),
     achievements: applyHomeList(achievements, lists.achievements, byId),
     programs: applyHomeList(playlists, lists.programs, byId),
     courses: applyHomeList(courses, lists.courses, byId),
-    projects: applyHomeList(allProjects, lists.projects, (p) => ({
-      id: p.id,
-      raised: p.raised,
-      progress: p.goal && p.goal > 0 ? p.raised / p.goal : undefined,
-    })),
+    projects: applyHomeList(allProjects, lists.projects, projectFacts),
     categories: applyHomeList(categories, lists.categories, (c) => ({ id: c.id, projectCount: c.projectCount })),
     articles: applyHomeList(articlesPage.items, lists.articles, postTime),
     news: applyHomeList(news, lists.news, postTime),

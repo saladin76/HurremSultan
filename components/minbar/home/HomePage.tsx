@@ -36,6 +36,7 @@ export default function HomePage({
   signedIn,
   ramadanSection = null,
   hero = null,
+  siteSections = {},
 }: {
   /** The visible sections after the quick-donation bar, in display order. */
   sections: HomeSectionId[];
@@ -49,10 +50,25 @@ export default function HomePage({
   ramadanSection?: ReactNode;
   /** The dashboard's hero slider (`HeroSlider`) when it has active slides; else the built-in hero. */
   hero?: ReactNode;
+  /** The approved demo's sections, rendered on the server (`components/site/home/HomeSiteSections`). */
+  siteSections?: Partial<Record<HomeSectionId, ReactNode>>;
 }) {
   const video = useVideoModal();
 
+  const site = (id: HomeSectionId) => () => siteSections[id] ?? null;
   const render: Record<HomeSectionId, () => ReactNode> = {
+    trust: site("trust"),
+    appeal: site("appeal"),
+    campaigns: site("campaigns"),
+    impactNumbers: site("impactNumbers"),
+    zakatMini: site("zakatMini"),
+    map: site("map"),
+    scene: site("scene"),
+    achievements: site("achievements"),
+    gift: site("gift"),
+    ambassadors: site("ambassadors"),
+    doors: site("doors"),
+    hisanad: site("hisanad"),
     verse: () => <VerseStrip />,
     bannersTop: () => banners.top,
     events: () => <EventsSection events={lists.events} />,

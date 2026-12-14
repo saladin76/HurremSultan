@@ -66,6 +66,14 @@ export async function GET() {
       prisma.faq.findMany({ where: { isActive: true }, orderBy: { order: "asc" }, select: { id: true, question: true, page: true } }),
     ]);
 
+    const projectOptions = projects.map((p) => ({
+      id: p.id,
+      title: p.title,
+      subtitle: [p.regionLabel, p.goal ? `${Math.round((p.raised / p.goal) * 100)}% من الهدف` : `$${Math.round(p.raised).toLocaleString("en")} مجموعة`].filter(Boolean).join(" · "),
+      image: p.image,
+      raised: p.raised,
+      progress: p.goal && p.goal > 0 ? p.raised / p.goal : undefined,
+    }));
     const options: HomeListOptions = {
       events: [
         ...BUILTIN_EVENT_IDS.map((id) => ({ id, title: BUILTIN_EVENT_LABELS[id], subtitle: "تسجيل مدمج في الموقع" })),
@@ -80,14 +88,9 @@ export async function GET() {
         subtitle: [c.kind === "SEMINAR" ? "ندوة" : "دورة", c.isPinned ? "مثبّتة" : ""].filter(Boolean).join(" · "),
         image: c.coverImage,
       })),
-      projects: projects.map((p) => ({
-        id: p.id,
-        title: p.title,
-        subtitle: [p.regionLabel, p.goal ? `${Math.round((p.raised / p.goal) * 100)}% من الهدف` : `$${Math.round(p.raised).toLocaleString("en")} مجموعة`].filter(Boolean).join(" · "),
-        image: p.image,
-        raised: p.raised,
-        progress: p.goal && p.goal > 0 ? p.raised / p.goal : undefined,
-      })),
+      projects: projectOptions,
+      appeal: projectOptions,
+      campaigns: projectOptions,
       categories: categories.map((c) => ({ id: c.id, title: c.name, subtitle: `${c.projectCount} مشروع`, image: c.image, projectCount: c.projectCount })),
       articles: articles.items.map(postOption),
       news: news.map(postOption),

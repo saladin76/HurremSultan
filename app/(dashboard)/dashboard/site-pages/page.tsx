@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, FileText } from "lucide-react";
+import { Building2, FileText, Sparkles, Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { dashDir, dt } from "@/lib/dashboard/i18n";
 import { SITE_PAGES } from "@/lib/site-pages/registry";
@@ -22,6 +22,24 @@ export default function SitePagesIndex() {
           <div>
             <h2 className="font-bold">{dt("بيانات المؤسسة")}</h2>
             <p className="text-sm text-slate-500">{dt("البريد والهاتف وواتساب والعنوان وحسابات التواصل والسجل الرسمي")}</p>
+          </div>
+        </Card>
+      </Link>
+      <Link href="/dashboard/site-pages/ambassadors" className="block">
+        <Card className="flex items-center gap-4 p-5 transition hover:border-slate-400">
+          <Users className="h-6 w-6 text-slate-500" />
+          <div>
+            <h2 className="font-bold">{dt("سفراء الإحسان")}</h2>
+            <p className="text-sm text-slate-500">{dt("صورة واسم وصفة كل سفير، لقسم الصفحة الرئيسية")}</p>
+          </div>
+        </Card>
+      </Link>
+      <Link href="/dashboard/site-pages/scene" className="block">
+        <Card className="flex items-center gap-4 p-5 transition hover:border-slate-400">
+          <Sparkles className="h-6 w-6 text-slate-500" />
+          <div>
+            <h2 className="font-bold">{dt("ابنِ عطاءك بيدك")}</h2>
+            <p className="text-sm text-slate-500">{dt("ربط عناصر المشهد التفاعلي في الصفحة الرئيسية بالمشاريع والمبالغ")}</p>
           </div>
         </Card>
       </Link>

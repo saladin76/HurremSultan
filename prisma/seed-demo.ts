@@ -237,6 +237,30 @@ async function main(): Promise<void> {
       console.log(`seed-demo: added ${donorDays.length + 3 + 48} donations, 1 subscription, ${comments.length} comments.`);
     }
 
+    /* 7. Live donations notice: real paid donations only (no made-up names). The feed shows the
+       last 24 hours, so each run moves three demo donations to the past few hours. */
+    if (!(await prisma.liveDonationTicker.findFirst())) {
+      await prisma.liveDonationTicker.create({ data: { isActive: true, showRecentDonations: true, showRegisteredNames: false, amountRanges: [] } });
+    }
+    const recent = await prisma.donation.findMany({ where: { provider: DEMO_PROVIDER, status: "PAID" }, orderBy: { paidAt: "desc" }, take: 3, select: { id: true } });
+    for (const [i, row] of recent.entries()) {
+      const at = new Date(Date.now() - (i + 1) * 47 * 60_000);
+      await prisma.donation.update({ where: { id: row.id }, data: { paidAt: at } });
+    }
+
+    /* 8. "ابنِ عطاءك بيدك" scene: tie each item to one of the design's projects (left alone once set). */
+    if (!(await prisma.sitePageContent.findUnique({ where: { id: "giveScene" }, select: { id: true } }))) {
+      const ties: Record<string, [string, number]> = {
+        meal: ["gaza-food", 15], clothes: ["a-woman-a-future", 40], bag: ["yemen-relief", 25], toy: ["gaza-orphans", 10],
+        well: ["solar-well-6", 500], solar: ["sudan-emergency", 300], mosque: ["togo-complex", 2500], mushaf: ["quran-distribution", 10],
+      };
+      const found = await prisma.campaign.findMany({ where: { slug: { in: Object.values(ties).map(([slug]) => slug) } }, select: { id: true, slug: true } });
+      const idOf = new Map(found.map((c) => [c.slug, c.id]));
+      const items = Object.fromEntries(Object.entries(ties).map(([item, [slug, amount]]) => [item, idOf.has(slug) ? { campaignId: idOf.get(slug)!, amount } : { campaignId: "", amount: 0 }]));
+      await prisma.sitePageContent.create({ data: { id: "giveScene", content: { items }, revision: crypto.randomUUID() } });
+      console.log("seed-demo: tied the home scene's items to the design's projects.");
+    }
+
     console.log(
       [
         "seed-demo: done. Sign in with a password (account dialog / donation dialog):",

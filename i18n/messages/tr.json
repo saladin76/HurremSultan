@@ -3793,6 +3793,147 @@
         "exampleDonate": "Onun sayfasından bağış yapın",
         "exampleShare": "Paylaş"
       }
+    },
+    "home": {
+      "trust": {
+        "label": "Neden bize güvenebilirsiniz",
+        "secure": "Güvenli 3D ödeme",
+        "receipt": "Anında e-posta makbuzu",
+        "registry": "Tescilli vakıf, sicil no. {number}",
+        "founded": "{year} yılından beri"
+      },
+      "appeal": {
+        "urgent": "Acil çağrı",
+        "nearGoal": "Hedefine yaklaştı",
+        "raised": "toplandı",
+        "of": "{goal} hedefin",
+        "percent": "%{percent}",
+        "amounts": "Bağış tutarını seçin",
+        "other": "Başka tutar",
+        "donate": "Hemen bağışla",
+        "addToCart": "Sepete ekle",
+        "added": "Sepete eklendi",
+        "more": "Proje detayları"
+      },
+      "campaigns": {
+        "title": "Desteğinizi bekleyen kampanyalar",
+        "all": "Tüm projeler",
+        "donate": "Bağışla",
+        "addToCart": "{title} sepete ekle",
+        "added": "Sepete eklendi",
+        "of": "{goal} hedefin",
+        "openGoal": "Açık hedef"
+      },
+      "impact": {
+        "title": "Rakamlarla etkimiz",
+        "sub": "Vakfın güncellediği gerçek rakamlar.",
+        "beneficiaries": "ulaşılan kişi",
+        "wells": "açılan su kuyusu",
+        "mosques": "inşa ya da onarılan cami",
+        "countries": "çalıştığımız ülke"
+      },
+      "zakat": {
+        "title": "Zekâtınızı hesaplayın",
+        "sub": "Varlıklarınızı girin, %2,5 zekâtınızı anında hesaplayalım.",
+        "cash": "Nakit ve birikim",
+        "gold": "Altın ve gümüş değeri",
+        "result": "Zekâtınız",
+        "pay": "Zekâtını ver",
+        "full": "Ayrıntılı hesaplama",
+        "nisab": "Malınız nisaba (85 gram altın değeri) ulaşır ve üzerinden bir kameri yıl geçerse zekât farz olur."
+      },
+      "map": {
+        "title": "Nerelerde çalışıyoruz",
+        "sub": "İstanbul’dan çalıştığımız yerlere uzanan iyilik hatları. Projelerini görmek için bir ülke seçin.",
+        "origin": "İstanbul",
+        "projects": "{count, plural, =0 {Henüz proje yok} other {# proje}}",
+        "viewAll": "{country} projelerinin tümü",
+        "pause": "Turu durdur",
+        "play": "Turu başlat",
+        "mapLabel": "Çalıştığımız ülkelerin haritası",
+        "empty": "Bu ülkede şu an yayında proje yok."
+      },
+      "gift": {
+        "kicker": "Bağış hediye et",
+        "title": "Sevdiğiniz biri adına bağış yapın",
+        "text": "Anneniz, bir dostunuz ya da kaybettiğiniz biri adına bağış yapın; adının ve mesajınızın yer aldığı hediye kartı e-postayla ulaşsın.",
+        "cta": "Hediye kartı oluştur"
+      },
+      "ambassadors": {
+        "title": "İhsan elçileri",
+        "sub": "Vakfın mesajını taşıyan ve kendi adlarıyla bağış toplayan kadınlar ve erkekler.",
+        "become": "Elçi ol"
+      },
+      "doors": {
+        "zakatTitle": "Kırkta bir",
+        "zakatText": "Zekâtınızı hesaplayın, nereye gideceğini siz seçin.",
+        "waqfTitle": "Vakıf eskimez",
+        "waqfText": "Vakfınızı ve kitabesini tasarlayın.",
+        "hisanadText": "Bir evi ayakta tutan kadının dayanağı olun."
+      },
+      "hisanad": {
+        "text": "Hürrem Sultan Vakfı’nın Nisa el-İhsan girişimi: anne, dul, yetim kız ve gelinlerin yanındayız — çünkü desteklenen bir kadın koca bir evi ayakta tutar.",
+        "chip1": "Bir Kadın, Bir Gelecek",
+        "chip2": "Çeyiz desteği",
+        "chip3": "Dul anneler ve çocukları",
+        "cta": "Dayanağı ol",
+        "more": "Girişimi tanı"
+      },
+      "achievements": {
+        "title": "Başarılarımız",
+        "sub": "Sahadan: bağışlarınızla tamamlanan projeler, görüntülü.",
+        "all": "Tüm videolar",
+        "watch": "İzle"
+      },
+      "live": {
+        "donated": "{name} az önce {amount} bağışladı",
+        "close": "Kapat",
+        "label": "Canlı bağışlar"
+      },
+      "scene": {
+        "title": "Bağışını kendin inşa et",
+        "text": "Vermek istediğini seç, etkisinin büyüdüğünü gör. Her öğe gerçek bir projeye gider.",
+        "child": "Bir çocuğun günü",
+        "village": "Bir köy",
+        "items": {
+          "meal": "Bir öğün",
+          "clothes": "Kıyafet",
+          "bag": "Okul çantası",
+          "toy": "Oyuncak",
+          "well": "Su kuyusu",
+          "solar": "Güneş enerjisi",
+          "mosque": "Cami",
+          "mushaf": "Mushaf"
+        },
+        "stage": "{total} aşamadan {done}",
+        "addStage": "Bir cami aşaması ekle",
+        "removeStage": "Bir cami aşamasını kaldır",
+        "total": "Toplam",
+        "addToCart": "Sepete ekle",
+        "added": "Sepetine eklendi. Teşekkürler",
+        "reset": "Baştan başla",
+        "pickOne": "Başlamak için bir öğe seç",
+        "describe": "{part}: {items}.",
+        "describeEmpty": "Henüz bir şey seçilmedi.",
+        "childDone": "Çocuğun günü tamamlandı, sana teşekkür için el sallıyor.",
+        "goesTo": "Gittiği yer:"
+      }
+    },
+    "videos": {
+      "metaTitle": "Videolar — başarılarımız ve tavsiyeler",
+      "metaDescription": "Tamamlanan projelerin, tavsiyelerin ve sahadan haberlerin videoları.",
+      "title": "Videolar",
+      "lead": "Bağışlarınızla tamamladığımız projeler, onlara tanık olanların sözleri ve sahadan görüntüler.",
+      "tabsLabel": "Video türleri",
+      "tabs": {
+        "all": "Tümü",
+        "achievements": "Başarılarımız",
+        "endorsements": "Tavsiyeler",
+        "field": "Sahadan",
+        "events": "Etkinlikler"
+      },
+      "watch": "İzle",
+      "empty": "Henüz yayımlanmış video yok."
     }
   },
   "reminders": {

@@ -11,6 +11,9 @@ import { siteIdentitySchemas, withInstitutionalHomeIdentity } from "@/lib/site-i
 import type { Locale } from "@/lib/seo";
 import { listProjects, listSlides } from "@/lib/minbar/projects";
 import HeroSlider from "@/components/site/home/HeroSlider";
+import LiveDonationNotice from "@/components/site/home/LiveDonationNotice";
+import SitePage from "@/components/site/SitePage";
+import { getTranslations } from "next-intl/server";
 import { readQuickDonation } from "@/lib/minbar/quick-donation-read";
 import { selectQuickDonationProjectOptions } from "@/lib/minbar/quick-donation-display";
 import { readHomeLayout, resolveHomeLists, visibleSections } from "@/lib/minbar/home-layout-read";
@@ -20,6 +23,9 @@ import PageBanners from "@/components/minbar/banners/PageBanners";
 import { publicRamadanSettings } from "@/lib/minbar/ramadan-settings-service";
 import { RamadanHomeBanner, RamadanHomeSection } from "@/components/minbar/ramadan/RamadanHome";
 import { withLatn } from "@/lib/i18n/latn";
+import { listCategories } from "@/lib/minbar/categories";
+import { prisma } from "@/lib/prisma";
+import { homeSiteSections } from "@/components/site/home/HomeSiteSections";
 
 /**
  * Namespaces this page renders, on top of the shell bundle: its own copy, the
@@ -40,18 +46,32 @@ const cachedHomeData = unstable_cache(
   async (locale: string) => {
     const projectsRead = listProjects(locale);
     const layoutRead = readHomeLayout();
-    const [projects, quick, layout, lists, slides] = await Promise.all([
+    const [projects, quick, layout, lists, slides, categories, templates] = await Promise.all([
       projectsRead,
       readQuickDonation(),
       layoutRead,
       layoutRead.then((l) => resolveHomeLists(locale, l, projectsRead)),
       listSlides(locale),
+      listCategories(locale),
+      prisma.category
+        .findMany({ where: { pageTemplate: { in: ["zakat", "sheIsTheSupport"] } }, select: { id: true, pageTemplate: true } })
+        .catch(() => []),
     ]);
     const quickProjects = selectQuickDonationProjectOptions(quick, projects);
+    const template = (key: string) => templates.find((c) => c.pageTemplate === key)?.id ?? null;
+    const site = {
+      appeal: lists.appeal,
+      appealPicked: lists.appealPicked,
+      campaigns: lists.campaigns,
+      achievements: lists.achievements,
+      projects,
+      categories,
+      templateCategories: { zakat: template("zakat"), sheIsTheSupport: template("sheIsTheSupport") },
+    };
     /* The hero slider shows only slides with a photo: the design's slide is a photograph. */
-    return { quick, quickProjects, layout, lists, slides: slides.filter((s) => s.image) };
+    return { quick, quickProjects, layout, lists, slides: slides.filter((s) => s.image), site };
   },
-  ["minbar-home-data", "slides-v1"],
+  ["minbar-home-data", "slides-v1", "site-v1"],
   { revalidate: 60, tags: ["minbar-home"] }
 );
 
@@ -91,7 +111,7 @@ export default async function Home({ params }: Props) {
   // dashboard's homepage layout (`lib/minbar/home-layout.ts`); its defaults are
   // the approved design. The quick-donation select lists whatever its own
   // settings allow, which may be every project.
-  const [{ quick, quickProjects, layout, lists, slides }, session, ramadan] = await Promise.all([
+  const [{ quick, quickProjects, layout, lists, slides, site }, session, ramadan] = await Promise.all([
 
     cachedHomeData(locale),
     getPublicServerSession(),
@@ -113,6 +133,8 @@ export default async function Home({ params }: Props) {
   })() : null;
 
   const organisationSchema = siteIdentitySchemas(locale);
+  const sections = visibleSections(layout);
+  const [siteSections, tLive] = await Promise.all([homeSiteSections(locale, site, sections), getTranslations({ locale, namespace: "sitePages.home.live" })]);
 
   return (
     <>
@@ -125,7 +147,7 @@ export default async function Home({ params }: Props) {
       />
       <MinbarMessages locale={locale} namespaces={showRamadanBanner || showRamadanSection ? [...NAMESPACES, "ramadan"] : NAMESPACES}>
         <HomePage
-          sections={visibleSections(layout)}
+          sections={sections}
           lists={lists}
           quick={{ config: quick, projects: quickProjects }}
           banners={{
@@ -136,7 +158,9 @@ export default async function Home({ params }: Props) {
           signedIn={!!session?.user}
           ramadanSection={showRamadanSection && ramadanProps ? <RamadanHomeSection {...ramadanProps} /> : null}
           hero={slides.length ? <HeroSlider slides={slides} /> : null}
+          siteSections={siteSections}
         />
+        <SitePage><LiveDonationNotice labels={{ donated: tLive.raw("donated") as string, close: tLive("close"), label: tLive("label") }} /></SitePage>
       </MinbarMessages>
     </>
   );

@@ -114,6 +114,7 @@ export default function EditCategoryPage() {
         setPage({
           ...emptyCategoryPage(),
           pageTemplate: category.pageTemplate ?? '',
+          countryCode: category.countryCode ?? '',
           heroImage: category.heroImage ?? '',
           heroVideoUrl: category.heroVideoUrl ?? '',
           statDoneValue: category.statDoneValue == null ? '' : String(category.statDoneValue),
@@ -195,6 +196,7 @@ export default function EditCategoryPage() {
         icon: values.icon,
         order: values.order,
         pageTemplate: page.pageTemplate || null,
+        countryCode: page.countryCode || null,
         heroImage: page.heroImage,
         heroVideoUrl: page.heroVideoUrl,
         statDoneValue: page.statDoneValue === '' ? null : Number(page.statDoneValue),

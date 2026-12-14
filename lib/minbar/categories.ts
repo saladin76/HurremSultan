@@ -31,6 +31,8 @@ export interface MinbarCategory {
   /** Published, non-deleted campaigns filed under this category. */
   projectCount: number;
   order?: number | null;
+  /** ISO 3166-1 alpha-2 of the country it works in, for the home map; null when none. */
+  countryCode?: string | null;
 }
 
 /** The slice the header and footer need, kept small because it ships on every page. */
@@ -51,6 +53,7 @@ async function readCategories(locale: string): Promise<MinbarCategory[]> {
       icon: true,
       order: true,
       navigationVisible: true,
+      countryCode: true,
       translations: {
         where: translationLocaleWhere(locale),
         take: 2,
@@ -82,11 +85,12 @@ async function readCategories(locale: string): Promise<MinbarCategory[]> {
       icon: row.icon ?? "",
       projectCount: counts.get(row.id)?.published ?? 0,
       order: row.order,
+      countryCode: row.countryCode ?? null,
     };
   });
 }
 
-const cachedCategories = unstable_cache(readCategories, ["minbar-categories"], {
+const cachedCategories = unstable_cache(readCategories, ["minbar-categories", "country-v1"], {
   revalidate: REVALIDATE_SECONDS,
   tags: ["minbar-categories"],
 });

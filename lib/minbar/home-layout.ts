@@ -28,13 +28,32 @@ import { siteName } from "../site-config";
  * The movable sections, in the approved design's order. The hero and the
  * quick-donation bar are not here: the bar is sticky "right under the hero"
  * by design, so those two stay at the top and are shown as locked rows.
+ *
+ * The first group is the approved demo's home (checklist item 55). The second
+ * is the inherited app's own sections: kept, and off by default
+ * (`HOME_SECTIONS_OFF_BY_DEFAULT`), so an admin can still turn one on.
  */
 export const HOME_SECTION_IDS = [
+  "trust",
+  "appeal",
+  "campaigns",
+  "impactNumbers",
+  "zakatMini",
+  "map",
+  "scene",
+  "achievements",
+  "gift",
+  "path",
+  "ambassadors",
+  "doors",
+  "hisanad",
+  "news",
+  "articles",
+  "faqs",
   "verse",
+  "reels",
   "bannersTop",
   "events",
-  "reels",
-  "path",
   "programs",
   "courses",
   "impact",
@@ -47,14 +66,30 @@ export const HOME_SECTION_IDS = [
   "regions",
   "account",
   "bannersBottom",
-  "articles",
-  "news",
-  "faqs",
 ] as const;
 export type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
+/** Sections a fresh layout (no saved row) hides: the inherited app's, not in the approved demo. */
+export const HOME_SECTIONS_OFF_BY_DEFAULT: readonly HomeSectionId[] = [
+  "verse",
+  "reels",
+  "events",
+  "programs",
+  "courses",
+  "impact",
+  "urgent",
+  "categories",
+  "zakat",
+  "waqf",
+  "recurring",
+  "regions",
+  "account",
+];
+
 /** The lists a section may own; each has its own pick-and-rank settings. */
 export const HOME_LIST_IDS = [
+  "appeal",
+  "campaigns",
   "events",
   "endorsements",
   "achievements",
@@ -81,6 +116,18 @@ export interface HomeSectionMeta {
 }
 
 export const HOME_SECTIONS: Record<HomeSectionId, HomeSectionMeta> = {
+  trust: { label: "شريط الثقة", description: "دفع آمن، إيصال فوري، رقم السجل وسنة التأسيس. يُحرَّر من محتوى صفحات الموقع وبيانات المؤسسة.", kind: "static", lists: [], editHref: "/dashboard/site-pages/home" },
+  appeal: { label: "النداء العاجل", description: "مشروع واحد بارز. اختره يدويًا ليظهر «نداء عاجل» بالأحمر، أو اتركه تلقائيًا ليظهر الأقرب لهدفه بالأخضر.", kind: "list", lists: ["appeal"], editHref: "/dashboard/campaigns" },
+  campaigns: { label: "حملات تنتظر مساهمتك", description: "ستة مشاريع على الأكثر، دون تبويبات.", kind: "list", lists: ["campaigns"], editHref: "/dashboard/campaigns" },
+  impactNumbers: { label: "أثرنا بالأرقام", description: "عدّادات متحركة فوق صورة. الأرقام من بيانات المؤسسة، ولا يظهر عدّاد بلا رقم.", kind: "static", lists: [], editHref: "/dashboard/site-pages/identity" },
+  zakatMini: { label: "حاسبة الزكاة المختصرة", description: "النقد والذهب × 2.5% ثم رابط صفحة الزكاة.", kind: "static", lists: [] },
+  map: { label: "أين نعمل (الخريطة)", description: "دول الحملات التي لها رمز دولة، بعدد مشاريعها وخطوط من إسطنبول.", kind: "static", lists: [], editHref: "/dashboard/categories" },
+  scene: { label: "ابنِ عطاءك بيدك", description: "المشهد التفاعلي: طفل وقرية، كل عنصر مرتبط بمشروع، ثم «أضف للسلة».", kind: "static", lists: [], editHref: "/dashboard/site-pages/scene" },
+  achievements: { label: "إنجازاتنا (فيديو)", description: "فيديوهات الإنجازات في شبكة، ورابط صفحة الفيديوهات.", kind: "list", lists: ["achievements"], editHref: "/dashboard/videos" },
+  gift: { label: "الإهداء", description: "دعوة لإهداء تبرع باسم من تحب. يظهر فقط حين تكون صفحة الإهداء مفعّلة.", kind: "static", lists: [], editHref: "/dashboard/site-pages/home" },
+  ambassadors: { label: "سفراء الإحسان", description: "يظهر فقط عند وجود سفراء منشورين بأسمائهم الحقيقية.", kind: "static", lists: [], editHref: "/dashboard/site-pages/ambassadors" },
+  doors: { label: "الأبواب الثلاثة", description: "الزكاة، الوقف، #هي_السند.", kind: "static", lists: [], editHref: "/dashboard/site-pages/home" },
+  hisanad: { label: "شريط #هي_السند", description: "نص المبادرة وصورها وزرّاها.", kind: "static", lists: [], editHref: "/dashboard/site-pages/home" },
   verse: { label: "شريط الآية", description: "آية الإسراء ورابط صفحة المسجد الأقصى.", kind: "static", lists: [] },
   bannersTop: { label: "البانرات — الموضع العلوي", description: "البانرات المنشورة على الصفحة الرئيسية في الموضع العلوي.", kind: "banners", lists: [], editHref: "/dashboard/urgent-banners" },
   events: { label: "فعالياتنا", description: "تسجيلات المؤتمرات والفعاليات. أضف فعالية جديدة من صفحة الفيديوهات بنوع «فعالياتنا».", kind: "list", lists: ["events"], editHref: "/dashboard/videos" },
@@ -152,6 +199,8 @@ export interface HomeListMeta {
 }
 
 export const HOME_LISTS: Record<HomeListId, HomeListMeta> = {
+  appeal: { label: "مشروع النداء", sorts: ["mostProgress", "default", "newest", "mostRaised"], defaultLimit: 1 },
+  campaigns: { label: "الحملات المختارة", sorts: ["default", "newest", "oldest", "mostRaised", "mostProgress"], defaultLimit: 6 },
   events: { label: "فعالياتنا", sorts: ["default", "newest"], defaultLimit: 3 },
   endorsements: { label: "تزكياتنا", sorts: ["default", "newest", "oldest"], defaultLimit: 8 },
   achievements: { label: "إنجازاتنا", sorts: ["default", "newest", "oldest"], defaultLimit: 5 },
@@ -204,7 +253,7 @@ export function defaultListConfig(id: HomeListId): HomeListConfig {
 
 export function defaultHomeLayout(): HomeLayoutConfig {
   return {
-    sections: HOME_SECTION_IDS.map((id) => ({ id, enabled: true })),
+    sections: HOME_SECTION_IDS.map((id) => ({ id, enabled: !HOME_SECTIONS_OFF_BY_DEFAULT.includes(id) })),
     lists: Object.fromEntries(HOME_LIST_IDS.map((id) => [id, defaultListConfig(id)])) as Record<HomeListId, HomeListConfig>,
   };
 }

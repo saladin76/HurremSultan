@@ -3793,6 +3793,147 @@
         "exampleDonate": "Berdonasi melalui halamannya",
         "exampleShare": "Bagikan"
       }
+    },
+    "home": {
+      "trust": {
+        "label": "Mengapa Anda bisa percaya",
+        "secure": "Pembayaran aman 3D Secure",
+        "receipt": "Kuitansi instan lewat email",
+        "registry": "Yayasan terdaftar, no. {number}",
+        "founded": "Sejak {year}"
+      },
+      "appeal": {
+        "urgent": "Seruan mendesak",
+        "nearGoal": "Hampir mencapai target",
+        "raised": "terkumpul",
+        "of": "dari {goal}",
+        "percent": "{percent}%",
+        "amounts": "Pilih nominal",
+        "other": "Nominal lain",
+        "donate": "Donasi sekarang",
+        "addToCart": "Tambah ke keranjang",
+        "added": "Masuk keranjang",
+        "more": "Detail proyek"
+      },
+      "campaigns": {
+        "title": "Kampanye yang menanti Anda",
+        "all": "Semua proyek",
+        "donate": "Donasi",
+        "addToCart": "Tambah {title} ke keranjang",
+        "added": "Masuk keranjang",
+        "of": "dari {goal}",
+        "openGoal": "Target terbuka"
+      },
+      "impact": {
+        "title": "Dampak kami dalam angka",
+        "sub": "Angka nyata, diperbarui oleh yayasan.",
+        "beneficiaries": "penerima manfaat",
+        "wells": "sumur air dibangun",
+        "mosques": "masjid dibangun atau dipugar",
+        "countries": "negara tempat kami bekerja"
+      },
+      "zakat": {
+        "title": "Hitung zakat Anda",
+        "sub": "Masukkan harta Anda, kami hitung zakat 2,5% seketika.",
+        "cash": "Uang tunai dan tabungan",
+        "gold": "Nilai emas dan perak",
+        "result": "Zakat Anda",
+        "pay": "Tunaikan zakat",
+        "full": "Kalkulator lengkap",
+        "nisab": "Zakat wajib bila harta mencapai nisab (senilai 85 gram emas) dan telah berlalu satu tahun hijriah."
+      },
+      "map": {
+        "title": "Tempat kami bekerja",
+        "sub": "Garis kebaikan dari Istanbul ke tempat kami bekerja. Pilih negara untuk melihat proyeknya.",
+        "origin": "Istanbul",
+        "projects": "{count, plural, =0 {Belum ada proyek} other {# proyek}}",
+        "viewAll": "Semua proyek di {country}",
+        "pause": "Jeda tur",
+        "play": "Mulai tur",
+        "mapLabel": "Peta negara tempat kami bekerja",
+        "empty": "Belum ada proyek terbit di negara ini."
+      },
+      "gift": {
+        "kicker": "Hadiahkan donasi",
+        "title": "Berdonasi atas nama orang tercinta",
+        "text": "Berdonasi atas nama ibu, sahabat, atau orang yang telah tiada; kartu hadiah berisi namanya dan pesan Anda dikirim lewat email.",
+        "cta": "Buat kartu hadiah"
+      },
+      "ambassadors": {
+        "title": "Duta Ihsan",
+        "sub": "Perempuan dan laki-laki yang membawa pesan yayasan dan menggalang dana atas nama mereka.",
+        "become": "Jadi duta"
+      },
+      "doors": {
+        "zakatTitle": "Satu dari empat puluh",
+        "zakatText": "Hitung zakat Anda dan pilih penyalurannya.",
+        "waqfTitle": "Wakaf tak pernah menua",
+        "waqfText": "Rancang wakaf dan plakatnya.",
+        "hisanadText": "Jadilah sandaran bagi perempuan penopang rumah."
+      },
+      "hisanad": {
+        "text": "Inisiatif Nisa al-Ihsan dari Yayasan Hürrem Sultan: kami mendampingi ibu, janda, anak yatim perempuan, dan pengantin, karena perempuan yang ditopang menopang seluruh rumah.",
+        "chip1": "Seorang perempuan, sebuah masa depan",
+        "chip2": "Perlengkapan pengantin",
+        "chip3": "Ibu janda dan anak-anaknya",
+        "cta": "Jadilah sandarannya",
+        "more": "Kenali inisiatif ini"
+      },
+      "achievements": {
+        "title": "Capaian kami",
+        "sub": "Dari lapangan: proyek yang selesai berkat donasi Anda, dalam video.",
+        "all": "Semua video",
+        "watch": "Tonton"
+      },
+      "live": {
+        "donated": "{name} baru saja berdonasi {amount}",
+        "close": "Tutup",
+        "label": "Donasi langsung"
+      },
+      "scene": {
+        "title": "Bangun kebaikanmu",
+        "text": "Pilih apa yang ingin kamu berikan dan lihat dampaknya tumbuh. Setiap item masuk ke proyek nyata.",
+        "child": "Hari seorang anak",
+        "village": "Sebuah desa",
+        "items": {
+          "meal": "Makanan",
+          "clothes": "Pakaian",
+          "bag": "Tas sekolah",
+          "toy": "Mainan",
+          "well": "Sumur air",
+          "solar": "Tenaga surya",
+          "mosque": "Masjid",
+          "mushaf": "Mushaf"
+        },
+        "stage": "{done} dari {total} tahap",
+        "addStage": "Tambah satu tahap masjid",
+        "removeStage": "Kurangi satu tahap masjid",
+        "total": "Total",
+        "addToCart": "Tambah ke keranjang",
+        "added": "Ditambahkan ke keranjang. Terima kasih",
+        "reset": "Mulai lagi",
+        "pickOne": "Pilih item untuk memulai",
+        "describe": "{part}: {items}.",
+        "describeEmpty": "Belum ada yang dipilih.",
+        "childDone": "Hari anak itu lengkap, dan ia melambai berterima kasih.",
+        "goesTo": "Untuk:"
+      }
+    },
+    "videos": {
+      "metaTitle": "Video — capaian dan testimoni kami",
+      "metaDescription": "Video proyek yang selesai, testimoni, dan kabar dari lapangan.",
+      "title": "Video",
+      "lead": "Proyek yang kami selesaikan dengan donasi Anda, kesaksian mereka yang melihatnya, dan suasana lapangan.",
+      "tabsLabel": "Jenis video",
+      "tabs": {
+        "all": "Semua",
+        "achievements": "Capaian",
+        "endorsements": "Testimoni",
+        "field": "Dari lapangan",
+        "events": "Acara"
+      },
+      "watch": "Tonton",
+      "empty": "Belum ada video yang terbit."
     }
   },
   "reminders": {

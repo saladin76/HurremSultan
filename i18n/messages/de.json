@@ -3793,6 +3793,147 @@
         "exampleDonate": "Über ihre Seite spenden",
         "exampleShare": "Teilen"
       }
+    },
+    "home": {
+      "trust": {
+        "label": "Warum Sie uns vertrauen können",
+        "secure": "Sichere 3D-Secure-Zahlung",
+        "receipt": "Sofortige Quittung per E-Mail",
+        "registry": "Eingetragene Stiftung, Nr. {number}",
+        "founded": "Seit {year}"
+      },
+      "appeal": {
+        "urgent": "Dringender Aufruf",
+        "nearGoal": "Kurz vor dem Ziel",
+        "raised": "gesammelt",
+        "of": "von {goal}",
+        "percent": "{percent} %",
+        "amounts": "Betrag wählen",
+        "other": "Anderer Betrag",
+        "donate": "Jetzt spenden",
+        "addToCart": "In den Warenkorb",
+        "added": "Im Warenkorb",
+        "more": "Projektdetails"
+      },
+      "campaigns": {
+        "title": "Kampagnen, die auf Sie warten",
+        "all": "Alle Projekte",
+        "donate": "Spenden",
+        "addToCart": "{title} in den Warenkorb",
+        "added": "Im Warenkorb",
+        "of": "von {goal}",
+        "openGoal": "Offenes Ziel"
+      },
+      "impact": {
+        "title": "Unsere Wirkung in Zahlen",
+        "sub": "Echte Zahlen, von der Stiftung aktualisiert.",
+        "beneficiaries": "erreichte Menschen",
+        "wells": "gebohrte Brunnen",
+        "mosques": "gebaute oder renovierte Moscheen",
+        "countries": "Länder, in denen wir arbeiten"
+      },
+      "zakat": {
+        "title": "Berechnen Sie Ihre Zakat",
+        "sub": "Geben Sie Ihr Vermögen ein, wir berechnen sofort die fälligen 2,5 %.",
+        "cash": "Bargeld und Ersparnisse",
+        "gold": "Wert von Gold und Silber",
+        "result": "Ihre Zakat",
+        "pay": "Zakat jetzt geben",
+        "full": "Ausführlicher Rechner",
+        "nisab": "Zakat ist fällig, wenn Ihr Vermögen den Nisab (Wert von 85 g Gold) erreicht und ein Mondjahr vergangen ist."
+      },
+      "map": {
+        "title": "Wo wir arbeiten",
+        "sub": "Linien des Gebens von Istanbul zu unseren Einsatzorten. Wählen Sie ein Land, um seine Projekte zu sehen.",
+        "origin": "Istanbul",
+        "projects": "{count, plural, =0 {Noch keine Projekte} one {# Projekt} other {# Projekte}}",
+        "viewAll": "Alle Projekte in {country}",
+        "pause": "Rundgang anhalten",
+        "play": "Rundgang starten",
+        "mapLabel": "Karte der Länder, in denen wir arbeiten",
+        "empty": "Derzeit keine veröffentlichten Projekte in diesem Land."
+      },
+      "gift": {
+        "kicker": "Spende verschenken",
+        "title": "Spenden Sie im Namen eines geliebten Menschen",
+        "text": "Spenden Sie im Namen Ihrer Mutter, eines Freundes oder eines verstorbenen Menschen – eine Geschenkkarte mit Namen und Ihrer Nachricht kommt per E-Mail an.",
+        "cta": "Geschenkkarte erstellen"
+      },
+      "ambassadors": {
+        "title": "Ihsan-Botschafter",
+        "sub": "Frauen und Männer, die die Botschaft der Stiftung tragen und in ihrem Namen sammeln.",
+        "become": "Botschafterin werden"
+      },
+      "doors": {
+        "zakatTitle": "Eins von vierzig",
+        "zakatText": "Berechnen Sie Ihre Zakat und bestimmen Sie, wohin sie geht.",
+        "waqfTitle": "Ein Waqf altert nicht",
+        "waqfText": "Gestalten Sie Ihren Waqf und seine Tafel.",
+        "hisanadText": "Stützen Sie eine Frau, die ein ganzes Zuhause trägt."
+      },
+      "hisanad": {
+        "text": "Eine Nisa-al-Ihsan-Initiative der Hürrem-Sultan-Stiftung: Wir stehen Müttern, Witwen, Waisenmädchen und Bräuten bei – denn eine gestützte Frau trägt ein ganzes Zuhause.",
+        "chip1": "Eine Frau, eine Zukunft",
+        "chip2": "Brautausstattung",
+        "chip3": "Verwitwete Mütter und ihre Kinder",
+        "cta": "Sei ihre Stütze",
+        "more": "Zur Initiative"
+      },
+      "achievements": {
+        "title": "Unsere Erfolge",
+        "sub": "Aus dem Einsatz: Projekte, die Ihre Spenden ermöglicht haben, im Video.",
+        "all": "Alle Videos",
+        "watch": "Ansehen"
+      },
+      "live": {
+        "donated": "{name} hat gerade {amount} gespendet",
+        "close": "Schließen",
+        "label": "Live-Spenden"
+      },
+      "scene": {
+        "title": "Bau deine Spende",
+        "text": "Wähle, was du geben möchtest, und sieh die Wirkung wachsen. Jedes Element geht an ein echtes Projekt.",
+        "child": "Der Tag eines Kindes",
+        "village": "Ein Dorf",
+        "items": {
+          "meal": "Eine Mahlzeit",
+          "clothes": "Kleidung",
+          "bag": "Schulranzen",
+          "toy": "Ein Spielzeug",
+          "well": "Brunnen",
+          "solar": "Solarstrom",
+          "mosque": "Moschee",
+          "mushaf": "Mushaf"
+        },
+        "stage": "{done} von {total} Bauabschnitten",
+        "addStage": "Einen Bauabschnitt der Moschee hinzufügen",
+        "removeStage": "Einen Bauabschnitt der Moschee entfernen",
+        "total": "Summe",
+        "addToCart": "In den Warenkorb",
+        "added": "Zum Warenkorb hinzugefügt. Danke",
+        "reset": "Neu beginnen",
+        "pickOne": "Wähle ein Element, um zu beginnen",
+        "describe": "{part}: {items}.",
+        "describeEmpty": "Noch nichts gewählt.",
+        "childDone": "Der Tag des Kindes ist vollständig, und es winkt dir zum Dank.",
+        "goesTo": "Geht an:"
+      }
+    },
+    "videos": {
+      "metaTitle": "Videos — unsere Erfolge und Empfehlungen",
+      "metaDescription": "Videos abgeschlossener Projekte, Empfehlungen und Neuigkeiten aus dem Einsatz.",
+      "title": "Videos",
+      "lead": "Projekte, die wir mit Ihren Spenden umgesetzt haben, Stimmen von Augenzeugen und Bilder aus dem Einsatz.",
+      "tabsLabel": "Videoarten",
+      "tabs": {
+        "all": "Alle",
+        "achievements": "Erfolge",
+        "endorsements": "Empfehlungen",
+        "field": "Aus dem Einsatz",
+        "events": "Veranstaltungen"
+      },
+      "watch": "Ansehen",
+      "empty": "Noch keine Videos veröffentlicht."
     }
   },
   "reminders": {

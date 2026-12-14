@@ -42,9 +42,19 @@ const FIELDS: { group: Group; title: string; fields: { key: string; label: strin
       { key: "registryNumber", label: "رقم السجل المركزي", ltr: true },
       { key: "gazette", label: "الجريدة الرسمية (التاريخ · العدد)", ltr: true },
       { key: "taxNumber", label: "الرقم الضريبي", ltr: true },
+      { key: "foundedYear", label: "سنة التأسيس (تظهر في شريط الثقة)", ltr: true },
     ],
   },
   { group: "media", title: "الوسائط", fields: [{ key: "aboutVideo", label: "فيديو صفحة «من نحن»", ltr: true }] },
+  {
+    group: "impact", title: "أثرنا بالأرقام (الصفحة الرئيسية)",
+    fields: [
+      { key: "beneficiaries", label: "عدد المستفيدين", ltr: true },
+      { key: "wells", label: "عدد الآبار المحفورة", ltr: true },
+      { key: "mosques", label: "عدد المساجد المبنية أو المرممة", ltr: true },
+      { key: "countries", label: "عدد الدول (فارغ = عدد دول الخريطة)", ltr: true },
+    ],
+  },
 ];
 
 /** Dashboard → محتوى صفحات الموقع → بيانات المؤسسة: contact, social, legal and media details. */

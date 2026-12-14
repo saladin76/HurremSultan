@@ -1904,3 +1904,9 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 
 - `newsletter.*` (footer signup and its emails), `navigation.skipToContent`, `DonationFailed.retry.currencyRefused` / `continueInTry`. **ar** and **en** were written for this release; **tr, fr, de, es, id, pt** were translated and need a native check.
 - `navigation.localeSuggestText` / `localeSuggestAction` / `localeSuggestDismiss` (language suggestion bar), 2026-12-14: each locale names itself; tr, fr, de, es, id, pt need a native check.
+
+## Home page sections (`sitePages.home`, 2026-12-14)
+
+- Trust strip, urgent appeal, campaigns, impact numbers, mini zakat calculator, map, gift, ambassadors, the three doors and the #هي_السند band. **ar**, **en** and **tr** follow the design's copy where it had one; the rest of tr and all of **fr, de, es, id, pt** were translated and need a native check. Country names on the map come from the standard Unicode (CLDR) country list, except Palestine (named in `components/site/home/HomeSiteSections.tsx`).
+- `sitePages.videos` (videos page) and `sitePages.home.achievements`, 2026-12-14: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check.
+- `sitePages.home.live` (live donations notice) and `sitePages.home.scene` ("ابنِ عطاءك بيدك"), 2026-12-14: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check.

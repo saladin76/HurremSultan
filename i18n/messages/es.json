@@ -3793,6 +3793,147 @@
         "exampleDonate": "Dona a través de su página",
         "exampleShare": "Compartir"
       }
+    },
+    "home": {
+      "trust": {
+        "label": "Por qué confiar en nosotros",
+        "secure": "Pago seguro 3D Secure",
+        "receipt": "Recibo inmediato por correo",
+        "registry": "Fundación registrada, n.º {number}",
+        "founded": "Desde {year}"
+      },
+      "appeal": {
+        "urgent": "Llamamiento urgente",
+        "nearGoal": "Cerca de su meta",
+        "raised": "recaudado",
+        "of": "de {goal}",
+        "percent": "{percent} %",
+        "amounts": "Elige un importe",
+        "other": "Otro importe",
+        "donate": "Donar ahora",
+        "addToCart": "Añadir a la cesta",
+        "added": "Añadido a la cesta",
+        "more": "Detalles del proyecto"
+      },
+      "campaigns": {
+        "title": "Campañas que te esperan",
+        "all": "Todos los proyectos",
+        "donate": "Donar",
+        "addToCart": "Añadir {title} a la cesta",
+        "added": "Añadido a la cesta",
+        "of": "de {goal}",
+        "openGoal": "Meta abierta"
+      },
+      "impact": {
+        "title": "Nuestro impacto en cifras",
+        "sub": "Cifras reales, actualizadas por la fundación.",
+        "beneficiaries": "personas alcanzadas",
+        "wells": "pozos de agua perforados",
+        "mosques": "mezquitas construidas o restauradas",
+        "countries": "países donde trabajamos"
+      },
+      "zakat": {
+        "title": "Calcula tu zakat",
+        "sub": "Introduce lo que posees y calculamos al instante el 2,5 % debido.",
+        "cash": "Efectivo y ahorros",
+        "gold": "Valor del oro y la plata",
+        "result": "Tu zakat",
+        "pay": "Paga tu zakat",
+        "full": "Calculadora completa",
+        "nisab": "El zakat es obligatorio cuando tus bienes alcanzan el nisab (el valor de 85 g de oro) y ha pasado un año lunar."
+      },
+      "map": {
+        "title": "Dónde trabajamos",
+        "sub": "Líneas de generosidad desde Estambul hasta donde trabajamos. Elige un país para ver sus proyectos.",
+        "origin": "Estambul",
+        "projects": "{count, plural, =0 {Aún no hay proyectos} one {# proyecto} other {# proyectos}}",
+        "viewAll": "Todos los proyectos en {country}",
+        "pause": "Pausar el recorrido",
+        "play": "Iniciar el recorrido",
+        "mapLabel": "Mapa de los países donde trabajamos",
+        "empty": "Ahora no hay proyectos publicados en este país."
+      },
+      "gift": {
+        "kicker": "Regala una donación",
+        "title": "Dona en nombre de alguien a quien quieres",
+        "text": "Dona en nombre de tu madre, de un amigo o de alguien que perdiste, y recibirá por correo una tarjeta regalo con su nombre y tu mensaje.",
+        "cta": "Crear una tarjeta regalo"
+      },
+      "ambassadors": {
+        "title": "Embajadores del Ihsan",
+        "sub": "Mujeres y hombres que llevan el mensaje de la fundación y recaudan en su nombre.",
+        "become": "Hazte embajadora"
+      },
+      "doors": {
+        "zakatTitle": "Uno de cuarenta",
+        "zakatText": "Calcula tu zakat y elige su destino.",
+        "waqfTitle": "El waqf no envejece",
+        "waqfText": "Diseña tu waqf y su placa.",
+        "hisanadText": "Sé el apoyo de una mujer que sostiene un hogar."
+      },
+      "hisanad": {
+        "text": "Una iniciativa Nisa al-Ihsan de la Fundación Hürrem Sultan: acompañamos a madres, viudas, huérfanas y novias, porque una mujer apoyada sostiene todo un hogar.",
+        "chip1": "Una mujer, un futuro",
+        "chip2": "Ajuar de novias",
+        "chip3": "Madres viudas y sus hijos",
+        "cta": "Sé su apoyo",
+        "more": "Conoce la iniciativa"
+      },
+      "achievements": {
+        "title": "Nuestros logros",
+        "sub": "Desde el terreno: proyectos terminados gracias a tus donaciones, en vídeo.",
+        "all": "Todos los vídeos",
+        "watch": "Ver"
+      },
+      "live": {
+        "donated": "{name} acaba de donar {amount}",
+        "close": "Cerrar",
+        "label": "Donaciones en directo"
+      },
+      "scene": {
+        "title": "Construye tu donación",
+        "text": "Elige lo que quieres dar y mira crecer su efecto. Cada elemento va a un proyecto real.",
+        "child": "El día de un niño",
+        "village": "Una aldea",
+        "items": {
+          "meal": "Una comida",
+          "clothes": "Ropa",
+          "bag": "Mochila escolar",
+          "toy": "Un juguete",
+          "well": "Pozo de agua",
+          "solar": "Energía solar",
+          "mosque": "Mezquita",
+          "mushaf": "Mushaf"
+        },
+        "stage": "{done} de {total} etapas",
+        "addStage": "Añadir una etapa de la mezquita",
+        "removeStage": "Quitar una etapa de la mezquita",
+        "total": "Total",
+        "addToCart": "Añadir al carrito",
+        "added": "Añadido al carrito. Gracias",
+        "reset": "Empezar de nuevo",
+        "pickOne": "Elige un elemento para empezar",
+        "describe": "{part}: {items}.",
+        "describeEmpty": "Aún no has elegido nada.",
+        "childDone": "El día del niño está completo y te saluda para darte las gracias.",
+        "goesTo": "Va a:"
+      }
+    },
+    "videos": {
+      "metaTitle": "Vídeos — nuestros logros y testimonios",
+      "metaDescription": "Vídeos de proyectos terminados, testimonios y noticias del terreno.",
+      "title": "Vídeos",
+      "lead": "Proyectos terminados con tus donaciones, palabras de quienes los vieron y escenas del terreno.",
+      "tabsLabel": "Tipos de vídeo",
+      "tabs": {
+        "all": "Todos",
+        "achievements": "Logros",
+        "endorsements": "Testimonios",
+        "field": "Desde el terreno",
+        "events": "Eventos"
+      },
+      "watch": "Ver",
+      "empty": "Aún no hay vídeos publicados."
     }
   },
   "reminders": {

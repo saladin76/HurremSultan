@@ -457,6 +457,8 @@ model Category {
   /// figures, values, campaigns, donation box, cards, achievements  into
   /// itself. Null publishes the category as its own page.
   pageTemplate String?
+  /// ISO 3166-1 alpha-2 of the country this category works in ("PS", "YE"); places it on the home map.
+  countryCode String?
 
   /// `image` stays the card photograph used in listings; `heroImage` is the
   /// wide one behind the page's own hero, which is a different crop.
