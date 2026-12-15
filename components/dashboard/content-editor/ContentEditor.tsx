@@ -579,6 +579,11 @@ export function ContentEditor({ kind, id, initialSection = "content", initialLoc
               if (editor) edit(field.key, JSON.stringify(editor.getJSON()));
             }}
           />
+          {kind === "blog" && field.key === "content" ? (
+            <p className="mt-2 text-xs leading-6 text-slate-500">
+              {dt("لإدراج صندوق تبرع لمشروع داخل النص، اكتب في سطر مستقل: [project رابط-المشروع] مثل [project yemen-relief]. يظهر الصندوق في المقال المنشور فقط، ولا يظهر لمشروع غير منشور.")}
+            </p>
+          ) : null}
         </div>
       ) : (
         <textarea
@@ -1071,7 +1076,7 @@ export function ContentEditor({ kind, id, initialSection = "content", initialLoc
               <p className="text-xs leading-6 text-slate-600">{dt("يمكن تعديل لغة واحدة أو مراجعة روابط كل اللغات معًا. الروابط القديمة تستمر في التحويل للرابط المعتمد.")}</p>
               <button type="button" className={button + " bg-brand text-white hover:bg-brand-dark"} disabled={Boolean(busy) || dirty || id === "new"} onClick={openBulkSlugs}>{dt("تعديل روابط كل اللغات")}</button>
               <p dir="ltr" className="break-all text-sm">
-                /{locale}/{kind === "categories" ? "category" : slugFor(kind === "blog" ? "article" : "projectDetail", locale)}/{document.slugs[locale]}
+                {["/" + locale, kind === "categories" ? "category" : slugFor(kind === "blog" ? "article" : "projectDetail", locale), document.slugs[locale]].filter(Boolean).join("/")}
               </p>
               <button
                 type="button"

@@ -72,7 +72,7 @@ export function validateWorkspaceSettings(
       )
         throw new Error("قيمة مالية أو ترتيب غير صالح");
       if (
-        ["order", "priority", "statDoneValue", "statGoalValue"].includes(key) &&
+        ["order", "priority", "statDoneValue", "statGoalValue", "baselineDonorCount"].includes(key) &&
         !Number.isInteger(value)
       )
         throw new Error("الترتيب يجب أن يكون عددًا صحيحًا");
@@ -82,6 +82,7 @@ export function validateWorkspaceSettings(
       [
         "categoryIds",
         "campaignIds",
+        "relatedCampaignIds",
         "locales",
         "placements",
         "heroVideoLocales",
@@ -110,7 +111,7 @@ export function validateWorkspaceSettings(
       )
         throw new Error("رابط صورة غير صالح");
       if (
-        ["categoryIds", "campaignIds", "achievementVideoIds"].includes(key) &&
+        ["categoryIds", "campaignIds", "relatedCampaignIds", "achievementVideoIds"].includes(key) &&
         value.some((v) => !/^[a-f0-9]{24}$/i.test(String(v)))
       )
         throw new Error("معرّف غير صالح");
@@ -133,6 +134,10 @@ export function validateWorkspaceSettings(
         throw new Error("موضع غير صالح");
       if (kind === "blog" && key === "campaignIds" && value.length > 3)
         throw new Error("اختر ثلاثة مشاريع على الأكثر");
+      if (key === "relatedCampaignIds" && value.length > 4)
+        throw new Error("اختر أربعة مشاريع على الأكثر");
+      if (key === "relatedCampaignIds" && value.includes(String(row.id)))
+        throw new Error("لا يمكن أن يظهر المشروع ضمن مشاريعه الأخرى");
       if (
         kind === "categories" &&
         key === "suggestedAmounts" &&

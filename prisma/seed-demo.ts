@@ -261,6 +261,29 @@ async function main(): Promise<void> {
       console.log("seed-demo: tied the home scene's items to the design's projects.");
     }
 
+    /* 9. Project page options (checklist 84, 90, 92): a seasonal end date (renewed once it has
+       passed), the old site's donors, and four hand-picked other projects. */
+    const showcase = await prisma.campaign.findFirst({ where: { slug: "yemen-relief" }, select: { id: true, endsAt: true, baselineDonorCount: true, relatedMode: true } });
+    if (showcase) {
+      const picks = await prisma.campaign.findMany({ where: { slug: { in: ["gaza-food", "sudan-emergency", "solar-well-6", "quran-distribution"] } }, select: { id: true } });
+      await prisma.campaign.update({
+        where: { id: showcase.id },
+        data: {
+          ...(!showcase.endsAt || showcase.endsAt < new Date() ? { endsAt: new Date(Date.now() + 20 * 86_400_000 + 5 * 3_600_000) } : {}),
+          ...(showcase.baselineDonorCount == null ? { baselineDonorCount: 340 } : {}),
+          ...(showcase.relatedMode == null ? { relatedMode: "pick", relatedCampaignIds: picks.map((p) => p.id) } : {}),
+        },
+      });
+      console.log("seed-demo: yemen-relief shows a countdown, the old site's donors and four chosen other projects.");
+    }
+
+    /* 10. A donation box inside an article's text (checklist 91), added once. */
+    const article = await prisma.post.findFirst({ where: { slug: "bosnia-zenica-quran-students" }, select: { id: true, content: true } });
+    if (article && !String(article.content ?? "").includes("[project ")) {
+      await prisma.post.update({ where: { id: article.id }, data: { content: `${article.content ?? ""}\n<p>[project quran-distribution]</p>` } });
+      console.log("seed-demo: the Bosnia article embeds the Quran distribution project's donation box.");
+    }
+
     console.log(
       [
         "seed-demo: done. Sign in with a password (account dialog / donation dialog):",

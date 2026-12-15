@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { ziraatChargeFor } from "./donations/charge-currency";
 
 /**
  * Ziraat Bankası virtual POS: Nestpay (EST / Asseco) in 3D Pay mode.
@@ -79,9 +80,9 @@ export const ZIRAAT_CURRENCY_CODES: Record<string, string> = {
  * Which currency to charge: the donor's own when the merchant account takes
  * it, otherwise TRY (the amount is converted by the caller).
  */
-export function ziraatChargeCurrency(donationCurrency: string, accepted: readonly string[]): string {
-  const c = String(donationCurrency || "").toUpperCase();
-  return accepted.includes(c) ? c : "TRY";
+/** Lira stays lira, euro stays euro, the rest in dollars; a Turkish card in lira (lib/donations/charge-currency.ts). */
+export function ziraatChargeCurrency(donationCurrency: string, accepted: readonly string[], turkishCard = false): string {
+  return ziraatChargeFor(donationCurrency, accepted, turkishCard);
 }
 
 export function formatZiraatAmount(amount: number): string {

@@ -70,8 +70,8 @@ test("SEO handoff retains the exact date period and never turns missing top rows
 
 
 test("programme SEO evidence uses the same public route as project and programme pages", () => {
-  assert.equal(ga4ContentPagePath("super-categories", "ar", "ibadan-lana"), "/ar/bagislar/ibadan-lana");
-  assert.equal(ga4ContentPagePath("campaigns", "tr", "water"), "/tr/bagislar/water");
+  assert.equal(ga4ContentPagePath("super-categories", "ar", "ibadan-lana"), "/ar/ibadan-lana");
+  assert.equal(ga4ContentPagePath("campaigns", "tr", "water"), "/tr/water");
   assert.equal(ga4ContentPagePath("categories", "en", "gaza"), "/en/category/gaza");
   assert.equal(ga4ContentPagePath("videos", "ar", "clip"), null);
 });

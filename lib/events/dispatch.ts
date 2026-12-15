@@ -426,6 +426,13 @@ export async function dispatchDonationPaid(donationId: string): Promise<void> {
   } catch (error) {
     console.error("dispatchDonationPaid reminder activation failed", { donationId, error: error instanceof Error ? error.message : String(error) });
   }
+  /* The newsletter / WhatsApp boxes ticked at checkout take effect now (checklist 96). */
+  try {
+    const { applyCheckoutConsents } = await import("@/lib/donations/checkout-consents");
+    await applyCheckoutConsents(donationId);
+  } catch (error) {
+    console.error("dispatchDonationPaid checkout consents failed", { donationId, error: error instanceof Error ? error.message : String(error) });
+  }
   /* Gifted lines: tell the recipient, with a certificate in their name.
      Per-line idempotent; a failure is logged and the rest still runs. */
   try {

@@ -94,6 +94,7 @@ export function WorkspaceSettings({
             f.section === section &&
             (f.type !== "custom" || (kind === "videos" && f.key === "url") || (kind === "super-categories" && f.key === "heroImageLocales")) &&
             !(kind === "campaigns" && ["defaultDonationAmounts", "defaultShareCounts"].includes(f.key)) &&
+            !(kind === "campaigns" && f.key === "relatedCampaignIds" && settings.relatedMode !== "pick") &&
             !(
               kind === "campaigns" &&
               ((settings.goalType === "OPEN" && f.key === "targetAmount") ||
@@ -109,6 +110,8 @@ export function WorkspaceSettings({
           if (f.key === "categoryIds") options = catalog.categories;
           if (["campaignId", "campaignIds"].includes(f.key))
             options = catalog.campaigns;
+          if (f.key === "relatedCampaignIds")
+            options = catalog.campaigns.filter((c) => c.id !== String(settings.id));
           if (f.key === "donateCampaignId")
             options = catalog.campaigns.filter((c) =>
               c.categoryIds?.includes(String(settings.id)),

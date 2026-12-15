@@ -14,6 +14,9 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 };
 
+/** The same, or null outside a provider (the shell renders on error pages too). */
+export const useOptionalCurrency = (): { exchangeRates: Record<string, number> | null } | null => useContext(CurrencyContext);
+
 export const useCurrency = () => {
   const context = useContext(CurrencyContext);
   if (!context) {

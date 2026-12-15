@@ -76,6 +76,8 @@ export interface CreateDonationInput {
   guest: CheckoutDonor | null;
   /** Referral code from the visit, if the campaign-link layer captured one. */
   referralCode?: string | null;
+  /** The two unticked checkout boxes (checklist 96); applied once the bank confirms. */
+  consents?: { newsletter: boolean; whatsapp: boolean };
 }
 
 export interface CreatedDonation {
@@ -305,6 +307,7 @@ export async function createDonation(input: CreateDonationInput): Promise<Create
       paymentMethod: input.method,
       locale: input.locale,
       ...(input.referralCode ? { referralCode: input.referralCode } : {}),
+      ...(input.consents && (input.consents.newsletter || input.consents.whatsapp) ? { consents: input.consents } : {}),
       ...(input.guest
         ? {
             guest: {

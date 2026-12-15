@@ -64,7 +64,7 @@ test("OpenGraph alternateLocale is limited to actual translated editions", () =>
 test("duplicate locale path redirects once and preserves locale selection", () => {
   for (const locale of SUPPORTED_LOCALES) {
     const nested = `/${locale}/en/fr/المشاريع/x`;
-    assert.equal(redirectLegacyPath(nested), `/${locale}/bagislar/x`);
+    assert.equal(redirectLegacyPath(nested), `/${locale}/x`);
     const url = `/${locale}/en/blog/article`;
     const destination = redirectLegacyPath(url);
     assert.equal(destination, `/${locale}/blog/article`);
@@ -75,13 +75,13 @@ test("duplicate locale path redirects once and preserves locale selection", () =
 test("legacy public 301 destinations do not loop and ad tracking survives", () => {
   const old = "/ar/المشاريع/القدس";
   const redirected = redirectLegacyPath(old);
-  assert.equal(redirected, "/ar/bagislar/القدس");
+  assert.equal(redirected, "/ar/القدس");
   assert.equal(redirectLegacyPath(redirected!), null);
   const url = withIncomingQuery(redirected!, {
     utm_campaign: "aid", gclid: ["one", "two"], ignored: undefined,
   });
   const parsed = new URL(url, SITE_URL);
-  assert.equal(parsed.pathname, "/ar/bagislar/%D8%A7%D9%84%D9%82%D8%AF%D8%B3");
+  assert.equal(parsed.pathname, "/ar/%D8%A7%D9%84%D9%82%D8%AF%D8%B3");
   assert.equal(parsed.searchParams.get("utm_campaign"), "aid");
   assert.deepEqual(parsed.searchParams.getAll("gclid"), ["one", "two"]);
 });
@@ -104,7 +104,8 @@ function sitemapFixture(group: "campaigns" | "categories" | "posts", row: Fixtur
       if (name === "@/lib/seo") return { SITE_URL, LOCALES: SUPPORTED_LOCALES };
       if (name === "@/lib/content-editor/contracts") return { hasText: (v: unknown) => typeof v === "string" && !!v.trim() };
       if (name === "@/lib/content-editor/page-seo-sitemap") return { filterManagedPageSitemap: (a: unknown) => a };
-      if (name === "@/lib/minbar/routes") return { SLUGS: {}, NOINDEX_ROUTES: new Set(), slugFor: () => "bagislar" };
+      if (name === "@/lib/minbar/routes") return { SLUGS: {}, NOINDEX_ROUTES: new Set(), slugFor: (route: string) => (route === "projectDetail" ? "" : "bagislar") };
+      if (name === "@/lib/minbar/bank-accounts-locale") return { BANK_ACCOUNTS_LOCALES: ["tr"] };
       throw new Error("Unexpected import: " + name);
     },
   });
@@ -123,7 +124,7 @@ test("published campaign sitemap is reciprocal, localized, and excludes absent/n
   });
   assert.equal(entries.length, 3);
   const fr = entries.find((entry) => entry.loc.includes("/fr/"));
-  assert.equal(fr?.loc, `${SITE_URL}/fr/bagislar/project`);
+  assert.equal(fr?.loc, `${SITE_URL}/fr/project`);
   for (const entry of entries) {
     assert.equal(Object.keys(entry.alternates).length, 4);
     assert.ok(Object.values(entry.alternates).includes(entry.loc));

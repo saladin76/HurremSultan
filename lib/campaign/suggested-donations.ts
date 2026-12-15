@@ -76,10 +76,14 @@ function normalizeDefaultAmount(raw: unknown): number | null {
   return Number.isSafeInteger(value) && value > 0 ? value : null;
 }
 
-/** Round converted options to whole, easy-to-read amounts for the selected currency. */
+/**
+ * Round converted options to whole, easy-to-read amounts for the selected
+ * currency (checklist 32): half of the amount's leading power of ten, so
+ * $100 → 364 QAR shows as 350, $200 → 750 and $400 → 1500, never 364 or 1456.
+ */
 export function roundSuggestedDonationAmount(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 0;
-  const step = value < 20 ? 1 : value < 100 ? 5 : value < 500 ? 10 : value < 2000 ? 50 : 100;
+  const step = value < 20 ? 1 : 10 ** Math.floor(Math.log10(value)) / 2;
   return Math.max(1, Math.round(value / step) * step);
 }
 

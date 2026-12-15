@@ -223,6 +223,7 @@ async function persistContentLocale(tx: Store, input: SaveContentInput, row: Con
   }
   for (const [key, model] of [
     ["campaignIds", "campaign"],
+    ["relatedCampaignIds", "campaign"],
     ["achievementVideoIds", "video"],
   ]) {
     if (Array.isArray(settings[key]) && (settings[key] as unknown[]).length) {

@@ -61,6 +61,7 @@ function fixture(restoration = false) {
     "@/lib/content-editor/public-preview": {}, "@/lib/content/video-platform": {}, "@/lib/slug": {}, "@/lib/dashboard/donation-usd-revenue": {}, "@/lib/campaign/project-seo": {},
     "@/lib/blog/rich-text": { contentToBlocks: (text: string) => [{ kind: "p", text }] }, "@/lib/minbar/recommended-frequency": { parseRecommendedFrequency: () => null }, "@/lib/minbar/project-order": { mergeProjectPriorityGroups }, "@/lib/content-editor/project-order": projectOrder,
     "@/lib/minbar/project-image-fallback": { selectProjectImages },
+    "@/lib/minbar/slide-link": { localizeSlideLink: (link: string) => link },
     "./project-filter-options": { selectProgrammeRelatedProjects },
     "./restoration-programme": { getRestorationProgrammeProjectIds: async () => [rows[3].id, rows[2].id, rows[0].id, rows[1].id, rows[2].id] },
   };

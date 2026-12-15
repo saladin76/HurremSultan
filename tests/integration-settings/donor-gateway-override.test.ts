@@ -131,7 +131,8 @@ test("wiring: lazy fail-safe router hook, legacy Saudi only before the move, adm
   const r = fs.readFileSync("lib/donations/payment-routing-server.ts", "utf8");
   assert.match(r, /await import\("\.\/donor-gateway-override"\)[\s\S]*?\.catch\(\(\) => null\)/);
   assert.match(r, /const saudiEnabled = saudiSetting && !prefs\?\.saudiMigrated;/);
-  assert.match(r, /if \(legacySaudi \|\| prefs\?\.needsIp\) try/);
+  // The country is always read now: it also picks a Turkish card's charge currency (lib/donations/charge-currency.ts).
+  assert.match(r, /try \{ ipCountry = await Promise\.race\(\[paymentRoutingCountry\(headers\)/);
   const a = fs.readFileSync("app/api/admin/donor-gateway-override/route.ts", "utf8");
   assert.equal((a.match(/requireAdminSession\(session\)/g) ?? []).length, 2);
   assert.match(a, /reason\.length < 3/); assert.match(a, /COUNTRY_GATEWAY_RULE/); assert.match(a, /DONOR_GATEWAY_OVERRIDE/);

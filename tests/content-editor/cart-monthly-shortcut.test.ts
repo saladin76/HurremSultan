@@ -7,11 +7,9 @@ for (const freqKey of ["daily", "friday"] as const) test(`${freqKey} retains its
   assert.equal(canToggleCartMonthly(item), false);
   assert.equal(toggleCartMonthly(item), item);
 });
-test("one-time and monthly rows can switch without retaining the whole-cart nudge marker", () => {
+test("monthly is a reminder only: a one-time row never turns into a monthly charge", () => {
   const item: MinbarCartItem = { freqKey: "once", amount: 1, currency: "USD", _autoMonthly: true };
-  const monthly = toggleCartMonthly(item);
-  assert.equal(monthly.freqKey, "monthly");
-  assert.equal(monthly._autoMonthly, undefined);
-  assert.equal(toggleCartMonthly(monthly).freqKey, "once");
+  assert.equal(canToggleCartMonthly(item), false);
+  assert.equal(toggleCartMonthly(item), item);
   assert.equal(item.freqKey, "once");
 });

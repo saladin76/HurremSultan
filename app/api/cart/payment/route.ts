@@ -12,6 +12,7 @@ import { userHasDashboardPermission } from "@/lib/dashboard/permissions";
 import { donationListSafeFields } from "@/lib/dashboard/donation-list-privacy";
 import { inferLocaleFromRequest } from "@/lib/preferred-lang";
 import { sanitizeDonationAttribution } from "@/lib/attribution/sanitize";
+import { parseCheckoutConsents } from "@/lib/donations/checkout-consents";
 import { writeAuditLog } from "@/lib/audit-log";
 import {
   convertAmountInCurrencyToUsd,
@@ -207,9 +208,13 @@ export async function POST(request: NextRequest) {
       guest,
       concierge: conciergeIn,
       conciergeTouch: conciergeTouchIn,
+      consents: consentsIn,
     } = body;
     const concierge = parseConciergeMarker(conciergeIn);
     const conciergeTouch = parseConciergeTouch(conciergeTouchIn);
+    /* The two unticked boxes at checkout (checklist 96). Kept with the order
+       and applied only once the bank confirms it (lib/donations/checkout-consents.ts). */
+    const checkoutConsents = parseCheckoutConsents(consentsIn);
     /* Where the donor came from (UTM, click ids, landing page) as the browser
        recorded it, whitelisted the same way as `POST /api/donations`. The
        dashboard's "مصدر التبرع" column and the ad conversion events read it. */
@@ -223,11 +228,12 @@ export async function POST(request: NextRequest) {
       client_ip: clientIp,
       client_ip_address: undefined,
     }) as Record<string, unknown> | undefined;
-    const donationAttribution = concierge || conciergeTouch || adAttribution
+    const donationAttribution = concierge || conciergeTouch || adAttribution || checkoutConsents
       ? ({
           ...(adAttribution ?? {}),
           ...(concierge ? { ai_concierge: { ...concierge, source: "ai_concierge", at: new Date().toISOString() } } : {}),
           ...(conciergeTouch ? { ai_concierge_touch: conciergeTouch } : {}),
+          ...(checkoutConsents ? { checkout_consents: checkoutConsents } : {}),
         } as Prisma.InputJsonValue)
       : undefined;
 

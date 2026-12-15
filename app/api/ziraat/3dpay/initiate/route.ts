@@ -7,7 +7,9 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/options";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
-import { convertAmountInCurrencyToTry, getUsdBaseRatesForServer } from "@/lib/exchange/rates-service";
+import { getUsdBaseRatesForServer } from "@/lib/exchange/rates-service";
+import { convertAmountBetween } from "@/lib/exchange/convert";
+import { isTurkishCardLikely } from "@/lib/donations/charge-currency";
 import { decryptCard } from "@/lib/card-crypto";
 import { paymentPublicOrigin } from "@/lib/payment-public-origin";
 import { isValidLocale } from "@/lib/locales";
@@ -54,11 +56,11 @@ export async function POST(req: NextRequest) {
     if (donation.paidAt || ["Processing", "PendingConfirmation"].includes(donation.providerTxnResult ?? "")) return returnToResult();
     if (donation.status === "FAILED") return NextResponse.json({ error: "Donation has already failed" }, { status: 400 });
 
-    // Charge in the donor's currency when the merchant account takes it, otherwise in TRY.
-    const chargeCurrency = ziraatChargeCurrency(donation.currency, config.currencies);
+    // Lira stays lira, euro stays euro, the rest in dollars; a card that looks Turkish in lira (checklist 37, 38).
+    const chargeCurrency = ziraatChargeCurrency(donation.currency, config.currencies, isTurkishCardLikely(frozenRoute));
     const chargeAmount = chargeCurrency === String(donation.currency).toUpperCase()
       ? donation.totalAmount
-      : convertAmountInCurrencyToTry(donation.totalAmount, donation.currency, await getUsdBaseRatesForServer());
+      : convertAmountBetween(donation.totalAmount, donation.currency, chargeCurrency, await getUsdBaseRatesForServer());
     const amount = formatZiraatAmount(chargeAmount);
     if (amount === "0.00") return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
 

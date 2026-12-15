@@ -15,6 +15,7 @@ function sitemap(row: Record<string, unknown>) {
       if (name === "@/lib/content-editor/contracts") return { hasText: (value: unknown) => typeof value === "string" && Boolean(value.trim()) };
       if (name === "@/lib/content-editor/page-seo-sitemap") return {};
       if (name === "@/lib/minbar/routes") return { SLUGS: {}, NOINDEX_ROUTES: new Set(), slugFor: () => "projects" };
+      if (name === "@/lib/minbar/bank-accounts-locale") return { BANK_ACCOUNTS_LOCALES: ["tr"] };
       throw new Error("Unexpected dependency: " + name);
     },
   });

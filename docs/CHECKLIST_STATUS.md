@@ -10,7 +10,7 @@ One row per item of the foundation's acceptance checklist, by its number in the 
 - **Planned (Round X)**: not built yet; the round is in the plan.
 - **Server**: works behind the page; to be tested on the deployed site.
 
-Last updated: 2026-12-14, end of Round B (home).
+Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout consents, failure page).
 
 ## 1. Fonts (1–8)
 
@@ -65,26 +65,26 @@ Last updated: 2026-12-14, end of Round B (home).
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 30 | Twelve currencies | Planned (Round D) | |
-| 31 | Currency from the visitor's country | Planned (Round D) | |
-| 32 | Rounded suggested amounts per currency | Planned (Round D) | Per-currency amounts set by an admin already stay exact |
-| 33 | Symbol placement and thousands separators | Planned (Round D) | |
-| 34 | Rate source (Turkish central bank) | Server | Existing rate service; to verify in Round D |
-| 35 | Rate safety valves | Planned (Round D) | |
-| 36 | Non-pegged currencies are display-only | Planned (Round D) | |
+| 30 | Twelve currencies | Done | `706bf2c`: TRY, USD, EUR, GBP, SAR, QAR, AED, OMR, JOD, KWD, EGP, MAD; CAD, AUD and BHD retired (old donations still print) |
+| 31 | Currency from the visitor's country | Done | `706bf2c`: suggested from the country on the first visit, kept once the visitor picks another |
+| 32 | Rounded suggested amounts per currency | Done | `706bf2c`: e.g. 350 / 750 / 1500 QAR; per-currency amounts set by an admin stay exact |
+| 33 | Symbol placement and thousands separators | Done | `706bf2c`: the language's own placement and separators; Arabic signs on the Arabic site, ISO codes elsewhere |
+| 34 | Rate source (Turkish central bank) | Changed | `706bf2c`: pegged currencies at their fixed rate; the others from the existing hourly rate service (ExchangeRate-API), not the central bank |
+| 35 | Rate safety valves | Done | `706bf2c`: never zero; a jump over 10% is held until accepted in Dashboard > Cart settings > Exchange rates; a rate older than 36 h hides the currency (visitors see USD) |
+| 36 | Non-pegged currencies are display-only | Done | `d8ff289`: GBP, KWD, EGP and MAD are never charged by the Turkish banks; the charge line shows the amount that binds |
 
 ## 6. Turkish cards and the lira (37–44)
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 37 | Cards issued in Turkey charged in TRY | Planned (Round D) | The routing exists; to verify and show |
-| 38 | Charge currency for foreign cards | Foundation | Depends on what Ziraat accepts (160) |
-| 39 | "You will be charged X" line before paying | Planned (Round D) | |
+| 37 | Cards issued in Turkey charged in TRY | Done | `d8ff289`: stage 1 detection (41); stage 2 waits for Ziraat's BIN service (42) |
+| 38 | Charge currency for foreign cards | Done | `d8ff289`: Ziraat charges TRY as TRY, EUR as EUR, the rest in USD, as far as `ZIRAAT_CURRENCIES` (from the foundation, 160) allows |
+| 39 | "You will be charged X" line before paying | Done | `d8ff289`: with a quiet note that the bank may add an exchange difference |
 | 40 | "Continue in ₺" when the bank refuses the currency | Done | `4ae447b` (failure page); final wiring with Ziraat's refusal code (43) |
-| 41 | Card detection, stage 1 (country or +90 phone) | Planned (Round D) | |
+| 41 | Card detection, stage 1 (country or +90 phone) | Done | `d8ff289` |
 | 42 | Card detection, stage 2 (3D Pay + BIN) | Foundation | The Ziraat gateway is built (`5d44189`) and waits for its keys and BIN service |
 | 43 | The bank's currency-refusal code | Foundation | Ziraat to send it |
-| 44 | What is stored with each donation | Server | Display amount, charged amount, rate and TRY equivalent; to verify in Round D |
+| 44 | What is stored with each donation | Server | Display amount, charged currency and amount, rate (Ziraat and PayFor rows); to check on the deployed site |
 
 ## 7. Hero slider (45–54)
 
@@ -149,15 +149,15 @@ Last updated: 2026-12-14, end of Round B (home).
 |---|------|--------|------|
 | 82 | Photos, gallery, video | Done | Existing |
 | 83 | Goal bar and remaining | Done | Existing |
-| 84 | "N people gave to this project" line | Planned (Round C) | |
+| 84 | "N people gave to this project" line | Done | `fe8d0c2`: a quiet line under the goal bar, counting distinct donors |
 | 85 | Suggested amounts and other amount | Done | Existing |
 | 86 | No "monthly"; optional free reminder | Done | `823b9bf` |
 | 87 | "How your donation is spent", no per-project report promise | Done | `e20ee4b`; the final text waits for the board (155) |
 | 88 | Gift from the project page | Done | Existing |
 | 89 | Sharing | Done | Existing |
-| 90 | Other projects at the end | Planned (Round C) | |
-| 91 | Donation box inside text | Planned (Round C) | |
-| 92 | Countdown for seasonal campaigns | Planned (Round C) | To verify |
+| 90 | Other projects at the end | Done | `fe8d0c2`: automatic, up to four chosen, or none, per project in its editor |
+| 91 | Donation box inside text | Done | `5f4b587`: `[project <slug>]` on its own line in an article |
+| 92 | Countdown for seasonal campaigns | Done | `fe8d0c2`: set "نهاية الحملة الموسمية" in the project editor; hidden once it has passed |
 
 ## 12. Cart and payment (93–101)
 
@@ -166,9 +166,9 @@ Last updated: 2026-12-14, end of Round B (home).
 | 93 | Cart for several projects | Done | Existing |
 | 94 | Steps without forcing an account | Done | Existing |
 | 95 | PayPal, LinkPay, bank transfer | Changed | Card only (Albaraka, PayFor, Stripe, Ziraat), by the owner's decision; the IBAN list stays |
-| 96 | Separate, unticked newsletter and WhatsApp consents | Planned (Round D) | |
+| 96 | Separate, unticked newsletter and WhatsApp consents | Done | `edb89f4`: applied only once the bank confirms the payment |
 | 97 | Optional "support the foundation's running costs" | Done | Existing |
-| 98 | Friendly failure message with a reference | Planned (Round D) | |
+| 98 | Friendly failure message with a reference | Done | `64f2fae`: the donation's id, which the dashboard search finds; no bank codes |
 | 99 | Double click makes one donation | Server | Existing; to test on deploy |
 | 100 | Thank-you page and email receipt | Done | Existing |
 | 101 | Bank reply checked before success | Server | Existing; to test on deploy |
@@ -262,7 +262,7 @@ Last updated: 2026-12-14, end of Round B (home).
 | 149 | Board members' details | Foundation | |
 | 150 | Impact figures and their source | Foundation | Entered in Dashboard → Site identity → Impact |
 | 151 | Real project counts per country | Done | Counted from the published projects of each country's category |
-| 152 | Real donor counts per project | Planned (Round C) | |
+| 152 | Real donor counts per project | Foundation | `fe8d0c2`: live count of distinct donors, plus the old site's count typed per project ("عدد المتبرعين في الموقع السابق") |
 | 153 | Slider photos with phone crops | Foundation | |
 | 154 | Gold and silver price for nisab, and its source | Foundation | Entered in the dashboard in Round E |
 | 155 | "How your donation is spent" text | Foundation | |

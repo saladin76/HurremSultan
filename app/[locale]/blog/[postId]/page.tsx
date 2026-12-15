@@ -6,6 +6,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { buildLocalizedAlternates, buildPageMetadata, SITE_URL } from "@/lib/seo";
 import { messagesFor } from "@/i18n/locale-messages";
 import { getArticle } from "@/lib/minbar/posts";
+import { getProject, type MinbarProject } from "@/lib/minbar/projects";
+import { projectShortcodesIn } from "@/lib/blog/project-embeds";
 import MinbarMessages from "@/components/minbar/MinbarMessages";
 import ArticleDetail from "@/components/minbar/blog/ArticleDetail";
 import { ctaKeyFor } from "@/lib/minbar/blog-cta";
@@ -84,6 +86,16 @@ export default async function Article({ params, searchParams }: Props) {
 
   const ctaKey = ctaKeyFor(article.category?.slug, article.category?.name);
 
+  /* Donation boxes the editor placed in the text (`[project slug]`, checklist 91).
+     Only published projects; the card needs no description. */
+  const embedSlugs = projectShortcodesIn(article.content);
+  const embedded = await Promise.all(embedSlugs.map((slug) => getProject(slug, locale).catch(() => null)));
+  const embeds: Record<string, MinbarProject> = {};
+  embedSlugs.forEach((slug, i) => {
+    const project = embedded[i];
+    if (project) embeds[slug] = { ...project, body: [], richBody: undefined };
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -106,7 +118,7 @@ export default async function Article({ params, searchParams }: Props) {
         // JSON-LD has no other insertion point than dangerouslySetInnerHTML.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ArticleDetail article={article} ctaKey={ctaKey} />
+      <ArticleDetail article={article} ctaKey={ctaKey} embeds={embeds} />
       <EditorialFaq kind="blog" contentKey={article.id} locale={locale}/>
       <PageBanners locale={locale} page="article" slot="bottom" />
     </MinbarMessages>

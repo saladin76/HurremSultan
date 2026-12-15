@@ -43,9 +43,9 @@ test("every registered page has copy in all 8 locales", () => {
 
 test("every page folder under app/[locale] is a reserved project slug", () => {
   const dir = path.join(root, "app", "[locale]");
-  const folders = readdirSync(dir).filter((name) => !name.startsWith("_") && name !== "components" && statSync(path.join(dir, name)).isDirectory());
+  const folders = readdirSync(dir).filter((name) => !name.startsWith("_") && !name.startsWith("[") && name !== "components" && statSync(path.join(dir, name)).isDirectory());
   const missing = folders.filter((name) => !RESERVED_PAGE_FOLDERS.includes(name));
-  assert.deepEqual(missing, [], "add these folders to PAGE_FOLDERS in lib/minbar/reserved-slugs.ts");
+  assert.deepEqual(missing, [], "add these folders to ROOT_PAGE_FOLDERS in lib/minbar/root-pages.ts");
   for (const word of ["zakat", "projects", "cart", "Qurbani", "api", "dashboard"]) assert.ok(isReservedRootSlug(word), word);
   assert.equal(isReservedRootSlug("solar-well-6"), false);
 });

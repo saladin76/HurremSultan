@@ -12,6 +12,7 @@ import { SUPPORTED_LOCALES } from "../../lib/locales";
 import { buildCatalogueNavigation, type CatalogueNavigationLabels } from "../../lib/minbar/project-catalogue-navigation";
 import * as projectOrder from "../../lib/content-editor/project-order";
 import { publicProjectFilters, type ProjectFilterOption } from "../../lib/minbar/project-filter-options";
+import * as projectList from "../../lib/minbar/project-list";
 
 function labels(locale: string) { return (messagesFor(locale).projects as MessageObject).catalogueNavigation as CatalogueNavigationLabels; }
 function row(baseSlug: string, kind: "category" | "programme" = "category", slug = baseSlug): ProjectFilterOption {
@@ -53,7 +54,7 @@ test("the actual catalogue renders dedicated pages as navigable links, and regio
   const Empty = () => null;
   const dependencies: Record<string, unknown> = {
     react: React, "react/jsx-runtime": jsx, "@/lib/content-editor/project-order": projectOrder,
-    "@/lib/minbar/project-filter-options": { publicProjectFilters },
+    "@/lib/minbar/project-filter-options": { publicProjectFilters }, "@/lib/minbar/project-list": projectList,
     "next-intl": { useTranslations: (namespace: string) => (key: string) => namespace === "projects.catalogueNavigation" ? labels("ar")[key as keyof CatalogueNavigationLabels] : key },
     "next/link": { default: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => { delete props.prefetch; return React.createElement("a", props, children); } },
     "@/components/minbar/ProjectDonateCard": { default: Empty },

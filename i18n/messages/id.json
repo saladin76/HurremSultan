@@ -86,8 +86,8 @@
     "severitySoft": "Masalah kartu",
     "severityHard": "Ditolak bank",
     "howToFixTitle": "Cara mengatasinya",
-    "rawMessageToggle": "Detail teknis dari bank",
-    "rawCodeLabel": "Kode",
+    "reference": "Nomor referensi:",
+    "referenceHint": "Sebutkan nomor ini jika menghubungi kami; Anda tidak perlu menjelaskan apa yang terjadi.",
     "retry": {
       "title": "Coba lagi donasi ini",
       "description": "Satu ketukan untuk mencoba ulang donasi yang sama persis melalui pembayaran aman kami, tanpa perlu memasukkan detail lagi.",
@@ -618,8 +618,8 @@
     "free": "Gratis",
     "rememberCard": "Simpan kartu saya untuk donasi berikutnya",
     "rememberCardFailed": "Kartu tidak dapat disimpan. Hapus centang opsi ini untuk melanjutkan.",
-    "bankChargeEstimate": "Donasi Anda {original}. Perkiraan debit bank {amount} dalam lira Turki; kurs akhir ditetapkan saat pembayaran dimulai.",
-    "bankChargeCurrency": "Bank menagih donasi ini dalam lira Turki. Nilai konversi ditampilkan sebelum konfirmasi.",
+    "chargeLine": "Kartu Anda akan ditagih {amount}, setara {original} dengan kurs hari ini.",
+    "chargeNote": "Bank Anda mungkin menambahkan sedikit selisih kurs.",
     "paymentRoutingChanged": "Gerbang pembayaran berubah. Periksa metode, masukkan kembali kode keamanan dan konfirmasikan."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "Pilih satu opsi pembayaran untuk melanjutkan.",
     "verificationSecureOptIn": "Saya ingin verifikasi bank (3D Secure)",
     "verificationOptionalHelp": "Pembayaran langsung digunakan secara default. Pilih opsi ini untuk verifikasi melalui bank.",
-    "autofilledFromAccount": "Diisi dari akun Anda"
+    "autofilledFromAccount": "Diisi dari akun Anda",
+    "consents": {
+      "title": "Persetujuan",
+      "newsletter": "Kirimkan buletin berisi kabar proyek kepada saya.",
+      "whatsapp": "Kirimkan kabar proyek kepada saya lewat WhatsApp.",
+      "whatsappNeedsPhone": "Masukkan nomor telepon Anda di atas untuk mengaktifkan pilihan ini.",
+      "note": "Keduanya opsional dan terpisah, dan dapat Anda hentikan kapan saja. Tanda terima Anda tetap dikirim."
+    }
   },
   "certificates": {
     "certNoLabel": "No. sertifikat",
@@ -2114,6 +2121,15 @@
     "statusArchived": "Diarsipkan",
     "pctOfGoal": "{pct}% Dari Target",
     "donorsCount": "{n} Donatur",
+    "donorsLine": "{n} orang telah berdonasi untuk proyek ini",
+    "countdown": {
+      "title": "Kampanye ini berakhir dalam",
+      "until": "Hingga {date}",
+      "days": "hari",
+      "hours": "jam",
+      "minutes": "menit",
+      "aria": "Berakhir dalam {parts}"
+    },
     "ongoingDonations": "Donasi Berkelanjutan",
     "factRegion": "Wilayah Pelaksanaan",
     "factType": "Jenis Donasi",
@@ -2131,7 +2147,18 @@
     "execParagraph": "Proyek dilaksanakan oleh tim lapangan kami di {region}, mengikuti rencana yang disetujui dengan pemantauan terdokumentasi.",
     "verifyParagraph": "Data pelaksanaan ditinjau sebelum diterbitkan dalam laporan kami; tidak ada angka yang diumumkan sebelum disetujui.",
     "donateForHome": "Donasi untuk Rumah Ini",
-    "raisedSoFar": "Terkumpul sejauh ini"
+    "raisedSoFar": "Terkumpul sejauh ini",
+    "list": {
+      "search": "Cari proyek",
+      "searchPlaceholder": "Cari berdasarkan proyek atau negara",
+      "sort": "Urutkan",
+      "sorts": {
+        "recommended": "Disarankan",
+        "nearGoal": "Paling dekat target",
+        "endingSoon": "Segera berakhir"
+      },
+      "results": "{count, plural, =0 {Tidak ada hasil} other {# hasil}}"
+    }
   },
   "quran": {
     "isra_1": {

@@ -14,6 +14,7 @@ import { useProjectPricing } from "@/hooks/useProjectPricing";
 import { useDonationAmount } from "@/hooks/useDonationAmount";
 import { useQuietFloatingButtonsWhileVisible } from "@/hooks/useQuietFloatingButtons";
 import type { MinbarProject } from "@/lib/minbar/projects";
+import CampaignCountdown from "@/components/minbar/projects/CampaignCountdown";
 
 /**
  * The sticky donation panel on a project page  ported from the `#pd-aside`
@@ -227,6 +228,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
         boxShadow: "0 12px 32px rgba(23,62,72,.07)",
       }}
     >
+      {project.endsAt ? <CampaignCountdown endsAt={project.endsAt} /> : null}
       {hasFinancials ? (
         <div style={{ display: "grid", gap: 9 }}>
           <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10 }}>
@@ -242,7 +244,6 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
           </span>
           <span style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12, fontWeight: 800, color: "var(--muted)", flexWrap: "wrap" }}>
             <span>{tProjects("pctOfGoal", { pct: formatNumber(Math.round(pct)) })}</span>
-            {donorCount > 0 ? <span>{tProjects("donorsCount", { n: formatNumber(donorCount) })}</span> : null}
             {progress?.total != null ? (
               <span>
                 {tShares("soldOfTotal", {
@@ -253,6 +254,8 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
               </span>
             ) : null}
           </span>
+          {/* Checklist 84: a quiet line under the goal bar, counting people, not payments. */}
+          {donorCount > 0 ? <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--muted)" }}>{tProjects("donorsLine", { count: donorCount, n: formatNumber(donorCount) })}</span> : null}
         </div>
       ) : (
         /* No fixed target: say so plainly rather than drawing a bar against a
@@ -265,7 +268,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             </b>
           ) : null}
           {tProjects("noTargetNote")}
-          {donorCount > 0 ? <span>{tProjects("donorsCount", { n: formatNumber(donorCount) })}</span> : null}
+          {donorCount > 0 ? <span>{tProjects("donorsLine", { count: donorCount, n: formatNumber(donorCount) })}</span> : null}
         </span>
       )}
 

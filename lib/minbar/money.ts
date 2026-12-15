@@ -1,4 +1,4 @@
-import { SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
+import { RETIRED_CURRENCY_OPTIONS, SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
 
 /**
  * One currency formatter for the public site.
@@ -20,12 +20,23 @@ import { SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
  */
 
 const SYMBOLS: Record<string, string> = Object.fromEntries(
-  SUPPORTED_CURRENCY_OPTIONS.map((c) => [c.code, c.symbol])
+  [...SUPPORTED_CURRENCY_OPTIONS, ...RETIRED_CURRENCY_OPTIONS].map((c) => [c.code, c.symbol])
 );
 
-/** The short symbol for a code  `$`, `€`, `₺`, `ر.س`  or the code itself. */
-export function currencySymbol(code: string): string {
-  return SYMBOLS[code.toUpperCase()] ?? code;
+const ARABIC_SCRIPT = /[\u0600-\u06ff]/;
+
+/**
+ * The short symbol for a code  `$`, `€`, `₺`, `ر.س`  or the code itself.
+ * An Arabic-script symbol (the Gulf, Egyptian and Moroccan currencies) is only
+ * used on the Arabic site: inside English, French or Turkish text it reads as a
+ * stray word, so those locales show the ISO code (`SAR 350`, `350 QAR`)
+ * where ICU puts the symbol (checklist 33).
+ */
+export function currencySymbol(code: string, locale?: string): string {
+  const upper = code.toUpperCase();
+  const own = SYMBOLS[upper];
+  if (!own) return code;
+  return locale && locale !== "ar" && ARABIC_SCRIPT.test(own) ? upper : own;
 }
 
 /**
@@ -62,10 +73,17 @@ export function formatMoney(
       maximumFractionDigits: 0,
       ...options,
     });
-    const own = SYMBOLS[code];
-    return formatter
-      .formatToParts(value)
-      .map((part) => (part.type === "currency" && own ? own : part.value))
+    const own = SYMBOLS[code] ? currencySymbol(code, locale) : undefined;
+    const parts = formatter.formatToParts(value);
+    return parts
+      .map((part, index) => {
+        if (part.type !== "currency" || !own) return part.value;
+        if (own !== code) return own;
+        // A code (`SAR`) needs a space where ICU set a symbol tight against the digits.
+        const tightBefore = /[\d٠-٩]$/.test(parts[index - 1]?.value ?? "");
+        const tightAfter = /^[\d٠-٩]/.test(parts[index + 1]?.value ?? "");
+        return (tightBefore ? "\u00a0" : "") + own + (tightAfter ? "\u00a0" : "");
+      })
       .join("");
   } catch {
     // An unknown currency code or an ICU gap must not take the page down. The fallback formats in
@@ -73,6 +91,6 @@ export function formatMoney(
     // string reaching here threw `RangeError: Incorrect locale information provided` from INSIDE the
     // catch, so the guard became the crash. A digit group separator in the wrong language is a far
     // smaller problem than a 500.
-    return `${currencySymbol(code)} ${Math.round(value).toLocaleString("en-US")}`;
+    return `${currencySymbol(code, locale)} ${Math.round(value).toLocaleString("en-US")}`;
   }
 }

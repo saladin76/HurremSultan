@@ -39,6 +39,23 @@ export function convertAmountInCurrencyToUsd(
   return Math.round((amount / rFrom) * 100) / 100;
 }
 
+/** Any currency → any currency, through the USD-base table; two decimals. */
+export function convertAmountBetween(
+  amount: number,
+  fromCurrency: string,
+  toCurrency: string,
+  rates: Record<string, number>
+): number {
+  const from = normalizeCurrencyCode(fromCurrency), to = normalizeCurrencyCode(toCurrency);
+  if (from === to) return amount;
+  const rFrom = from === "USD" ? 1 : rates[from];
+  const rTo = to === "USD" ? 1 : rates[to];
+  if (!rFrom || !rTo || rFrom <= 0 || rTo <= 0) {
+    throw new Error(`Missing USD-base rate for ${from} or ${to}`);
+  }
+  return Math.round((amount / rFrom) * rTo * 100) / 100;
+}
+
 export function convertAmountInCurrencyToTry(
   amount: number,
   fromCurrency: string,

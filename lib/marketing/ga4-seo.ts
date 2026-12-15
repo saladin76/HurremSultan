@@ -27,5 +27,6 @@ export function ga4ManagedSeoLink(path: string, period: Ga4Period) {
 /** Only records with a dedicated public page can receive page-scoped evidence. */
 export function ga4ContentPagePath(kind: string, locale: string, slug: string): string | null {
   const prefix = kind === "categories" ? "category" : kind === "blog" ? slugFor("article", locale) : kind === "campaigns" || kind === "super-categories" ? slugFor("projectDetail", locale) : null;
-  return prefix && slug ? `/${locale}/${prefix}/${slug}` : null;
+  if (prefix === null || !slug) return null;
+  return prefix ? `/${locale}/${prefix}/${slug}` : `/${locale}/${slug}`;
 }

@@ -36,7 +36,7 @@ function storeFixture() {
 test("old installations retain presets; invalid inputs and an empty manual selection are refused", () => {
   assert.deepEqual(validation.parseRecurringPageSettings(null), DEFAULT_RECURRING_PAGE_SETTINGS);
   assert.deepEqual(validation.parseRecurringPageSettings({ ...DEFAULT_RECURRING_PAGE_SETTINGS, projectIds: [a.toUpperCase()] }).projectIds, [a]);
-  for (const change of [{ amounts: [] }, { amounts: [0] }, { amounts: [-1] }, { amounts: [NaN] }, { amounts: [Infinity] }, { amounts: [1, 1] }, { byCurrency: { MAD: [10] } }, { projectMode: "SELECTED", projectIds: [] }, { projectIds: [a, a] }, { projectIds: [a, a.toUpperCase()] }, { frequency: "DAILY" }]) {
+  for (const change of [{ amounts: [] }, { amounts: [0] }, { amounts: [-1] }, { amounts: [NaN] }, { amounts: [Infinity] }, { amounts: [1, 1] }, { byCurrency: { CAD: [10] } }, { projectMode: "SELECTED", projectIds: [] }, { projectIds: [a, a] }, { projectIds: [a, a.toUpperCase()] }, { frequency: "DAILY" }]) {
     assert.equal(validation.recurringPageSettingsSchema.safeParse({ ...DEFAULT_RECURRING_PAGE_SETTINGS, ...change }).success, false, JSON.stringify(change));
   }
 });

@@ -129,8 +129,9 @@ function buildPath(kind: PageKind, opts: { resourceId: string; profileTab: strin
     case "home": return "/";
     case "campaigns": return "/bagislar";
     case "campaigns_legacy": return "/campaigns";
-    case "campaign": return `/bagislar/${encodeURIComponent(opts.resourceId)}`;
-    case "super_category": return `/bagislar/${encodeURIComponent(opts.resourceId)}`;
+    // Projects and programmes live at the site root (`/<locale>/<slug>`).
+    case "campaign": return `/${encodeURIComponent(opts.resourceId)}`;
+    case "super_category": return `/${encodeURIComponent(opts.resourceId)}`;
     case "category": return `/category/${opts.resourceId}`;
     case "blog": return "/blog";
     case "blog_post": return `/blog/${opts.resourceId}`;

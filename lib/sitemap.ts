@@ -135,10 +135,10 @@ function expand(
   }));
 }
 
-/** A super category lives at `/{locale}/{projects slug}/{slug}`. */
+/** A super category lives at the site root, `/{locale}/{slug}`, like a project. */
 function superCategoryAlternates(slug: string, translations: Translation[] = [], availableLocales: readonly string[] = LOCALES): Record<string, string> {
   const url = (locale: string) =>
-    `${SITE_URL}/${locale}/${encodeURIComponent(slugFor("projectDetail", locale))}/${encodeURIComponent(pickSlugFor(locale, slug, translations, slug))}`;
+    `${SITE_URL}${["", locale, slugFor("projectDetail", locale), pickSlugFor(locale, slug, translations, slug)].filter((part, i) => i === 0 || part).map(encodeURIComponent).join("/")}`;
   const languages: Record<string, string> = {};
   for (const locale of LOCALES) if (availableLocales.includes(locale)) languages[locale] = url(locale);
   const fallback = languages.ar || languages.en || Object.values(languages)[0];
@@ -220,7 +220,7 @@ export async function buildShard(id: string): Promise<SitemapEntry[] | null> {
           .filter((translation) => translation.seoNoIndex !== "true" && hasText(translation.title) && hasText(translation.description))
           .map((translation) => translation.locale),
       ]));
-      const alternates = entityAlternates("/" + slugFor("projectDetail", "ar"), c.slug, c.translations, c.id, availableLocales);
+      const alternates = entityAlternates(slugFor("projectDetail", "ar") ? "/" + slugFor("projectDetail", "ar") : "", c.slug, c.translations, c.id, availableLocales);
       return expand(alternates, c.updatedAt, "weekly", 0.85, availableLocales);
     });
   }

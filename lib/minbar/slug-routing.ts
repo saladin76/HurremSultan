@@ -19,7 +19,8 @@ import { SUPPORTED_LOCALES } from "../locales";
  *
  *     /ar/بيانات-الدفع    →  301  →  /ar/checkout
  *     /en/بيانات-الدفع    →  301  →  /en/checkout
- *     /ar/المشاريع/x       →  301  →  /ar/projects/x
+ *     /ar/المشاريع/x       →  301  →  /ar/x   (projects live at the site root)
+ *     /ar/bagislar/x       →  301  →  /ar/x
  *
  * Two kinds of slug are handled, and the distinction matters:
  *
@@ -119,6 +120,11 @@ export function redirectLegacyPath(pathname: string): string | null {
   }
 
   const canonicalHead = HEAD_REDIRECTS[decoded[0]];
+  /* A project under the old list prefix (`/bagislar/x`, `/المشاريع/x`, `/projects/x`)
+     now lives at the site root: one hop to `/<locale>/x`. */
+  if ((canonicalHead ?? decoded[0]) === SLUGS.projects && segments.length === 2 && segments[1]) {
+    return `/${locale}/${segments[1]}`;
+  }
   if (!canonicalHead) return null;
   return `/${[locale, canonicalHead, ...segments.slice(1)].join("/")}`;
 }

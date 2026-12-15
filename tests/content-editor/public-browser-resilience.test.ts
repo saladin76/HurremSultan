@@ -127,7 +127,7 @@ test("incident CLI selects only candidate financial references without bank call
 });
 
 test("project route provides the Gift namespace used by its donation validation", () => {
-  const ast = ts.createSourceFile("page.tsx", fs.readFileSync("app/[locale]/bagislar/[slug]/page.tsx", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const ast = ts.createSourceFile("page.tsx", fs.readFileSync("app/[locale]/[slug]/page.tsx", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   let names: string[] = [];
   const walk = (node: ts.Node) => {
     if (ts.isVariableDeclaration(node) && node.name.getText(ast) === "NAMESPACES" && node.initializer) {

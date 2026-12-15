@@ -197,17 +197,17 @@ const LANGUAGE_WORDS: Array<[RegExp, string]> = [
 ];
 
 const CURRENCY_NAMES: Array<[RegExp, string]> = [
+  // Before the generic "pound" / "dirham" patterns of GBP and AED below.
+  [/\begp\b|جنيه\s*مصري|egyptian\s*pound|mısır\s*lirası|livre\s*égyptienne/i, "EGP"],
+  [/\bmad\b|درهم\s*مغربي|moroccan\s*dirham|fas\s*dirhemi|dirham\s*marocain/i, "MAD"],
   [/\busd\b|dollar|dolar|دولار|ドル|美元|डॉलर/i, "USD"],
   [/\beur\b|euro|يورو|avro|ユーロ|欧元|यूरो/i, "EUR"],
   [/\bgbp\b|pound|sterling|جنيه\s*(استرليني|إسترليني)|باوند|sterlin|livre/i, "GBP"],
-  [/\bcad\b|canadian/i, "CAD"],
-  [/\baud\b|australian/i, "AUD"],
   [/\btry\b|\btl\b|lira|ليرة|ليره|لير/i, "TRY"],
   [/\bsar\b|ريال\s*سعودي|riyal\s*saud|saudi/i, "SAR"],
   [/\baed\b|درهم\s*إماراتي|درهم\s*اماراتي|dirham\s*(uae|emirati)|إماراتي|emirati|dirham/i, "AED"],
   [/\bkwd\b|دينار\s*كويتي|kuwait/i, "KWD"],
   [/\bqar\b|ريال\s*قطري|qatar/i, "QAR"],
-  [/\bbhd\b|دينار\s*بحريني|bahrain/i, "BHD"],
   [/\bomr\b|ريال\s*عماني|oman/i, "OMR"],
   [/\bjod\b|دينار\s*أردني|دينار\s*اردني|jordan/i, "JOD"],
 ];

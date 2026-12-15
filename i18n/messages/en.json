@@ -10,8 +10,8 @@
     "severitySoft": "Card issue",
     "severityHard": "Bank declined",
     "howToFixTitle": "How to fix it",
-    "rawMessageToggle": "Technical details from the bank",
-    "rawCodeLabel": "Code",
+    "reference": "Reference:",
+    "referenceHint": "Quote it if you contact us; you won't need to explain what happened.",
     "retry": {
       "title": "Try this donation again",
       "description": "One tap retries the exact same donation through our secure checkout  no need to re-enter the details.",
@@ -618,8 +618,8 @@
     "free": "Free",
     "rememberCard": "Save my card for future donations",
     "rememberCardFailed": "Your card could not be saved. You can untick this option and continue.",
-    "bankChargeEstimate": "Your donation is {original}. The estimated bank charge is {amount} in Turkish lira; the final rate is fixed when payment starts.",
-    "bankChargeCurrency": "The bank collects this donation in Turkish lira. The converted amount is shown before payment confirmation.",
+    "chargeLine": "Your card will be charged {amount}, equal to {original} at today's rate.",
+    "chargeNote": "Your bank may add a small exchange difference.",
     "paymentRoutingChanged": "The payment gateway has changed for this attempt. Review the method, re-enter your security code and confirm payment."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "Choose one payment option to continue.",
     "verificationSecureOptIn": "Use bank verification (3D Secure)",
     "verificationOptionalHelp": "Direct payment is the default. Select this option to verify through your bank.",
-    "autofilledFromAccount": "Filled in from your account"
+    "autofilledFromAccount": "Filled in from your account",
+    "consents": {
+      "title": "Consents",
+      "newsletter": "Send me the newsletter with project news.",
+      "whatsapp": "Send me project news on WhatsApp.",
+      "whatsappNeedsPhone": "Enter your phone number above to turn this on.",
+      "note": "Both are optional and separate, and you can stop them at any time. Your receipt is sent either way."
+    }
   },
   "certificates": {
     "certNoLabel": "Certificate no.",
@@ -2114,6 +2121,15 @@
     "statusArchived": "Archived",
     "pctOfGoal": "{pct}% of the Goal",
     "donorsCount": "{n} Donors",
+    "donorsLine": "{count, plural, one {{n} person gave to this project} other {{n} people gave to this project}}",
+    "countdown": {
+      "title": "This campaign ends in",
+      "until": "Until {date}",
+      "days": "{count, plural, one {day} other {days}}",
+      "hours": "{count, plural, one {hour} other {hours}}",
+      "minutes": "{count, plural, one {minute} other {minutes}}",
+      "aria": "Ends in {parts}"
+    },
     "ongoingDonations": "Ongoing Donations",
     "factRegion": "Region",
     "factType": "Donation Type",
@@ -2131,7 +2147,18 @@
     "execParagraph": "The project is carried out by our field team in {region}, following an approved plan with documented on-the-ground follow-up.",
     "verifyParagraph": "Implementation data is reviewed before publication in our reports; no figure is announced before it is approved.",
     "donateForHome": "Donate for This Home",
-    "raisedSoFar": "Raised so far"
+    "raisedSoFar": "Raised so far",
+    "list": {
+      "search": "Search projects",
+      "searchPlaceholder": "Search by project or country",
+      "sort": "Sort",
+      "sorts": {
+        "recommended": "Recommended",
+        "nearGoal": "Closest to goal",
+        "endingSoon": "Ending soon"
+      },
+      "results": "{count, plural, =0 {No results} one {# result} other {# results}}"
+    }
   },
   "quran": {
     "isra_1": {

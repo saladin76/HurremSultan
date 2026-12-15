@@ -30,6 +30,7 @@ import {
   type SuggestedTeamSupportPayload,
 } from "../campaigns/_components/SuggestedTeamSupportSection";
 import { dashDir, dt, dtx } from "@/lib/dashboard/i18n";
+import ExchangeRatesPanel from "./_components/ExchangeRatesPanel";
 
 /**
  * The basket's own settings  what the cart page shows around the rows the
@@ -346,6 +347,7 @@ export default function CartSettingsPage() {
           </Card>
         </>
       ) : null}
+      <ExchangeRatesPanel />
     </div>
   );
 }

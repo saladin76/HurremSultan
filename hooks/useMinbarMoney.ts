@@ -68,5 +68,5 @@ export function useMinbarMoney() {
   );
 
   /** `currency` is the selector's value (may be "DEFAULT"); `code` the ISO code in effect; `symbol` is what to print beside an input. */
-  return { format, formatNumber, formatLocal, currency: selected, code, rate, symbol: currencySymbol(code) };
+  return { format, formatNumber, formatLocal, currency: selected, code, rate, symbol: currencySymbol(code, locale) };
 }

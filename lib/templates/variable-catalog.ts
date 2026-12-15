@@ -81,8 +81,8 @@ export const VARIABLE_CATALOG: VariableGroup[] = [
       { token: "{{update.videoThumbnail}}", label: "لقطة الفيديو (رابط صورة)", exampleValue: "https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" },
       { token: "{{update.date}}", label: "تاريخ التحديث", exampleValue: "2026-09-29" },
       { token: "{{update.campaignTitle}}", label: "اسم المشروع", exampleValue: "سلال غذائية لغزة" },
-      { token: "{{update.url}}", label: "رابط التحديثات في صفحة المشروع", exampleValue: `${SITE_CONFIG.url}/ar/bagislar/example-project#updates` },
-      { token: "{{update.donateUrl}}", label: "رابط التبرع للمشروع", exampleValue: `${SITE_CONFIG.url}/ar/bagislar/example-project` },
+      { token: "{{update.url}}", label: "رابط التحديثات في صفحة المشروع", exampleValue: `${SITE_CONFIG.url}/ar/example-project#updates` },
+      { token: "{{update.donateUrl}}", label: "رابط التبرع للمشروع", exampleValue: `${SITE_CONFIG.url}/ar/example-project` },
     ],
   },
   {

@@ -86,8 +86,8 @@
     "severitySoft": "Problema no cartão",
     "severityHard": "Recusado pelo banco",
     "howToFixTitle": "Como resolver",
-    "rawMessageToggle": "Detalhes técnicos do banco",
-    "rawCodeLabel": "Código",
+    "reference": "Referência:",
+    "referenceHint": "Indique-a se nos contactar; não precisará de explicar o que aconteceu.",
     "retry": {
       "title": "Tente esta doação novamente",
       "description": "Com um toque, repetimos exatamente a mesma doação pelo nosso checkout seguro, sem precisar digitar os dados de novo.",
@@ -618,8 +618,8 @@
     "free": "Grátis",
     "rememberCard": "Guardar o meu cartão para futuros donativos",
     "rememberCardFailed": "Não foi possível guardar o cartão. Desmarque esta opção para continuar.",
-    "bankChargeEstimate": "Sua doação é de {original}. O débito bancário estimado é de {amount} em liras turcas; a taxa final é fixada no início do pagamento.",
-    "bankChargeCurrency": "O banco cobra esta doação em liras turcas. O valor convertido aparece antes da confirmação.",
+    "chargeLine": "O seu cartão será debitado em {amount}, o equivalente a {original} à taxa de hoje.",
+    "chargeNote": "O seu banco pode acrescentar uma pequena diferença de câmbio.",
     "paymentRoutingChanged": "O gateway foi atualizado. Confira o método, digite novamente o código de segurança e confirme."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "Escolha uma opção de pagamento para continuar.",
     "verificationSecureOptIn": "Quero verificar o pagamento com o banco (3D Secure)",
     "verificationOptionalHelp": "O pagamento direto é a opção padrão. Selecione esta opção para verificar com o banco.",
-    "autofilledFromAccount": "Preenchido a partir da sua conta"
+    "autofilledFromAccount": "Preenchido a partir da sua conta",
+    "consents": {
+      "title": "Consentimentos",
+      "newsletter": "Enviem-me a newsletter com as notícias dos projetos.",
+      "whatsapp": "Enviem-me as notícias dos projetos pelo WhatsApp.",
+      "whatsappNeedsPhone": "Introduza o seu número de telefone acima para ativar esta opção.",
+      "note": "Ambos são opcionais e separados, e pode cancelá-los a qualquer momento. O seu recibo é enviado em qualquer caso."
+    }
   },
   "certificates": {
     "certNoLabel": "N.º do certificado",
@@ -2114,6 +2121,15 @@
     "statusArchived": "Arquivado",
     "pctOfGoal": "{pct}% da Meta",
     "donorsCount": "{n} Doadores",
+    "donorsLine": "{count, plural, one {{n} pessoa doou para este projeto} other {{n} pessoas doaram para este projeto}}",
+    "countdown": {
+      "title": "Esta campanha termina em",
+      "until": "Até {date}",
+      "days": "{count, plural, one {dia} other {dias}}",
+      "hours": "{count, plural, one {hora} other {horas}}",
+      "minutes": "{count, plural, one {minuto} other {minutos}}",
+      "aria": "Termina em {parts}"
+    },
     "ongoingDonations": "Donativos Contínuos",
     "factRegion": "Região de Execução",
     "factType": "Tipo de Donativo",
@@ -2131,7 +2147,18 @@
     "execParagraph": "O projeto é executado pela nossa equipa no terreno em {region}, segundo um plano aprovado e com acompanhamento documentado.",
     "verifyParagraph": "Os dados de execução são revistos antes da publicação nos nossos relatórios; nenhum número é anunciado antes de aprovado.",
     "donateForHome": "Doar para esta casa",
-    "raisedSoFar": "Angariado até agora"
+    "raisedSoFar": "Angariado até agora",
+    "list": {
+      "search": "Pesquisar projetos",
+      "searchPlaceholder": "Pesquise por projeto ou país",
+      "sort": "Ordenar",
+      "sorts": {
+        "recommended": "Recomendados",
+        "nearGoal": "Mais perto da meta",
+        "endingSoon": "Terminam em breve"
+      },
+      "results": "{count, plural, =0 {Nenhum resultado} one {# resultado} other {# resultados}}"
+    }
   },
   "quran": {
     "isra_1": {

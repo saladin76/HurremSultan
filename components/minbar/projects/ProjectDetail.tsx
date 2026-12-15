@@ -300,7 +300,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                 <ArrowGlyph />
               </Link>
             </div>
-            <div id="pd-related" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 18 }}>
+            <div id="pd-related" style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(Math.max(related.length, 3), 4)},minmax(0,1fr))`, gap: 18 }}>
               {related.map((item) => (
                 <Link
                   key={item.slug}

@@ -111,6 +111,19 @@ export interface MinbarProject {
    * the campaign recommends none. Unset on the campaign means "monthly".
    */
   recommendedFrequency: CartFreqKey | null;
+  /** End of a seasonal campaign (ISO); the project page counts down to it (checklist 92). */
+  endsAt?: string | null;
+  /** Donors the project had on the old site, added to the live count (checklist 84, 152). */
+  baselineDonorCount?: number;
+  /** "Other projects" at the end of the project page (checklist 90). */
+  related?: { mode: ProjectRelatedMode; ids: string[] };
+}
+
+/** auto: picked from the same region, then the rest; pick: the admin's choice; none: hidden. */
+export type ProjectRelatedMode = "auto" | "pick" | "none";
+
+export function parseRelatedMode(value: unknown): ProjectRelatedMode {
+  return value === "pick" || value === "none" ? value : "auto";
 }
 
 export interface MinbarProjectShares {
@@ -151,6 +164,10 @@ function selectFor(locale: string) {
     recommendedFrequency: true,
     categoryPriorities: true,
     createdAt: true,
+    endsAt: true,
+    baselineDonorCount: true,
+    relatedMode: true,
+    relatedCampaignIds: true,
     categories: {
       where: CATEGORY_ACTIVE_OR_UNSET,
       select: {
@@ -251,6 +268,10 @@ type CampaignRow = {
   shareLabels: unknown;
   categoryPriorities: unknown;
   createdAt: Date;
+  endsAt?: Date | string | null;
+  baselineDonorCount?: number | null;
+  relatedMode?: string | null;
+  relatedCampaignIds?: string[] | null;
   categories: Array<{
     id: string;
     slug: string | null;
@@ -393,7 +414,16 @@ function toProject(row: CampaignRow, locale: string, detail = false): MinbarProj
     priority: row.priority,
     shares: sharesFor(row, locale),
     recommendedFrequency: parseRecommendedFrequency(row.recommendedFrequency),
+    endsAt: isoOrNull(row.endsAt),
+    baselineDonorCount: Math.max(0, Math.trunc(Number(row.baselineDonorCount) || 0)),
+    related: { mode: parseRelatedMode(row.relatedMode), ids: (row.relatedCampaignIds ?? []).slice(0, 4) },
   };
+}
+
+function isoOrNull(value: Date | string | null | undefined): string | null {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
 /**
@@ -514,15 +544,21 @@ export async function getProjectSeo(
 }
 
 /**
- * How many settled donations a project has received  the same count the
- * campaign API and dashboard show (a paid donation, not a pending one).
+ * How many people gave to a project: the distinct donors of its settled donations
+ * (a guest donation has a donor row too), plus the donors it had on the old site
+ * (`baselineDonorCount`, checklist 152). A donor who gave three times counts once.
  */
-export async function getProjectDonorCount(projectId: string): Promise<number> {
+export async function getProjectDonorCount(projectId: string, baseline = 0): Promise<number> {
   try {
-    return await prisma.donationItem.count({ where: { campaignId: projectId, donation: PAID_DONATION_FILTER } });
+    const donors = await prisma.donation.findMany({
+      where: { ...PAID_DONATION_FILTER, items: { some: { campaignId: projectId } } },
+      distinct: ["donorId"],
+      select: { donorId: true },
+    });
+    return donors.length + Math.max(0, Math.trunc(baseline) || 0);
   } catch (err) {
     console.error("getProjectDonorCount failed:", err);
-    return 0;
+    return Math.max(0, Math.trunc(baseline) || 0);
   }
 }
 
@@ -615,7 +651,18 @@ export async function listRelatedProjects(
   locale: string,
   count = 3
 ): Promise<MinbarProject[]> {
+  /* The admin's choice for this project (checklist 90): none, up to four picked
+     projects in the order they were picked, or the automatic pick below. */
+  const mode = project.related?.mode ?? "auto";
+  if (mode === "none") return [];
   const all = await listProjects(locale);
+  if (mode === "pick") {
+    const byId = new Map(all.map((p) => [p.id, p]));
+    return (project.related?.ids ?? [])
+      .map((id) => byId.get(id))
+      .filter((p): p is MinbarProject => Boolean(p) && p!.id !== project.id)
+      .slice(0, 4);
+  }
   const others = all.filter((p) => p.slug !== project.slug);
   const sameRegion = others.filter((p) => p.region && p.region === project.region);
   const rest = others.filter((p) => !p.region || p.region !== project.region);

@@ -1,6 +1,7 @@
 import { mixedCheckoutPayment, mixedCheckoutParent, validMixedCheckoutGroup, mixedCheckoutIds } from "@/lib/donations/mixed-cart";
 import { frozenPaymentRoute } from "@/lib/donations/payment-routing";
 import { NextRequest, NextResponse } from "next/server";
+import { albarakaChargeFor, isTurkishCardLikely } from "@/lib/donations/charge-currency";
 import { getServerSession } from "next-auth";
 import { Prisma } from "@prisma/client";
 import { authOptions } from "@/app/api/auth/[...nextauth]/options";
@@ -230,18 +231,18 @@ export async function POST(req: NextRequest) {
        own currency  this only changes what the bank is asked to charge. */
     // `DEFAULT` (no currency chosen) is USD; see normalizeCurrencyCode.
     const donationCurrency = donation.currency ? normalizeCurrencyCode(donation.currency) : "TRY";
-    const policy = albarakaChargeCurrency();
+    /* A one-time card order whose donor looks Turkish (in Turkey, or a +90
+       phone, recorded on its frozen route) is charged in lira whatever the
+       policy (checklist 37, 41). Plans keep the policy. */
+    const charge = albarakaChargeFor(donationCurrency, albarakaChargeCurrency(), isTurkishCardLikely(frozenRoute));
 
     let chargeAmount: number;
     let currencyCode: AlbarakaCurrencyCode;
 
-    if (policy === "USD") {
+    if (charge === "USD") {
       chargeAmount = await toUSD(checkoutTotal, donation.currency);
       currencyCode = "US";
-    } else if (
-      policy === "DONOR" &&
-      ["TRY", "TL", "USD", "US", "EUR", "EU"].includes(donationCurrency)
-    ) {
+    } else if (charge === donationCurrency) {
       chargeAmount = checkoutTotal;
       currencyCode = albarakaCurrencyCode(donationCurrency);
     } else {

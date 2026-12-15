@@ -38,10 +38,14 @@ function CurrencySelectorInner({
   );
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  /* Codes the rate table currently prices; a stale or held rate is left out of
+     it (lib/exchange/rate-guard.ts), and the picker hides that currency. */
+  const [pricedCodes, setPricedCodes] = useState<Set<string> | null>(null);
 
-  const visibleCurrencies = showDefaultCurrencyOption
+  const visibleCurrencies = (showDefaultCurrencyOption
     ? currencies
-    : currencies.filter((c) => c.code !== DEFAULT_CURRENCY_CODE);
+    : currencies.filter((c) => c.code !== DEFAULT_CURRENCY_CODE)
+  ).filter((c) => !pricedCodes || c.code === DEFAULT_CURRENCY_CODE || c.code === "USD" || pricedCodes.has(c.code));
 
   const applyCookieToUi = useCallback(
     (saved: string | undefined) => {
@@ -111,8 +115,9 @@ function CurrencySelectorInner({
     try {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) {
-      const { timestamp } = JSON.parse(cached);
+      const { timestamp, rates } = JSON.parse(cached);
       if (Date.now() - timestamp < CACHE_DURATION) {
+        if (rates && typeof rates === "object") setPricedCodes(new Set(Object.keys(rates)));
         return;
       }
     }
@@ -123,6 +128,7 @@ function CurrencySelectorInner({
         if (data.result === "success" && (data.conversion_rates || data.rates)) {
           const rates = (data.conversion_rates || data.rates) as Record<string, number>;
           const updated = data.time_last_update_utc || data.updatedAt || new Date().toISOString();
+          setPricedCodes(new Set(Object.keys(rates)));
           localStorage.setItem(
             CACHE_KEY,
             JSON.stringify({
@@ -162,7 +168,7 @@ function CurrencySelectorInner({
       >
         <span className="font-bold">{current?.symbol}</span>
         <span>
-          {current?.code === DEFAULT_CURRENCY_CODE ? "Default" : selectedCurrency}
+          {current?.code === DEFAULT_CURRENCY_CODE ? "Default" : current?.code ?? selectedCurrency}
         </span>
         <ChevronDown
           className={`w-3 h-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}

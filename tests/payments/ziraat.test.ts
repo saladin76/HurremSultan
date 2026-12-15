@@ -96,10 +96,13 @@ test("3-D Secure failure or a decline is never an approval", () => {
   assert.equal(ziraatResult(bankResponse({ ProcReturnCode: "05", Response: "Declined" })).approved, false);
 });
 
-test("charge currency: the donor's when the account takes it, otherwise TRY", () => {
+test("charge currency: lira stays lira, euro stays euro, the rest in dollars, each only if the account takes it (checklist 38)", () => {
   assert.equal(ziraatChargeCurrency("usd", ["TRY", "USD"]), "USD");
-  assert.equal(ziraatChargeCurrency("SAR", ["TRY", "USD"]), "TRY");
+  assert.equal(ziraatChargeCurrency("SAR", ["TRY", "USD"]), "USD");
+  assert.equal(ziraatChargeCurrency("EUR", ["TRY", "USD", "EUR"]), "EUR");
   assert.equal(ziraatChargeCurrency("EUR", ["TRY"]), "TRY");
+  assert.equal(ziraatChargeCurrency("SAR", ["TRY"]), "TRY");
+  assert.equal(ziraatChargeCurrency("USD", ["TRY", "USD"], true), "TRY", "a Turkish card is charged in lira");
 });
 
 test("config is null until every value needed to charge is set", () => {

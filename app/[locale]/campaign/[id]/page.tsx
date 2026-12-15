@@ -12,7 +12,7 @@ interface Props {
  * Legacy campaign URL.
  *
  * Public projects now have one canonical route only:
- *   /{locale}/bagislar/{localizedSlug}
+ *   /{locale}/{localizedSlug}
  *
  * Keeping a second renderer under /campaign created duplicate indexable pages,
  * split SEO authority, and allowed disabled projects to remain reachable through

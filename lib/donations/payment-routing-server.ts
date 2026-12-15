@@ -12,13 +12,12 @@ export async function resolveNewCardPaymentRoute(headers: Pick<Headers, "get">, 
  const saudiSetting = settings?.payforSaudiRoutingEnabled === true;
  const prefs = await import("./donor-gateway-override").then((m) => m.routingPreferences({ userId: input.userId ?? null, phone: input.phone, saudiSettingEnabled: saudiSetting })).catch(() => null);
  const saudiEnabled = saudiSetting && !prefs?.saudiMigrated;
- const legacySaudi = saudiEnabled && settings?.payforEnabled !== false;
  let phone = input.phone, ipCountry: string | null = null;
- if (legacySaudi || (prefs?.countryRules.length ?? 0) > 0) {
-  if ((!phone || typeof phone !== "string" || !phone.trim()) && input.userId) phone = (await prisma.user.findUnique({ where: { id: input.userId }, select: { phone: true } }))?.phone;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  if (legacySaudi || prefs?.needsIp) try { ipCountry = await Promise.race([paymentRoutingCountry(headers).catch(() => null), new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 1200); })]); }
-  finally { if (timer) clearTimeout(timer); }
- }
+ if ((!phone || typeof phone !== "string" || !phone.trim()) && input.userId) phone = (await prisma.user.findUnique({ where: { id: input.userId }, select: { phone: true } }))?.phone;
+ /* Always recorded: besides the routing rules, the country picks the charge
+    currency of a card that looks Turkish (lib/donations/charge-currency.ts). */
+ let timer: ReturnType<typeof setTimeout> | undefined;
+ try { ipCountry = await Promise.race([paymentRoutingCountry(headers).catch(() => null), new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 1200); })]); }
+ finally { if (timer) clearTimeout(timer); }
  return decideNewCardRoute({ mainGateway: parseMainGateway(settings?.mainGateway), payforEnabled: settings?.payforEnabled !== false, ziraatReady: isZiraatConfigured(), saudiEnabled, currency: input.currency, phone, ipCountry, donorOverride: prefs?.donorOverride ?? null, countryRules: prefs?.countryRules ?? null });
 }

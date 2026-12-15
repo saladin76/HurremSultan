@@ -26,7 +26,8 @@ export async function GET(
       kind === "campaigns"
         ? prisma.category.findMany({ select: { id: true, name: true } })
         : [],
-      ["categories", "blog", "super-categories", "urgent-banners", "videos"].includes(
+      // A project lists the others too: its "other projects" picker (checklist 90).
+      ["campaigns", "categories", "blog", "super-categories", "urgent-banners", "videos"].includes(
         kind,
       )
         ? prisma.campaign.findMany({

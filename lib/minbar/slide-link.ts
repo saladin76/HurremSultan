@@ -11,7 +11,7 @@ import { redirectLiveSitePath } from "./live-site-redirects";
  *   - a full URL, a `#anchor`, `mailto:` or `tel:` is kept as written;
  *   - a page of this site (`/bagislar`, `/ar/qurbani`) gets the visitor's locale;
  *   - a URL of the old live site (`/zakat`, `/kurban`) goes where that URL now redirects;
- *   - any other single word is a project slug (`/yemen-relief` → the project page).
+ *   - any other single word is a project slug (`/yemen-relief` → `/<locale>/yemen-relief`).
  */
 export function localizeSlideLink(link: string | null | undefined, locale: string): string {
   const raw = (link ?? "").trim();
@@ -28,10 +28,10 @@ export function localizeSlideLink(link: string | null | undefined, locale: strin
   const segments = pathPart.split("/").filter(Boolean);
   if ((SUPPORTED_LOCALES as readonly string[]).includes(segments[0] ?? "")) segments.shift();
   const path = `/${[locale, ...segments].join("/")}`;
-  if (routeForPathname(path)) return path + query + hash;
-
+  /* The old site's URLs first: a single word is otherwise read as a project slug. */
   const live = redirectLiveSitePath(path);
   if (live) return live.path + query + (hash || (live.hash ? `#${live.hash}` : ""));
+  if (routeForPathname(path)) return path + query + hash;
   if (segments.length === 1) return miaPath("projectDetail", locale, segments[0]) + query + hash;
   return path + query + hash;
 }

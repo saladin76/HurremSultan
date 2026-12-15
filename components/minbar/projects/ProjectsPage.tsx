@@ -11,6 +11,7 @@ import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
 import CategoryIcon from "./CategoryIcons";
 import ProjectsHero, { type ProjectSlide } from "./ProjectsHero";
 import { orderProjectsInCategory } from "@/lib/content-editor/project-order";
+import { PROJECT_SORTS, parseProjectSort, searchProjects, sortProjects, type ProjectSort } from "@/lib/minbar/project-list";
 
 /**
  * Projects catalogue  ported from `Minbar/المشاريع.dc.html`.
@@ -44,9 +45,13 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
   const tPageTitle = useTranslations("navigation");
   const tSystem = useTranslations("system");
   const tNavigation = useTranslations("projects.catalogueNavigation");
+  const tList = useTranslations("projects.list");
 
   const [category, setCategory] = useState("all");
   const [limit, setLimit] = useState(PAGE_SIZE);
+  /* Search and order over the projects on the page (lib/minbar/project-list). */
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<ProjectSort>("recommended");
 
   const categories: ProjectFilterOption[] = useMemo(() => [{ key: "all", id: "all", kind: "category", slug: "all", order: -1, name: tSystem("allFilter"), icon: "layout-grid", projectIds: projects.map(project => project.id) }, ...publicProjectFilters(filters, Object.fromEntries(["gaza", "jerusalem", "zakat", "waqf", "restoration", "recurring"].map(key => [key, tNavigation(key)])))], [filters, projects, tSystem, tNavigation]);
   useEffect(() => {
@@ -67,9 +72,10 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
     const matching = projects.filter(project => ids.has(project.id));
     return filter?.kind === "category" ? orderProjectsInCategory(matching, filter.id) : matching;
   }, [projects, category, filters]);
+  const listed = useMemo(() => sortProjects(searchProjects(filtered, query), sort), [filtered, query, sort]);
 
-  const visible = filtered.slice(0, limit);
-  const remaining = Math.max(0, filtered.length - limit);
+  const visible = listed.slice(0, limit);
+  const remaining = Math.max(0, listed.length - limit);
   const hasMore = remaining > 0;
 
   /* The next page arrives when the sentinel is a viewport away, before the
@@ -86,7 +92,7 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [hasMore, category]);
+  }, [hasMore, category, query, sort]);
 
   return (
     <div className="mia-projects-page" style={{ position: "relative" }}>
@@ -172,6 +178,29 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
             })}
             </div>
           </div>
+          <div className="proj-list-tools" style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", alignItems: "center" }}>
+            <label style={{ position: "relative", flex: "1 1 260px", maxWidth: 420 }}>
+              <span style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 }}>{tList("search")}</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }}
+                placeholder={tList("searchPlaceholder")}
+                style={{ width: "100%", height: 44, padding: "0 16px", borderRadius: 999, border: "1px solid var(--border)", background: "#fff", color: "var(--deep)", fontFamily: "inherit", fontSize: 14.5, fontWeight: 700 }}
+              />
+            </label>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, fontWeight: 800, color: "var(--muted)" }}>
+              {tList("sort")}
+              <select
+                value={sort}
+                onChange={(event) => { setSort(parseProjectSort(event.target.value)); setLimit(PAGE_SIZE); }}
+                style={{ height: 44, padding: "0 12px", borderRadius: 999, border: "1px solid var(--border)", background: "#fff", color: "var(--deep)", fontFamily: "inherit", fontSize: 14, fontWeight: 800 }}
+              >
+                {PROJECT_SORTS.map((key) => <option key={key} value={key}>{tList(`sorts.${key}`)}</option>)}
+              </select>
+            </label>
+            {query.trim() ? <span role="status" style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{tList("results", { count: listed.length })}</span> : null}
+          </div>
         </div>
       </section>
 
@@ -187,7 +216,7 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
             /* The approved empty state, and the right one of the three: a
                reader who filtered their way here needs the filters cleared,
                not a link somewhere else. */
-            <NoResults onReset={() => setCategory("all")} />
+            <NoResults onReset={() => { setCategory("all"); setQuery(""); setLimit(PAGE_SIZE); }} />
           )}
 
           {remaining > 0 ? (

@@ -8,6 +8,9 @@ import { localeDirection, LOCALES, type SupportedLocale } from "@/lib/locales";
 import type { MinbarArticleDetail } from "@/lib/minbar/posts";
 import { contentToBlocks } from "@/lib/blog/rich-text";
 import ArticleCta from "./ArticleCta";
+import ProjectDonateCard from "@/components/minbar/ProjectDonateCard";
+import type { MinbarProject } from "@/lib/minbar/projects";
+import { projectShortcode } from "@/lib/blog/project-embeds";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
 
 /**
@@ -28,9 +31,11 @@ export interface ArticleDetailProps {
   article: MinbarArticleDetail;
   /** Which of the eleven closing calls this article's category selects. */
   ctaKey: string;
+  /** Projects the text embeds with `[project slug]` (checklist 91), by lower-case slug. */
+  embeds?: Record<string, MinbarProject>;
 }
 
-export default function ArticleDetail({ article, ctaKey }: ArticleDetailProps) {
+export default function ArticleDetail({ article, ctaKey, embeds = {} }: ArticleDetailProps) {
   const locale = useLocale();
   const dir = localeDirection(locale);
   const t = useTranslations("blog");
@@ -221,6 +226,17 @@ export default function ArticleDetail({ article, ctaKey }: ArticleDetailProps) {
             }}
           >
             {body.map((block, index) => {
+              /* A paragraph that is only `[project slug]` is that project's donation box;
+                 an unknown or unpublished project shows nothing, never the raw code. */
+              const embedSlug = block.kind === "p" ? projectShortcode(block.text) : null;
+              if (embedSlug) {
+                const project = embeds[embedSlug];
+                return project ? (
+                  <div key={index} className="article-project-embed" style={{ width: "100%", maxWidth: 440, margin: "6px auto" }}>
+                    <ProjectDonateCard project={project} />
+                  </div>
+                ) : null;
+              }
               if (block.kind === "h2") {
                 return (
                   <h2

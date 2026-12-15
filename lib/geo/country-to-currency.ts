@@ -18,20 +18,15 @@ const EUROZONE = new Set<string>([
 const DIRECT_MAP: Record<string, string> = {
   GB: "GBP", // United Kingdom
   IM: "GBP", JE: "GBP", GG: "GBP", // Crown dependencies
-  CA: "CAD",
-  AU: "AUD",
-  NZ: "AUD", // No NZD support  closest match
   TR: "TRY",
   SA: "SAR",
   AE: "AED",
   KW: "KWD",
   QA: "QAR",
-  BH: "BHD",
   OM: "OMR",
   JO: "JOD",
-  // Egypt and Morocco → USD by policy (EGP and MAD intentionally removed from supported set).
-  EG: "USD",
-  MA: "USD",
+  EG: "EGP",
+  MA: "MAD",
   US: "USD",
 };
 

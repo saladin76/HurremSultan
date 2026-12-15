@@ -7,6 +7,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import { bankRequestsAuthentication } from "../../lib/donations/authentication-recovery";
 import * as mixed from "../../lib/donations/mixed-cart";
+import * as chargeCurrency from "../../lib/donations/charge-currency";
 import { albarakaCheckoutMode, isMixedRecurringCheckout } from "../../lib/donations/albaraka-checkout-mode";
 import { albaraka3DLinkageError } from "../../lib/donations/albaraka-3d-verification";
 import * as schedule from "../../lib/donations/recurring-schedule";
@@ -82,6 +83,7 @@ function fixture(mainGateway = "ALBARAKA") {
   prisma.$transaction = async (operation: unknown) => typeof operation === "function" ? operation(prisma) : Promise.all(operation as Promise<unknown>[]);
   const dependencies: Row = {
     "@/lib/donations/mixed-cart": mixed, "./mixed-cart": mixed,
+    "@/lib/donations/checkout-consents": { parseCheckoutConsents: () => null }, "@/lib/donations/charge-currency": chargeCurrency,
     "./mongo-null": load("lib/donations/mongo-null.ts", {}),
     "@/lib/donations/payment-routing-server": { resolveNewCardPaymentRoute: async () => null },
     "@/lib/donations/payment-routing": { frozenPaymentRoute },

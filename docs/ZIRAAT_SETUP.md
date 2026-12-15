@@ -19,7 +19,7 @@ Ask the foundation which bank its merchant account is with. If it is Ziraat Kat�
    | `ZIRAAT_CLIENT_ID` | yes | Merchant (client) ID |
    | `ZIRAAT_STORE_KEY` | yes | 3D store key |
    | `ZIRAAT_3D_URL` | yes | `https://…/fim/est3Dgate` (test: `https://entegrasyon.asseco-see.com.tr/fim/est3Dgate`) |
-   | `ZIRAAT_CURRENCIES` | no | Currencies the account takes, e.g. `TRY,USD,EUR`. Default `TRY`. Other currencies are converted and charged in TRY |
+   | `ZIRAAT_CURRENCIES` | no | Currencies the account takes, e.g. `TRY,USD,EUR`. Default `TRY`. Lira is charged in lira, euro in euro, every other currency in dollars, each only when listed here; otherwise in lira. A card that looks Turkish (visitor in Turkey, or a +90 phone) is always charged in lira (checklist 37, 38) |
    | `ZIRAAT_CURRENCY_REFUSAL_CODES` | no | The bank's code(s) for "currency not accepted" (checklist 43). With them, the failure page offers "continue in TRY" |
    | `ZIRAAT_API_USER`, `ZIRAAT_API_PASSWORD`, `ZIRAAT_API_URL` | no | For status and refund calls later. Charging does not need them |
 
@@ -37,7 +37,7 @@ If the env values are later removed, the site falls back to Albaraka by itself.
 Use the test URL and the test card the bank gives with the test merchant account. Run the following on a preview deploy, never against the live merchant:
 1. Donate in TRY and complete 3-D Secure. The donation must show as paid, with provider `ZIRAAT`, and the receipt shows the TRY amount.
 2. Fail 3-D Secure (wrong SMS code). The donor lands on the failure page and the donation is `FAILED`.
-3. Donate in a currency that is not in `ZIRAAT_CURRENCIES`. Before payment, the checkout shows the TRY amount that will be charged.
+3. Donate in a currency that is charged in another one (for example SAR, charged in USD or TRY). Before payment, the checkout shows "Your card will be charged …" with the converted amount.
 
 **If step 1 ends on the failure page,** look for `callback not authenticated` in the logs. It means the bank's `HASH` did not verify: its version signs a different set of fields. Send the bank's callback field list (from the log line `[Ziraat CALLBACK] Bank response`) and adjust `verifyZiraatResponse` in `lib/ziraat.ts`. Field names live only in `ziraatFormFields`, `lib/ziraat-card.ts` and `ziraatResult`.
 

@@ -102,7 +102,7 @@ async function run(file: string, world: World): Promise<{ ms: number; out: strin
   return { ms, out: JSON.stringify({ meta, body }), unhandled };
 }
 
-const PAGE = "app/[locale]/bagislar/[slug]/page.tsx";
+const PAGE = "app/[locale]/[slug]/page.tsx";
 const project: Project = { id: "p1", slug: "gaza-bread", title: "Bread", text: "t", image: "i", imageAlt: "a" };
 const programme: Programme = { slug: "gaza-bread", title: "Prog", localizations: [], availableLocales: ["ar"] };
 

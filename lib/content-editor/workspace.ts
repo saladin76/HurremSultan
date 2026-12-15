@@ -110,11 +110,18 @@ export const SETTING_FIELDS: Record<ContentKind, SettingField[]> = {
     field("recommendedFrequency", "وتيرة التبرع المقترحة", "donation", "select", [["", "الافتراضي"], ["none", "بدون توصية"], ["once", "مرة واحدة"], ["monthly", "شهري"], ["friday", "كل جمعة"], ["daily", "يومي"]]),
     field("categoryIds", "التصنيفات", "content", "ids"),
     field("isActive", "المشروع نشط ويستقبل التبرعات", "content", "boolean"),
+    /* "Other projects" at the end of the project page (checklist 90). */
+    field("relatedMode", "مشاريع أخرى في آخر صفحة المشروع", "content", "select", [["auto", "تلقائيًا"], ["pick", "مشاريع أختارها (حتى أربعة)"], ["none", "بدون مشاريع أخرى"]]),
+    field("relatedCampaignIds", "المشاريع المختارة لآخر الصفحة (حتى أربعة)", "content", "ids"),
     field("goalType", "نوع الهدف", "donation", "select", [
       ["OPEN", "هدف مفتوح"],
       ["FIXED", "هدف ثابت"],
     ]),
     field("targetAmount", "الهدف بالدولار", "donation", "number"),
+    /* Seasonal campaigns count down to their end (checklist 92). */
+    field("endsAt", "نهاية الحملة الموسمية · إسطنبول (يظهر عدّ تنازلي)", "donation", "date"),
+    /* "N people gave": the live count of distinct donors plus the old site's (checklist 84, 152). */
+    field("baselineDonorCount", "عدد المتبرعين في الموقع السابق", "donation", "number"),
     field("fundraisingMode", "طريقة التبرع", "donation", "select", [
       ["AMOUNT", "تبرع بمبلغ"],
       ["SHARES", "التبرع بالأسهم"],
@@ -204,6 +211,7 @@ export function settingsFor(
               [
                 "categoryIds",
                 "campaignIds",
+                "relatedCampaignIds",
                 "heroVideoLocales",
                 "locales",
                 "placements",

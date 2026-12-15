@@ -51,7 +51,7 @@ test("saved ad templates split into website URL and parameters while preserving 
 
 test("actual builder generates canonical project paths and keeps automatic templates out of registry IDs", () => {
   const model = builderModel();
-  assert.equal(model.buildPath("campaign", { resourceId: "gaza-bread", profileTab: "account", donationId: "" }), "/bagislar/gaza-bread");
+  assert.equal(model.buildPath("campaign", { resourceId: "gaza-bread", profileTab: "account", donationId: "" }), "/gaza-bread");
   assert.equal(model.buildPath("campaigns", { resourceId: "", profileTab: "account", donationId: "" }), "/bagislar");
   const params = model.makeMarketingParams({ ...model.initialMarketingForm, autoPlatformData: true }, "tr");
   assert.equal(params.campaign_id, "{{campaign.id}}");
@@ -67,7 +67,7 @@ test("actual builder generates canonical project paths and keeps automatic templ
 test("link builder supports large sections and all primary public page routes", () => {
   const { buildPath } = builderModel();
   const opts = { resourceId: "palestine-campaign", profileTab: "account", donationId: "" };
-  assert.equal(buildPath("super_category", opts), "/bagislar/palestine-campaign");
+  assert.equal(buildPath("super_category", opts), "/palestine-campaign");
   assert.equal(buildPath("category", opts), "/category/palestine-campaign");
   assert.equal(buildPath("campaigns_legacy", opts), "/campaigns");
   for (const [kind, route] of [

@@ -109,6 +109,9 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
   const tRemind = useTranslations("reminders");
   /* A free Friday / monthly reminder, never a charge (BASE_PLAN decision 9). */
   const [reminder, setReminder] = useState<ReminderCadence | null>(null);
+  /* Two separate boxes, never ticked for the donor (checklist 96). */
+  const [newsletterConsent, setNewsletterConsent] = useState(false);
+  const [whatsappConsent, setWhatsappConsent] = useState(false);
   useEffect(() => { if (!PUBLIC_RECURRING) setReminder(readReminderChoice()); }, []);
   const chooseReminder = (value: ReminderCadence | null) => { setReminder(value); writeReminderChoice(value); };
   const { items, hydrated, replace } = useMinbarCart();
@@ -121,6 +124,8 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
   const [lastName, setLastName] = useState(donor?.lastName ?? "");
   const [email, setEmail] = useState(donor?.email ?? "");
   const [phone, setPhone] = useState(donor?.phone ?? "");
+  /* The phone field starts with a dialling code; only a full number can take WhatsApp news. */
+  const hasPhone = phone.replace(/\D/g, "").length >= 8;
 
   const [cardNumber, setCardNumber] = useState("");
   const [cardExpiry, setCardExpiry] = useState("");
@@ -418,6 +423,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
         teamSupportLocal: teamSupportCharged > 0 ? teamSupportLocal : undefined,
         teamSupportRecurring: teamRecurring,
         referralCode: readReferralCode(),
+        consents: { newsletter: newsletterConsent, whatsapp: whatsappConsent && hasPhone },
         /* Sent for a signed-in donor too: the server uses it to fill the gaps
            in their own profile (an imported account often lacks a phone). */
         guest: { firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim(), phone: phone.trim() },
@@ -838,6 +844,19 @@ export default function CheckoutPage({ projects, projectAliases, categories, don
                 <p style={{ margin: "8px 0 0", fontSize: 12.5, lineHeight: 1.7, color: "var(--muted)" }}>{tRemind("noCharge")} {reminder ? tRemind("afterPayment") : null}</p>
               </details>
             ) : null}
+
+            <fieldset className="pay-consents" style={{ border: 0, margin: 0, padding: 0, display: "grid", gap: 6 }}>
+              <legend className="sr-only">{t("consents.title")}</legend>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13.5, lineHeight: 1.6, cursor: "pointer" }}>
+                <input type="checkbox" checked={newsletterConsent} onChange={(e) => setNewsletterConsent(e.target.checked)} style={{ marginTop: 4, accentColor: "var(--red)" }} />
+                <span>{t("consents.newsletter")}</span>
+              </label>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13.5, lineHeight: 1.6, cursor: hasPhone ? "pointer" : "default", opacity: hasPhone ? 1 : 0.6 }}>
+                <input type="checkbox" checked={whatsappConsent && hasPhone} disabled={!hasPhone} onChange={(e) => setWhatsappConsent(e.target.checked)} style={{ marginTop: 4, accentColor: "var(--red)" }} />
+                <span>{t("consents.whatsapp")}{hasPhone ? null : <span style={{ display: "block", fontSize: 12, color: "var(--muted)" }}>{t("consents.whatsappNeedsPhone")}</span>}</span>
+              </label>
+              <p style={{ margin: 0, fontSize: 12, lineHeight: 1.6, color: "var(--muted)" }}>{t("consents.note")}</p>
+            </fieldset>
 
             <button
               type="submit"

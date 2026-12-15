@@ -14,7 +14,9 @@ const SERVED_AS_IS = new Set(["/ar/about-us", "/en/about-us", "/ar/blog", "/en/b
 
 test("every URL of the live site lands on a page here", () => {
   assert.equal(LIVE_URLS.length, 303);
-  const missing = LIVE_URLS.filter((url) => !SERVED_AS_IS.has(url) && !redirectLiveSitePath(url));
+  /* A project that kept its old slug is served at that URL now that projects live at the root. */
+  const projectRoots = new Set(DESIGN_PROJECTS.flatMap((p) => ["ar", "en", "tr"].map((locale) => miaPath("projectDetail", locale, p.slug))));
+  const missing = LIVE_URLS.filter((url) => !SERVED_AS_IS.has(url) && !projectRoots.has(url) && !redirectLiveSitePath(url));
   assert.deepEqual(missing, []);
 });
 
@@ -44,7 +46,7 @@ test("a redirect lands in one hop and keeps the visitor's language", () => {
     assert.equal(redirectLegacyPath(to.path), null, `${url} → ${to.path} hits a legacy redirect`);
   }
   assert.deepEqual(redirectLiveSitePath("/fr/kurban"), { path: `/fr/${SLUGS.qurbani}`, hash: "" });
-  assert.deepEqual(redirectLiveSitePath("/ar/yemen-donate/"), { path: `/ar/${SLUGS.projectDetail}/yemen-relief`, hash: "" });
+  assert.deepEqual(redirectLiveSitePath("/ar/yemen-donate/"), { path: miaPath("projectDetail", "ar", "yemen-relief"), hash: "" });
   assert.deepEqual(redirectLiveSitePath("/tr/bagis-filistin"), { path: `/tr/${SLUGS.projects}`, hash: "palestine" });
   assert.deepEqual(redirectLiveSitePath("/ar/blog/HasekiHurremSultanEndowment"), { path: `/ar/${SLUGS.blog}`, hash: "" });
   assert.deepEqual(redirectLiveSitePath("/tr/haberler/eski-bir-haber"), { path: `/tr/${SLUGS.news}`, hash: "" });
@@ -61,7 +63,7 @@ test("no redirect hides a page of this site", () => {
 
 test("hero slide links written the short way land on a page", async () => {
   const { localizeSlideLink } = await import("../../lib/minbar/slide-link");
-  assert.equal(localizeSlideLink("/yemen-relief", "en"), `/en/${SLUGS.projectDetail}/yemen-relief`);
+  assert.equal(localizeSlideLink("/yemen-relief", "en"), "/en/yemen-relief");
   assert.equal(localizeSlideLink("/zakat", "ar"), `/ar/${SLUGS.zakatCalculator}`);
   assert.equal(localizeSlideLink("/ar/qurbani", "tr"), `/tr/${SLUGS.qurbani}`);
   assert.equal(localizeSlideLink(`/${SLUGS.projects}#relief`, "fr"), `/fr/${SLUGS.projects}#relief`);

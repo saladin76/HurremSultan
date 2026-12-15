@@ -34,7 +34,7 @@ test("auth recovery rejects external destinations and auth loops while retaining
  for (const input of [undefined, "undefined", "javascript:alert(1)", "//evil.test/checkout", "https://evil.test", "/ar/auth/error", "/api/auth/signin", "/%61uth/error", "/\\evil.test", "/%5cevil.test"]) assert.equal(safeAuthCallback(input, "en"), "/en/checkout");
  assert.equal(safeAuthCallback(`https://${SITE_HOSTNAME}/tr/checkout?currency=TRY`, "ar"), "/tr/checkout?currency=TRY");
  assert.equal(safeAuthCallback("/dashboard", "en"), "/dashboard");
- for (const locale of SUPPORTED_LOCALES) { const messages = JSON.parse(readFileSync(`i18n/messages/${locale}.json`, "utf8")); for (const key of ["authErrorTitle", "authAccessDenied", "authAccountConflict", "authUnavailable", "authUnknown", "donateAsGuest", "signInWithGoogle"]) assert.ok(messages.SignInDialog[key]?.trim(), `${locale}:${key}`); for (const key of ["bankChargeEstimate", "bankChargeCurrency", "paymentRoutingChanged"]) assert.ok(messages.DonationDialog[key]?.trim(), `${locale}:${key}`); }
+ for (const locale of SUPPORTED_LOCALES) { const messages = JSON.parse(readFileSync(`i18n/messages/${locale}.json`, "utf8")); for (const key of ["authErrorTitle", "authAccessDenied", "authAccountConflict", "authUnavailable", "authUnknown", "donateAsGuest", "signInWithGoogle"]) assert.ok(messages.SignInDialog[key]?.trim(), `${locale}:${key}`); for (const key of ["chargeLine", "chargeNote", "paymentRoutingChanged"]) assert.ok(messages.DonationDialog[key]?.trim(), `${locale}:${key}`); }
 });
 test("trial reporting is restricted to new matching snapshots and requires settled payment evidence", () => {
  const pipeline = saudiPayforReportPipeline(base.now); const raw = JSON.stringify(pipeline);

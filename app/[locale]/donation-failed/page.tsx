@@ -400,26 +400,15 @@ export default function DonationFailedPage() {
               </ul>
             </div>
 
-            {/* Raw provider message  hidden by default to avoid scaring donors */}
-            {donation?.providerErrorMessage && (
-              <details className="mt-5 sm:mt-6 ps-0 sm:ps-16 group">
-                <summary className="text-xs font-medium text-gray-500 hover:text-gray-700 cursor-pointer select-none inline-flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  {t("rawMessageToggle")}
-                </summary>
-                <div className="mt-2 p-3 rounded-lg bg-gray-100 border border-gray-200">
-                  <p className="text-xs text-gray-700 font-mono leading-relaxed break-words">
-                    {donation.providerErrorMessage}
-                  </p>
-                  {donation.providerProcReturnCode && (
-                    <p className="mt-1.5 text-[11px] text-gray-500">
-                      {t("rawCodeLabel")}:{" "}
-                      <span className="font-mono">{donation.providerProcReturnCode}</span>
-                    </p>
-                  )}
-                </div>
-              </details>
-            )}
+            {/* A reference to quote to the team, never the bank's raw message or
+                code (checklist 98). The full id: the dashboard's donation search finds it. */}
+            {donation ? (
+              <p className="mt-5 sm:mt-6 ps-0 sm:ps-16 text-sm text-gray-600">
+                {t("reference")}{" "}
+                <b dir="ltr" className="font-mono text-gray-900 select-all break-all">{donation.id}</b>
+                <span className="block text-xs text-gray-500 mt-0.5">{t("referenceHint")}</span>
+              </p>
+            ) : null}
           </Card>
         )}
 

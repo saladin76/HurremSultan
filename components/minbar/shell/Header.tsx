@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { LOCALES, SUPPORTED_LOCALES, localeDirection } from "@/lib/locales";
 import { SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
 import { CURRENCY_COOKIE_UPDATED_EVENT } from "@/components/CurrencyFromUrlSync";
+import { useOptionalCurrency } from "@/context/CurrencyContext";
 import LocaleSuggestionBar from "./LocaleSuggestionBar";
 import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
 import { useMinbarCartCount } from "@/hooks/useMinbarCart";
@@ -29,7 +30,7 @@ import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
  * round icon buttons and the green donate pill.
  *
  * Carries the main navigation, the language picker (8 languages; ar is
- * RTL), the currency picker (14 currencies), the cart icon and the account icon.
+ * RTL), the currency picker (12 currencies), the cart icon and the account icon.
  *
  * Notes carried over from the handoff:
  *  - Every icon is drawn SVG matched to its function  no icon font, no emoji.
@@ -157,7 +158,13 @@ export default function Header({
   const hasSupers = superCategories.length > 0;
   /* The "all pages" menu lists categories and programmes when there are any. */
   const hasCats = categories.length > 0 || hasSupers;
-  const [currency, setCurrency] = useState("USD");
+  const [savedCurrency, setCurrency] = useState("USD");
+  /* A currency the rate table leaves out (stale or held for review,
+     lib/exchange/rate-guard.ts) is not offered, and prices show in USD. */
+  const rates = useOptionalCurrency()?.exchangeRates ?? null;
+  const priced = (code: string) => !rates || code === "USD" || Boolean(rates[code]);
+  const currency = priced(savedCurrency) ? savedCurrency : "USD";
+  const currencyOptions = SUPPORTED_CURRENCY_OPTIONS.filter((c) => priced(c.code));
   const basket = useMinbarCartCount();
   /* Something just went into the basket (`CART_BUMP_EVENT`): the icon jumps
      and a "+1" rises. Toggled off and on again so a quick second add replays. */
@@ -371,7 +378,7 @@ export default function Header({
                       {tNav("currency")}
                     </span>
                     <div style={popListStyle}>
-                      {SUPPORTED_CURRENCY_OPTIONS.map((c) => {
+                      {currencyOptions.map((c) => {
                         const on = c.code === currency;
                         return (
                           <button

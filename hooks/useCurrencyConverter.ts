@@ -86,7 +86,15 @@ const useCurrencyConverter = () => {
 
   // Match the server's first render; a cookie-only first client render can
   // replace USD markup with TRY before hydration and force a React recovery.
-  const getSelectedCurrency = () => hydrated ? readSelectedCurrency() : "DEFAULT";
+  const getSelectedCurrency = () => {
+    if (!hydrated) return "DEFAULT";
+    const selected = readSelectedCurrency();
+    /* The public rate table leaves out a currency whose rate is stale or held
+       for review (lib/exchange/rate-guard.ts). Its prices, and the order, are
+       then in USD rather than a USD figure printed with that currency's sign. */
+    if (exchangeRates && selected !== "DEFAULT" && selected !== "USD" && !exchangeRates[selected] && !onDashboard(window.location.pathname)) return "USD";
+    return selected;
+  };
 
   const convertToCurrency = (value: number) => {
     const currency = getSelectedCurrency();

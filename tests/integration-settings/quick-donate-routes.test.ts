@@ -24,7 +24,9 @@ test("pathnames resolve to their page, including locale slugs and list/detail pa
 test("paths outside the page map resolve to null", () => {
   assert.equal(routeForPathname("/dashboard/monthly"), null);
   assert.equal(routeForPathname("/api/donations/x"), null);
-  assert.equal(routeForPathname("/en/no-such-page"), null);
+  assert.equal(routeForPathname("/en/no-such/page"), null);
+  // One segment that is no page is a project at the site root.
+  assert.equal(routeForPathname("/en/no-such-page"), "projectDetail");
   assert.equal(routeForPathname(""), null);
 });
 

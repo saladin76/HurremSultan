@@ -744,6 +744,17 @@ model Campaign {
   faqContent     String?
   previousSlugs String[] @default([])
   slugChanges Json?
+
+  /// The end of a seasonal campaign. The project page counts down to it and stops
+  /// showing the countdown once it has passed (checklist 92). Null: no end date.
+  endsAt DateTime?
+  /// Donors the project had on the old site, added to the live count of distinct
+  /// donors in "N people gave to this project" (checklist 84, 152).
+  baselineDonorCount Int?
+  /// "Other projects" at the end of the project page (checklist 90):
+  /// null/"auto" = picked automatically, "pick" = relatedCampaignIds (up to 4), "none" = hidden.
+  relatedMode String?
+  relatedCampaignIds String[] @default([]) @db.ObjectId
   @@index([previousSlugs])
 
 }
@@ -1561,6 +1572,9 @@ model ExchangeRateSnapshot {
   key       String   @unique
   baseCode  String   @default("USD")
   rates     Json
+  /// Floating rates that jumped more than 10% and await an administrator's
+  /// review: { CODE: { proposed, previous, at } } (lib/exchange/rate-guard.ts).
+  held      Json?
   fetchedAt DateTime
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

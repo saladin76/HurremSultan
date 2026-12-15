@@ -86,8 +86,8 @@
     "severitySoft": "Kart sorunu",
     "severityHard": "Banka reddetti",
     "howToFixTitle": "Nasıl çözülür?",
-    "rawMessageToggle": "Bankadan gelen teknik ayrıntılar",
-    "rawCodeLabel": "Kod",
+    "reference": "Takip numarası:",
+    "referenceHint": "Bize ulaşırsanız bu numarayı belirtin; ne olduğunu anlatmanıza gerek kalmaz.",
     "retry": {
       "title": "Bu bağışı yeniden deneyin",
       "description": "Tek dokunuşla aynı bağışı güvenli ödeme sayfamız üzerinden yeniden başlatırsınız; bilgileri tekrar girmenize gerek yok.",
@@ -618,8 +618,8 @@
     "free": "Ücretsiz",
     "rememberCard": "Kartımı sonraki bağışlar için kaydet",
     "rememberCardFailed": "Kart kaydedilemedi. Kaydetme seçeneğini kaldırıp devam edebilirsiniz.",
-    "bankChargeEstimate": "Bağışınız {original}. Tahmini banka tahsilatı Türk lirası olarak {amount}; kesin kur ödeme başlatıldığında sabitlenir.",
-    "bankChargeCurrency": "Banka bu bağışı Türk lirası olarak tahsil eder. Dönüştürülen tutar ödeme onayından önce gösterilir.",
+    "chargeLine": "Kartınızdan {amount} çekilecek; bu, bugünkü kurla {original} tutarına eşittir.",
+    "chargeNote": "Bankanız küçük bir kur farkı ekleyebilir.",
     "paymentRoutingChanged": "Bu denemenin ödeme geçidi güncellendi. Yöntemi kontrol edin, güvenlik kodunu yeniden girin ve ödemeyi onaylayın."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "Devam etmek için bir ödeme seçeneği seçin.",
     "verificationSecureOptIn": "Banka doğrulaması kullan (3D Secure)",
     "verificationOptionalHelp": "Varsayılan yöntem doğrudan ödemedir. Banka doğrulaması için bu seçeneği işaretleyin.",
-    "autofilledFromAccount": "Bilgileriniz hesabınızdan dolduruldu"
+    "autofilledFromAccount": "Bilgileriniz hesabınızdan dolduruldu",
+    "consents": {
+      "title": "İzinler",
+      "newsletter": "Proje haberleri içeren bülteni bana gönderin.",
+      "whatsapp": "Proje haberlerini bana WhatsApp'tan gönderin.",
+      "whatsappNeedsPhone": "Bu seçeneği açmak için yukarıya telefon numaranızı girin.",
+      "note": "İkisi de isteğe bağlı ve birbirinden ayrıdır; istediğiniz zaman durdurabilirsiniz. Makbuzunuz her durumda gönderilir."
+    }
   },
   "certificates": {
     "certNoLabel": "Sertifika no",
@@ -2114,6 +2121,15 @@
     "statusArchived": "Arşivlendi",
     "pctOfGoal": "Hedefin %{pct}'i",
     "donorsCount": "{n} Bağışçı",
+    "donorsLine": "{n} kişi bu projeye bağış yaptı",
+    "countdown": {
+      "title": "Kampanyanın bitmesine kalan süre",
+      "until": "{date} tarihine kadar",
+      "days": "gün",
+      "hours": "saat",
+      "minutes": "dakika",
+      "aria": "Bitmesine {parts} kaldı"
+    },
     "ongoingDonations": "Sürekli Bağışlar",
     "factRegion": "Uygulama Bölgesi",
     "factType": "Bağış Türü",
@@ -2131,7 +2147,18 @@
     "execParagraph": "Proje, {region} bölgesindeki saha ekibimiz tarafından onaylı bir plan ve belgelenmiş saha takibiyle yürütülür.",
     "verifyParagraph": "Uygulama verileri kurum raporlarında yayınlanmadan önce incelenir; hiçbir sayı onaylanmadan açıklanmaz.",
     "donateForHome": "Bu Ev İçin Bağış Yap",
-    "raisedSoFar": "Şimdiye Kadar Toplanan"
+    "raisedSoFar": "Şimdiye Kadar Toplanan",
+    "list": {
+      "search": "Projelerde ara",
+      "searchPlaceholder": "Proje veya ülke adıyla arayın",
+      "sort": "Sırala",
+      "sorts": {
+        "recommended": "Önerilen",
+        "nearGoal": "Hedefe en yakın",
+        "endingSoon": "Yakında bitiyor"
+      },
+      "results": "{count, plural, =0 {Sonuç yok} other {# sonuç}}"
+    }
   },
   "quran": {
     "isra_1": {

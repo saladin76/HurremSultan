@@ -10,8 +10,8 @@
     "severitySoft": "Problem mit der Karte",
     "severityHard": "Von der Bank abgelehnt",
     "howToFixTitle": "So lösen Sie das Problem",
-    "rawMessageToggle": "Technische Details der Bank",
-    "rawCodeLabel": "Code",
+    "reference": "Referenznummer:",
+    "referenceHint": "Nennen Sie sie, wenn Sie uns kontaktieren; Sie müssen dann nicht erklären, was passiert ist.",
     "retry": {
       "title": "Diese Spende erneut versuchen",
       "description": "Ein Klick startet genau dieselbe Spende erneut über unsere sichere Zahlungsseite, ohne dass Sie Ihre Daten neu eingeben müssen.",
@@ -618,8 +618,8 @@
     "free": "Kostenlos",
     "rememberCard": "Meine Karte für weitere Spenden speichern",
     "rememberCardFailed": "Die Karte konnte nicht gespeichert werden. Deaktivieren Sie diese Option, um fortzufahren.",
-    "bankChargeEstimate": "Ihre Spende beträgt {original}. Die geschätzte Bankabbuchung beträgt {amount} in türkischen Lira; der endgültige Kurs wird beim Zahlungsbeginn festgelegt.",
-    "bankChargeCurrency": "Die Bank zieht diese Spende in türkischen Lira ein. Der umgerechnete Betrag wird vor der Bestätigung angezeigt.",
+    "chargeLine": "Ihre Karte wird mit {amount} belastet, das entspricht {original} zum heutigen Kurs.",
+    "chargeNote": "Ihre Bank kann eine kleine Wechselkursdifferenz berechnen.",
     "paymentRoutingChanged": "Das Zahlungsportal wurde aktualisiert. Prüfen Sie die Methode, geben Sie den Sicherheitscode erneut ein und bestätigen Sie."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "Wählen Sie eine Zahlungsoption, um fortzufahren.",
     "verificationSecureOptIn": "Ich möchte die Bankbestätigung (3D Secure) verwenden",
     "verificationOptionalHelp": "Direktzahlung ist die Standardeinstellung. Wählen Sie diese Option für eine Bestätigung durch Ihre Bank.",
-    "autofilledFromAccount": "Aus Ihrem Konto ausgefüllt"
+    "autofilledFromAccount": "Aus Ihrem Konto ausgefüllt",
+    "consents": {
+      "title": "Einwilligungen",
+      "newsletter": "Senden Sie mir den Newsletter mit Neuigkeiten aus den Projekten.",
+      "whatsapp": "Senden Sie mir Neuigkeiten aus den Projekten per WhatsApp.",
+      "whatsappNeedsPhone": "Geben Sie oben Ihre Telefonnummer ein, um diese Option zu aktivieren.",
+      "note": "Beides ist freiwillig und voneinander unabhängig, und Sie können es jederzeit beenden. Ihre Quittung erhalten Sie in jedem Fall."
+    }
   },
   "certificates": {
     "certNoLabel": "Zertifikat-Nr.",
@@ -2114,6 +2121,15 @@
     "statusArchived": "Archiviert",
     "pctOfGoal": "{pct} % des Ziels",
     "donorsCount": "{n} Spender",
+    "donorsLine": "{count, plural, one {{n} Person hat für dieses Projekt gespendet} other {{n} Personen haben für dieses Projekt gespendet}}",
+    "countdown": {
+      "title": "Diese Kampagne endet in",
+      "until": "Bis {date}",
+      "days": "{count, plural, one {Tag} other {Tage}}",
+      "hours": "{count, plural, one {Stunde} other {Stunden}}",
+      "minutes": "{count, plural, one {Minute} other {Minuten}}",
+      "aria": "Endet in {parts}"
+    },
     "ongoingDonations": "Laufende Spenden",
     "factRegion": "Einsatzgebiet",
     "factType": "Spendenart",
@@ -2131,7 +2147,18 @@
     "execParagraph": "Das Projekt wird von unserem Feldteam in {region} nach einem freigegebenen Plan mit dokumentierter Begleitung vor Ort umgesetzt.",
     "verifyParagraph": "Umsetzungsdaten werden vor der Veröffentlichung in unseren Berichten geprüft; keine Zahl wird vor ihrer Freigabe genannt.",
     "donateForHome": "Für dieses Haus Spenden",
-    "raisedSoFar": "Bisher Gesammelt"
+    "raisedSoFar": "Bisher Gesammelt",
+    "list": {
+      "search": "Projekte durchsuchen",
+      "searchPlaceholder": "Nach Projekt oder Land suchen",
+      "sort": "Sortieren",
+      "sorts": {
+        "recommended": "Empfohlen",
+        "nearGoal": "Am nächsten am Ziel",
+        "endingSoon": "Endet bald"
+      },
+      "results": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}}"
+    }
   },
   "quran": {
     "isra_1": {

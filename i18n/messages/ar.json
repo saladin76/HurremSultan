@@ -10,8 +10,8 @@
     "severitySoft": "مشكلة بسيطة في الدفع",
     "severityHard": "البنك رفض العملية",
     "howToFixTitle": "ما الذي تفعله الآن",
-    "rawMessageToggle": "تفاصيل تقنية من البنك",
-    "rawCodeLabel": "الرمز",
+    "reference": "رقم المتابعة:",
+    "referenceHint": "اذكره إذا تواصلت معنا، ولن تحتاج إلى شرح ما حدث.",
     "retry": {
       "title": "أعد محاولة هذا التبرع",
       "description": "بضغطة واحدة نعيد المحاولة لنفس التبرع عبر بوابة دفع آمنة  دون الحاجة لإعادة إدخال التفاصيل.",
@@ -618,8 +618,8 @@
     "free": "مجاني",
     "rememberCard": "احفظ بطاقتي للتبرعات القادمة",
     "rememberCardFailed": "تعذّر حفظ البطاقة. يمكنك إلغاء خيار الحفظ والمتابعة.",
-    "bankChargeEstimate": "قيمة تبرعك {original}. الخصم البنكي المتوقع {amount} بالليرة التركية؛ يُثبت السعر النهائي عند بدء الدفع.",
-    "bankChargeCurrency": "يحصّل البنك هذا التبرع بالليرة التركية. تظهر قيمة التحويل قبل تأكيد الدفع.",
+    "chargeLine": "سيُخصم من بطاقتك {amount}، أي ما يعادل {original} بسعر اليوم.",
+    "chargeNote": "قد يضيف بنكك فرق صرف بسيطًا.",
     "paymentRoutingChanged": "تحدّثت بوابة الدفع لهذه المحاولة. راجع الطريقة وأعد إدخال رمز الحماية ثم أكّد الدفع."
   },
   "DonationSuccess": {
@@ -1360,7 +1360,14 @@
     "verificationRequired": "اختر إحدى طريقتي الدفع للمتابعة.",
     "verificationSecureOptIn": "أرغب في التحقق البنكي (3D Secure)",
     "verificationOptionalHelp": "الدفع المباشر هو الافتراضي. اختر هذا الخيار لإتمام التحقق عبر البنك.",
-    "autofilledFromAccount": "عبّأنا بياناتك من حسابك"
+    "autofilledFromAccount": "عبّأنا بياناتك من حسابك",
+    "consents": {
+      "title": "الموافقات",
+      "newsletter": "أرسلوا إليّ النشرة البريدية بأخبار المشاريع.",
+      "whatsapp": "أرسلوا إليّ أخبار المشاريع على واتساب.",
+      "whatsappNeedsPhone": "أدخل رقم جوالك أعلاه لتفعيل هذا الخيار.",
+      "note": "اختياريتان ومنفصلتان، ويمكنك إلغاؤهما في أي وقت. إيصال تبرعك يصلك في كل الأحوال."
+    }
   },
   "certificates": {
     "certNoLabel": "رقم الشهادة",
@@ -2118,6 +2125,15 @@
     "statusArchived": "مؤرشف",
     "pctOfGoal": "{pct}٪ من الهدف",
     "donorsCount": "{n} متبرعًا",
+    "donorsLine": "{count, plural, one {تبرّع شخص واحد لهذا المشروع} two {تبرّع شخصان لهذا المشروع} few {تبرّع {n} أشخاص لهذا المشروع} many {تبرّع {n} شخصًا لهذا المشروع} other {تبرّع {n} شخص لهذا المشروع}}",
+    "countdown": {
+      "title": "تنتهي هذه الحملة خلال",
+      "until": "حتى {date}",
+      "days": "{count, plural, one {يوم} two {يومان} few {أيام} many {يومًا} other {يوم}}",
+      "hours": "{count, plural, one {ساعة} two {ساعتان} few {ساعات} other {ساعة}}",
+      "minutes": "{count, plural, one {دقيقة} two {دقيقتان} few {دقائق} other {دقيقة}}",
+      "aria": "تنتهي الحملة خلال {parts}"
+    },
     "ongoingDonations": "تبرعات مستمرة",
     "factRegion": "منطقة التنفيذ",
     "factType": "نوع التبرع",
@@ -2135,7 +2151,18 @@
     "execParagraph": "يُنفَّذ المشروع عبر الفريق الميداني للمؤسسة في {region}، وفق خطة معتمدة ومتابعة ميدانية موثّقة.",
     "verifyParagraph": "تُراجع بيانات التنفيذ قبل نشرها في تقارير المؤسسة، ولا يُعلن أي رقم قبل اعتماده.",
     "donateForHome": "تبرّع لهذا المنزل",
-    "raisedSoFar": "جُمع حتى الآن"
+    "raisedSoFar": "جُمع حتى الآن",
+    "list": {
+      "search": "ابحث في المشاريع",
+      "searchPlaceholder": "ابحث باسم المشروع أو البلد",
+      "sort": "الترتيب",
+      "sorts": {
+        "recommended": "المقترح",
+        "nearGoal": "الأقرب لاكتمال الهدف",
+        "endingSoon": "ينتهي قريبًا"
+      },
+      "results": "{count, plural, zero {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
+    }
   },
   "quran": {
     "isra_1": {

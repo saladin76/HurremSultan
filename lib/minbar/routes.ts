@@ -18,6 +18,7 @@
  * so nothing already indexed or shared goes dark.
  */
 import type { SupportedLocale } from "../locales";
+import { isRootPageSegment } from "./root-pages";
 /** Every routable page in the handoff. Keys mirror the i18n navigation keys. */
 export type MinbarRoute =
   | "home"
@@ -59,7 +60,10 @@ export type MinbarRoute =
 export const SLUGS: Record<MinbarRoute, string> = {
   home: "",
   projects: "bagislar",
-  projectDetail: "bagislar",
+  /* Projects live at the site root, `/{locale}/{slug}` (the design's URL scheme):
+     `miaPath("projectDetail", locale, slug)` is `/{locale}/{slug}`. The old
+     `/{locale}/bagislar/{slug}` 301s there (`slug-routing.ts`). */
+  projectDetail: "",
   zakatCalculator: "zakat-calculator",
   /* The waqf page built from the design. The older Minber waqf page still answers at
      /msharya-alqds-alwqfy until its redirect is confirmed (PORT_PLAN section 5). */
@@ -86,7 +90,7 @@ export const SLUGS: Record<MinbarRoute, string> = {
   receipt: "receipt",
   waqfCertificate: "certificates/waqf",
   thanksCertificate: "certificates/thanks",
-  ibadanProject: "bagislar/ibadan-lana",
+  ibadanProject: "ibadan-lana",
   terms: "terms",
   privacy: "privacy",
   donationPolicy: "donation-policy",
@@ -170,7 +174,8 @@ export const QUICK_DONATE_ROUTES: ReadonlySet<MinbarRoute> = new Set<MinbarRoute
 /**
  * The page a pathname belongs to, or `null` for one outside the map (a
  * dashboard or API path, a category page, a 404). The longest matching slug
- * wins, so `/bagislar/x` is `projectDetail` and `/bagislar` is `projects`.
+ * wins, so `/bagislar/x` is `projectDetail` and `/bagislar` is `projects`. A single
+ * segment that is no page (`/ar/yemen-relief`) is a project at the site root.
  * Locale slugs are tried for the pathname's own locale before the canonical
  * ones  a locale may give a page its own slug (`slugFor`).
  */
@@ -195,7 +200,9 @@ export function routeForPathname(pathname: string): MinbarRoute | null {
       if (!best || slug.length > best.length) best = { route: resolved, length: slug.length };
     }
   }
-  return best?.route ?? null;
+  if (best) return best.route;
+  if (!rest.includes("/") && !isRootPageSegment(rest)) return "projectDetail";
+  return null;
 }
 /**
  * Slug for a page  the same in every locale. `locale` is still accepted so

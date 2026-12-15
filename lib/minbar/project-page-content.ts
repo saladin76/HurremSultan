@@ -13,7 +13,7 @@ export async function getProjectPageContent(project: MinbarProject, locale: stri
   const [updates, related, donorCount, comments] = await Promise.all([
     saved ? listProjectUpdates(project.id, locale) : Promise.resolve([]),
     listRelatedProjects(project, locale),
-    saved ? getProjectDonorCount(project.id) : Promise.resolve(0),
+    saved ? getProjectDonorCount(project.id, project.baselineDonorCount ?? 0) : Promise.resolve(project.baselineDonorCount ?? 0),
     saved ? listProjectComments(project.id) : Promise.resolve([]),
   ]);
   const own = project.images.slice(1), regional = project.region ? galleryFor(project.region, 6) : [];
