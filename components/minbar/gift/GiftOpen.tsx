@@ -1,21 +1,32 @@
 "use client";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import type { GiftCard } from "@/lib/donations/gift-order";
+import { useEffect, useMemo, useState } from "react";
+import { createTranslator, useTranslations } from "next-intl";
+import type { SentGiftCard } from "@/lib/minbar/gift-card-sent";
+import { giftCardDir, giftCardKicker, giftCardLabels, type GiftCardTextMessages } from "@/lib/minbar/gift-card-texts";
+import { qrSvgPath } from "@/lib/qr-svg";
 import GiftCardView from "./GiftCardView";
+
+type Translate = (key: string, values?: Record<string, string | number>) => string;
 
 const RED = "#7A2419", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574";
 
 /** The recipient's envelope: closed with the giver's name, then the card, the certificate and the project. */
-export default function GiftOpen({ locale, waiting, card, recipient, giver, message, giftName, amount, waqf, certificateUrl, projectUrl, giftUrl }: {
-  locale: string; waiting: boolean; card: GiftCard; recipient: string; giver: string; message: string; giftName: string; amount: string | null; waqf: boolean; certificateUrl: string; projectUrl: string; giftUrl: string;
-}) {
+export default function GiftOpen({ locale, gift, cardTexts, giftUrl }: { locale: string; gift: SentGiftCard; cardTexts: GiftCardTextMessages; giftUrl: string }) {
   const t = useTranslations("giftPage");
   const dir = locale === "ar" ? "rtl" : "ltr";
   const [open, setOpen] = useState(false), [side, setSide] = useState<"front" | "back">("front");
-  const head = card.headline || t(`occasions.${card.occasion}.head`);
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+  /* The card speaks its own language; the page around it speaks the visitor's. */
+  const ct = useMemo(() => createTranslator({ locale: gift.cardLang, messages: { giftPage: cardTexts } as never, namespace: "giftPage" as never }) as unknown as Translate, [gift.cardLang, cardTexts]);
+  const qr = useMemo(() => (origin ? qrSvgPath(origin + gift.projectPath) : null), [origin, gift.projectPath]);
+  const { card, waiting, recipient, message, giftName, amount } = gift;
+  const waqf = gift.kind === "w", giver = gift.giverName ?? t("anonymousName"), cardGiver = gift.giverName ?? ct("anonymousName");
+  const certificateUrl = gift.certificatePath, projectUrl = gift.projectPath;
+  const fileUrl = (format: "png" | "pdf") => `${gift.cardPath}&format=${format}&locale=${encodeURIComponent(locale)}`;
+  const head = card.headline || ct(`occasions.${card.occasion}.head`);
   const button = { display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 20px", borderRadius: 16, font: "inherit", fontSize: 15.5, fontWeight: 800, textDecoration: "none", cursor: "pointer" } as const;
   return (
     <main dir={dir} style={{ minHeight: "100vh", background: `radial-gradient(120% 80% at 50% 0%, #F6E7D2 0%, ${CREAM} 60%)`, color: INK, padding: "32px 16px 64px" }}>
@@ -37,13 +48,17 @@ export default function GiftOpen({ locale, waiting, card, recipient, giver, mess
           </section>
         ) : (
           <section style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <GiftCardView height={520} card={card} head={head} to={recipient} message={message} giftName={giftName} sign={giver} side={side} showValue={Boolean(amount)}
-              kicker={card.occasion === "memory" ? t("memoryKicker") : t("cardKicker")}
-              labels={{ to: t("cardTo"), from: t("cardFrom"), wishes: t("cardWishes"), about: t("aboutGift"), value: t("valueLine", { amount: amount ?? "" }), backNote: waqf ? t("backNoteWaqf") : t("backNote"), number: "", logo: t("logoAlt"), seal: t("sealAlt") }} />
+            <GiftCardView height={520} card={card} head={head} to={recipient} message={message} giftName={giftName} sign={cardGiver} side={side} showValue={Boolean(amount)}
+              kicker={giftCardKicker(ct, card.occasion)} dir={giftCardDir(gift.cardLang)} qr={qr} contact={gift.contact}
+              labels={giftCardLabels(ct, { waqf, amount: amount ?? "", number: false })} />
             <div role="tablist" aria-label={t("sidesLabel")} style={{ display: "flex", justifyContent: "center", gap: 8 }}>
               {(["front", "back"] as const).map((s) => <button key={s} type="button" role="tab" aria-selected={side === s} onClick={() => setSide(s)} style={{ minHeight: 40, padding: "0 14px", borderRadius: 999, font: "inherit", fontSize: 13.5, fontWeight: 700, cursor: "pointer", ...(side === s ? { background: RED, color: "#FFF6EA", border: `1.5px solid ${RED}` } : { background: "#fff", color: INK, border: "1.5px solid #E8DFCF" }) }}>{s === "front" ? t("front") : t("backSide")}</button>)}
             </div>
             <a href={certificateUrl} style={{ ...button, background: RED, color: "#fff" }}>{waqf ? t("openCertWaqf") : t("openCert")}</a>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <a href={fileUrl("png")} download style={{ ...button, minHeight: 48, padding: "0 12px", fontSize: 14, background: "#fff", color: INK, border: "1.5px solid #E8DFCF", textAlign: "center" }}>{t("downloadPng")}</a>
+              <a href={fileUrl("pdf")} download style={{ ...button, minHeight: 48, padding: "0 12px", fontSize: 14, background: "#fff", color: INK, border: "1.5px solid #E8DFCF", textAlign: "center" }}>{t("downloadPdf")}</a>
+            </div>
             <a href={projectUrl} style={{ ...button, background: "#fff", color: INK, border: "1.5px solid #E8DFCF" }}>{t("openProject")}</a>
             <a href={giftUrl} style={{ ...button, background: "transparent", color: "#8C5512", border: "1.5px dashed #CD8B2B" }}>{t("openGiftBack")}</a>
           </section>

@@ -2,10 +2,12 @@
 
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { createTranslator, useTranslations } from "next-intl";
 import { addToCart } from "@/lib/minbar/cart";
 import { miaPath } from "@/lib/minbar/routes";
-import type { GiftCard } from "@/lib/donations/gift-order";
+import { GIFT_CARD_LANGS, type GiftCard } from "@/lib/donations/gift-order";
+import { giftCardDir, giftCardKicker, giftCardLabels, type GiftCardTextMessages } from "@/lib/minbar/gift-card-texts";
+import { qrSvgPath } from "@/lib/qr-svg";
 import { CARD_THEMES, GIFT_ICON_PATHS, PAGE_OCCASIONS, giftCartItems, giftDraftProblem, themesFor, waqfUnitsFor, type GiftChoice, type GiftRecipientDraft } from "@/lib/minbar/gift-page";
 import GiftCardView from "./GiftCardView";
 
@@ -39,8 +41,18 @@ function localDateInput(d: Date) {
  * gifts; waqf gifts become waqf rows (waqf certificate in the recipient's name), the others project
  * rows. One basket row per recipient, paid through the ordinary checkout.
  */
-export default function GiftPage({ locale, preview, catalog }: { locale: string; preview: boolean; catalog: GiftCatalog }) {
+type CardLang = NonNullable<GiftCard["lang"]>;
+type Translate = (key: string, values?: Record<string, string | number>) => string;
+const isCardLang = (v: string): v is CardLang => (GIFT_CARD_LANGS as readonly string[]).includes(v);
+function languageName(code: string) {
+  try { return new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code; } catch { return code; }
+}
+
+export default function GiftPage({ locale, preview, catalog, cardTexts, contact }: { locale: string; preview: boolean; catalog: GiftCatalog; cardTexts: Partial<Record<CardLang, GiftCardTextMessages>>; contact: string }) {
   const t = useTranslations("giftPage");
+  const [cardLang, setCardLang] = useState<CardLang>(isCardLang(locale) ? locale : "ar");
+  const ct = useMemo(() => createTranslator({ locale: cardLang, messages: { giftPage: cardTexts[cardLang] ?? cardTexts[isCardLang(locale) ? locale : "ar"] ?? {} } as never, namespace: "giftPage" as never }) as unknown as Translate, [cardLang, cardTexts, locale]);
+  const [origin, setOrigin] = useState("");
   const router = useRouter();
   const dir = locale === "ar" ? "rtl" : "ltr";
   const [wide, setWide] = useState(false);
@@ -65,6 +77,7 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)"), onChange = () => setWide(mq.matches);
     onChange(); mq.addEventListener("change", onChange);
+    setOrigin(window.location.origin);
     try { setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch { /* unknown */ }
     setDate(localDateInput(new Date(Date.now() + 86_400_000)));
     /* The site's mobile navigation is fixed at the bottom of the screen; the gift bar rests on top
@@ -105,15 +118,18 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   const people = named.length || 1, total = Math.round(unit * people * 100) / 100;
 
   const themeIds = themesFor(occasion), themeId = themeIds.includes(theme) ? theme : themeIds[0], look = CARD_THEMES[themeId];
-  const presetMessages = [t(`occasions.${occasion}.msg1`), t(`occasions.${occasion}.msg2`)];
+  const presetMessages = [ct(`occasions.${occasion}.msg1`), ct(`occasions.${occasion}.msg2`)];
   const text = message ?? presetMessages[msgIndex] ?? presetMessages[0];
   const giftName = !item ? t("pickGift") : item.kind === "waqf" ? `${item.name}${waqfCount > 1 ? " × " + waqfCount : ""}` : item.kind === "open" ? t("openShort") : item.name;
-  const first = named[0]?.name.trim() || t("recipientFallback");
-  const to = people > 1 ? t("andOthers", { name: first, n: people - 1 }) : first;
-  const head = customHead && headline.trim() ? headline.trim() : t(`occasions.${occasion}.head`);
+  const first = named[0]?.name.trim() || ct("recipientFallback");
+  const to = people > 1 ? ct("andOthers", { name: first, n: people - 1 }) : first;
+  const head = customHead && headline.trim() ? headline.trim() : ct(`occasions.${occasion}.head`);
+  /* The QR on the back opens the gift's project (the waqf page for a waqf gift), in the card's language. */
+  const qrTarget = origin && item ? origin + (item.kind === "waqf" ? miaPath("waqf", cardLang) : item.slug ? miaPath("projectDetail", cardLang, item.slug) : miaPath("projects", cardLang)) : "";
+  const qr = useMemo(() => (qrTarget ? qrSvgPath(qrTarget) : null), [qrTarget]);
   const sendAt = when === "date" && date && time ? new Date(`${date}T${time}`) : null;
   const stepNames = STEP_KEYS.map((k) => t(`steps.${k}`));
-  const card: GiftCard = { occasion, theme: themeId, accent, font, signature: signature.trim() || null, anonymous, layout, pattern, size, headline: customHead && headline.trim() ? headline.trim() : null, showLogo, showSeal };
+  const card: GiftCard = { occasion, theme: themeId, accent, font, signature: signature.trim() || null, anonymous, layout, pattern, size, headline: customHead && headline.trim() ? headline.trim() : null, showLogo, showSeal, lang: cardLang };
 
   const pickOccasion = (id: Occasion) => { const o = PAGE_OCCASIONS.find((x) => x.id === id)!; setOccasion(id); setTheme(o.theme); setAccent(0); setMsgIndex(0); setMessage(null); };
   const choice = (): GiftChoice | null => {
@@ -144,9 +160,9 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   const back = () => setStep((s) => Math.max(1, s - 1));
 
   const cardView = (height: number) => (
-    <GiftCardView height={height} card={card} head={head} to={to} message={text} giftName={giftName} sign={anonymous ? t("anonymousName") : signature.trim() || "—"}
-      kicker={occasion === "memory" ? t("memoryKicker") : t("cardKicker")} side={side} labels={{ to: t("cardTo"), from: t("cardFrom"), wishes: t("cardWishes"), about: t("aboutGift"), value: t("valueLine", { amount: money(unit) }), backNote: item?.kind === "waqf" ? t("backNoteWaqf") : t("backNote"), number: t("backNumber"), logo: t("logoAlt"), seal: t("sealAlt") }}
-      showValue={showAmount} />
+    <GiftCardView height={height} card={card} head={head} to={to} message={text} giftName={giftName} sign={anonymous ? ct("anonymousName") : signature.trim() || "—"}
+      kicker={giftCardKicker(ct, occasion)} side={side} labels={giftCardLabels(ct, { waqf: item?.kind === "waqf", amount: money(unit), number: true })}
+      showValue={showAmount} dir={giftCardDir(cardLang)} project={item?.kind === "impact" ? item.project : undefined} qr={qr} contact={contact} draft={ct("draftMark")} />
   );
   const sides = (
     <div role="tablist" aria-label={t("sidesLabel")} style={{ display: "flex", justifyContent: "center", gap: 8 }}>
@@ -229,9 +245,15 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   );
   const textTab = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <label style={label}>{t("cardLang")}
+        <select value={cardLang} onChange={(e) => { if (isCardLang(e.target.value)) { setCardLang(e.target.value); setMsgIndex(0); } }} style={{ ...input, appearance: "auto" }}>
+          {GIFT_CARD_LANGS.filter((l) => cardTexts[l]).map((l) => <option key={l} value={l} lang={l}>{languageName(l)}</option>)}
+        </select>
+        <span style={{ fontSize: 12, fontWeight: 500, color: MUTED }}>{t("cardLangNote")}</span>
+      </label>
       <span style={{ fontSize: 13.5, fontWeight: 700 }}>{t("headlineTitle")}</span>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-        <button type="button" aria-pressed={!customHead} onClick={() => setCustomHead(false)} style={chip(!customHead)}>{t(`occasions.${occasion}.head`)}</button>
+        <button type="button" aria-pressed={!customHead} onClick={() => setCustomHead(false)} style={chip(!customHead)}>{ct(`occasions.${occasion}.head`)}</button>
         <button type="button" aria-pressed={customHead} onClick={() => setCustomHead(true)} style={chip(customHead)}>{t("headlineOwn")}</button>
       </div>
       {customHead ? <input aria-label={t("headlineTitle")} placeholder={t("headlinePlaceholder")} maxLength={40} value={headline} onChange={(e) => setHeadline(e.target.value)} style={input} /> : null}
@@ -240,9 +262,9 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
       </span>
       <span style={{ fontSize: 13.5, fontWeight: 700 }}>{t("readyMessage")}</span>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        {presetMessages.map((m, i) => { const on = message === null && msgIndex === i; return <button key={i} type="button" aria-pressed={on} onClick={() => { setMsgIndex(i); setMessage(null); }} style={{ textAlign: "start", padding: "10px 12px", borderRadius: 12, font: "inherit", fontSize: 13, lineHeight: 1.6, cursor: "pointer", ...(on ? { background: "#FBEEDC", border: `1.5px solid ${GOLD}`, color: "#4A3B1C" } : { background: "#fff", border: `1.5px solid ${LINE}`, color: INK }) }}>{m}</button>; })}
+        {presetMessages.map((m, i) => { const on = message === null && msgIndex === i; return <button key={i} type="button" aria-pressed={on} onClick={() => { setMsgIndex(i); setMessage(null); }} dir={giftCardDir(cardLang)} style={{ textAlign: "start", padding: "10px 12px", borderRadius: 12, font: "inherit", fontSize: 13, lineHeight: 1.6, cursor: "pointer", ...(on ? { background: "#FBEEDC", border: `1.5px solid ${GOLD}`, color: "#4A3B1C" } : { background: "#fff", border: `1.5px solid ${LINE}`, color: INK }) }}>{m}</button>; })}
       </div>
-      <label style={label}>{t("writeMessage")}<textarea rows={3} maxLength={600} value={text} onChange={(e) => setMessage(e.target.value)} style={{ ...input, padding: "12px 14px", fontSize: 15, lineHeight: 1.8, resize: "vertical" }} /></label>
+      <label style={label}>{t("writeMessage")}<textarea dir={giftCardDir(cardLang)} rows={3} maxLength={600} value={text} onChange={(e) => setMessage(e.target.value)} style={{ ...input, padding: "12px 14px", fontSize: 15, lineHeight: 1.8, resize: "vertical" }} /></label>
     </div>
   );
   const namesTab = (

@@ -98,6 +98,8 @@ async function generateBaseMetadata({ params }: Props): Promise<Metadata> {
       translations: category.translations,
       fallback: category.id,
       currentLocale: locale,
+      // Search engines are told only about languages the category is really written in (checklist 130).
+      availableLocales: ["ar", ...category.translations.filter((tr) => tr.name?.trim()).map((tr) => tr.locale)],
     });
   } catch (err) {
     console.error("Failed to build alternates for category", err);

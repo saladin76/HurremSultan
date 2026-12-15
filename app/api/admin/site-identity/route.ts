@@ -16,6 +16,8 @@ const FIELD_ERRORS: Record<string, string> = {
   "invalid-url": "الروابط يجب أن تبدأ بـ https://",
   "invalid-year": "اكتب سنة التأسيس بأربعة أرقام",
   "invalid-number": "اكتب الأرقام بالأرقام فقط، دون فواصل أو رموز",
+  "invalid-price": "اكتب السعر رقمًا موجبًا، بنقطة للكسور (مثل 98.5)",
+  "invalid-date": "اختر تاريخًا صحيحًا",
 };
 
 /** Dashboard → site identity: contact, social, legal and media details. */

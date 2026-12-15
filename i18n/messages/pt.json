@@ -1014,7 +1014,62 @@
     "totalDonated": "Total Doado",
     "donationCount": "Número de Doações",
     "activeSubs": "Doações Recorrentes Ativas",
-    "noActivePlan": "Nenhuma doação recorrente ativa."
+    "noActivePlan": "Nenhuma doação recorrente ativa.",
+    "myGifts": {
+      "loading": "A carregar…",
+      "failed": "Não foi possível carregar os seus presentes. Tente novamente.",
+      "empty": "Ainda não ofereceu uma doação.",
+      "giveOne": "Oferecer uma doação",
+      "to": "Para {name}",
+      "scheduled": "Enviado em {date}",
+      "sent": "Enviado",
+      "ready": "Pronto",
+      "givenOn": "Em {date}",
+      "open": "Ver o cartão",
+      "image": "Imagem do cartão",
+      "print": "Para imprimir (PDF)",
+      "certificate": "Certificado"
+    },
+    "myImpact": {
+      "loading": "A carregar…",
+      "failed": "Não foi possível carregar o seu impacto. Tente novamente.",
+      "projectsTitle": "Projetos que apoiou",
+      "noProjects": "Os projetos que apoiar aparecerão aqui.",
+      "times": "{n, plural, one {# doação} other {# doações}}",
+      "lastOn": "última em {date}",
+      "spentTitle": "Como a sua doação é usada",
+      "spentBody": "Cada doação vai para o projeto ou causa que escolheu, executado pela equipa da fundação com os seus parceiros no terreno. A fundação publica as notícias do seu trabalho e os seus relatórios periódicos no site, e pode perguntar-nos sobre qualquer doação a qualquer momento.",
+      "newsTitle": "Últimas notícias da fundação"
+    },
+    "deleteAccount": {
+      "title": "Eliminar conta",
+      "body": "O seu nome, email, telefone, cartões guardados e lembretes são eliminados e deixa de poder entrar. As suas doações e recibos são mantidos sem o seu nome, como a lei exige.",
+      "button": "Eliminar a minha conta",
+      "confirmTitle": "Tem a certeza?",
+      "confirmBody": "Não é possível desfazer. Terá a sessão terminada de imediato.",
+      "confirm": "Sim, eliminar a minha conta",
+      "deleting": "A eliminar…",
+      "cancel": "Cancelar",
+      "activePlans": "Tem uma doação mensal ativa. Pare-a primeiro em \"Doações mensais\" e depois elimine a conta.",
+      "failed": "Não foi possível eliminar a conta agora. Tente novamente ou contacte-nos."
+    },
+    "nav": {
+      "gifts": "Os meus presentes",
+      "giftsDesc": "Os cartões que ofereceu e os seus certificados",
+      "impact": "O meu impacto",
+      "impactDesc": "Os projetos que apoiou e as notícias da fundação",
+      "favorites": "Favoritos",
+      "favoritesDesc": "Os projetos que guardou"
+    },
+    "favorites": {
+      "add": "Guardar nos favoritos",
+      "remove": "Remover dos favoritos",
+      "removeShort": "Remover",
+      "donate": "Doar",
+      "empty": "Ainda não guardou projetos. Toque no coração na página de um projeto para o guardar aqui.",
+      "loading": "A carregar…",
+      "failed": "Não foi possível carregar os seus favoritos. Tente novamente."
+    }
   },
   "achievements": {
     "hero": {
@@ -2065,7 +2120,12 @@
     "skipToContent": "Ir para o conteúdo",
     "localeSuggestText": "Esta página está disponível em português.",
     "localeSuggestAction": "Ver em português",
-    "localeSuggestDismiss": "Fechar"
+    "localeSuggestDismiss": "Fechar",
+    "siteMap": "Mapa do site",
+    "darkMode": "Modo escuro",
+    "lightMode": "Modo claro",
+    "board": "Conselho e direção",
+    "sectors": "Os nossos setores"
   },
   "partner": {
     "metaDescription": "Parcerias institucionais com empresas, organizações e entidades doadoras para apoiar os projetos de Al-Quds e Gaza numa escala mais ampla.",
@@ -2472,8 +2532,7 @@
     "calcSummary": "Resumo do Seu Zakat",
     "netZakatable": "Património Líquido Sujeito a Zakat",
     "zakatDueRate": "Zakat Devido a 2,5%",
-    "directZakatTo": "Direcione o Seu Zakat para",
-    "spendNote": "O Zakat é aplicado apenas nas suas categorias prescritas e o tipo de donativo consta como Zakat no recibo.",
+    "spendNote": "O valor fica registado como zakat no seu recibo.",
     "whatIsDue": "Sobre o que é devido o Zakat",
     "dueNote": "O Zakat é devido sobre património produtivo quando atinge o nisab e passou um ano lunar, deduzidas as dívidas vencidas.",
     "zakatableFunds": "Bens Sujeitos a Zakat",
@@ -2540,12 +2599,6 @@
     "verdictNoRate": "Informe o preço do grama para determinar o nisab.",
     "verdictAboveNisab": "Seu patrimônio atingiu o nisab; o Zakat é devido após um ano lunar completo.",
     "verdictBelowNisab": "Seu patrimônio não atingiu o nisab; nenhum Zakat é devido neste cálculo.",
-    "target_mostNeeded": "Onde a Necessidade é Maior",
-    "target_zakatPalestine": "Seu Zakat para a Palestina",
-    "target_reliefQuds": "Ajuda a Famílias em Al-Quds",
-    "target_hotMealsGaza": "Refeições Quentes em Gaza",
-    "target_parcelsGaza": "Cestas Básicas para Gaza",
-    "target_qudsEducation": "Apoio educacional a estudantes de Al-Quds",
     "zak_cash_title": "Dinheiro e Saldos ",
     "zak_cash_text": "O que está em suas mãos e contas no dia do cálculo.",
     "zak_metal_title": "Ouro e Prata ",
@@ -2609,7 +2662,9 @@
     "qcTrade": "Investimentos e comércio",
     "qcDebts": "Obrigações vencidas",
     "fld_gold22_label": "Ouro 22 quilates",
-    "fld_gold22_note": "Contado a 22/24 do preço"
+    "fld_gold22_note": "Contado a 22/24 do preço",
+    "pricesDated": "Preços do ouro e da prata em {date}",
+    "payZakat": "Pagar o meu zakat agora"
   },
   "volunteer": {
     "heroTitle": "Seja voluntário",
@@ -2842,7 +2897,9 @@
     "commentPh": "Escreva uma oração ou uma palavra de apoio…",
     "commentSend": "Enviar",
     "commentSignIn": "Inicie sessão para deixar uma mensagem",
-    "commentFailed": "Não foi possível enviar a sua mensagem. Tente novamente."
+    "commentFailed": "Não foi possível enviar a sua mensagem. Tente novamente.",
+    "saveFavorite": "Guardar nos favoritos",
+    "removeFavorite": "Remover dos favoritos"
   },
   "CategoryNav": {
     "showMore": "Mostrar mais ({count})",
@@ -3095,6 +3152,12 @@
         "msg1": "Ó Allah, perdoa-o e tem misericórdia dele, e faz desta caridade uma luz para ele.",
         "msg2": "Ó Allah, faz de seu túmulo um jardim do Paraíso e concede-lhe a recompensa desta caridade."
       },
+      "thanks": {
+        "label": "Agradecimento",
+        "head": "Obrigado, de coração",
+        "msg1": "Em gratidão pela sua bondade, fiz uma doação contínua em seu nome. Que Deus o recompense.",
+        "msg2": "As palavras não bastam para agradecer, por isso transformei-as numa doação cuja recompensa é sua."
+      },
       "none": {
         "label": "Com amor e gratidão",
         "head": "Um presente de bondade",
@@ -3238,7 +3301,14 @@
       "email": "O endereço de e-mail de {name} não é válido",
       "date": "Escolha um horário com pelo menos 5 minutos a partir de agora e dentro de um ano",
       "generic": "Não foi possível adicionar o presente ao carrinho. Confira os dados e tente novamente."
-    }
+    },
+    "cardLang": "Idioma do cartão",
+    "cardLangNote": "O cartão é escrito neste idioma, seja qual for o idioma do site.",
+    "draftMark": "Pré-visualização",
+    "qrNote": "Leia o código para ver o projeto",
+    "downloadPng": "Baixar a imagem do cartão",
+    "downloadPdf": "Baixar o cartão para imprimir (PDF)",
+    "downloadFailed": "Não foi possível preparar o arquivo agora. Tente novamente em instantes."
   },
   "sitePages": {
     "bank": {
@@ -3436,7 +3506,8 @@
       "transparencyTitle": "As nossas contas e relatórios",
       "transparencyText": "As contas bancárias oficiais e os relatórios de atividade e impacto.",
       "banksLink": "Contas bancárias",
-      "reportsLink": "Relatórios"
+      "reportsLink": "Relatórios",
+      "boardLink": "Conselho e direção"
     },
     "qurbani": {
       "metaTitle": "Qurbani",
@@ -4011,5 +4082,27 @@
     "emailIntro": "Pediu para subscrever a nossa newsletter. Carregue no botão para confirmar o seu e-mail.",
     "emailButton": "Confirmar subscrição",
     "emailIgnore": "Se não fez este pedido, ignore este e-mail e não lhe escreveremos."
+  },
+  "SiteMap": {
+    "title": "Mapa do site",
+    "lead": "Todas as páginas e projetos do site num só lugar.",
+    "pages": "Páginas",
+    "byCause": "Projetos por causa",
+    "otherProjects": "Outros projetos",
+    "gift": "Oferecer uma doação",
+    "videos": "Vídeos das realizações"
+  },
+  "Board": {
+    "title": "Conselho de curadores e direção",
+    "lead": "As pessoas que guardam a fundação e conduzem o seu trabalho.",
+    "boardTitle": "Conselho de curadores",
+    "executiveTitle": "Direção executiva",
+    "empty": "Os nomes do conselho e da direção executiva serão publicados aqui em breve.",
+    "back": "← Sobre nós"
+  },
+  "Sectors": {
+    "title": "Os nossos setores",
+    "lead": "As áreas em que a fundação atua, cada uma com as causas que pode apoiar.",
+    "projects": "{count, plural, =0 {Ainda sem projetos} one {# projeto} other {# projetos}}"
   }
 }

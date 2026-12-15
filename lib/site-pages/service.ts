@@ -10,6 +10,8 @@ import { messagesFor } from "@/i18n/locale-messages";
 import { SITE_IDENTITY_KEY, sitePageDefinition, SITE_PAGES, type SitePageKey } from "./registry";
 import { flattenTree, overrideProblem, treeFromLeaves, type MessageLeaf, type MessageTree } from "./tree";
 import { parseSiteIdentity, siteIdentitySchema, type SiteIdentity } from "./identity";
+import { parseSectors, publicSectors, sectorsSchema, SITE_SECTORS_KEY, type Sector } from "./sectors";
+import { boardSchema, parseBoard, publicBoard, SITE_BOARD_KEY, type BoardMember } from "./board";
 import { ambassadorsSchema, parseAmbassadors, publicAmbassadors, SITE_AMBASSADORS_KEY, type Ambassador } from "./ambassadors";
 import { giveSceneSchema, parseGiveScene, SITE_SCENE_KEY, type GiveSceneSettings } from "./give-scene";
 
@@ -161,6 +163,30 @@ export async function saveAmbassadorsDocument(input: Ambassador[], revision: str
   return { ambassadors, revision: await writeRow(SITE_AMBASSADORS_KEY, { list: ambassadors }, revision) };
 }
 
+export async function readBoardDocument() {
+  const row = await readRow(SITE_BOARD_KEY);
+  return { members: parseBoard(row.content), revision: row.revision };
+}
+
+export async function saveBoardDocument(input: BoardMember[], revision: string | null) {
+  const parsed = boardSchema.safeParse(input);
+  if (!parsed.success) throw new SitePageInvalid(parsed.error.issues[0]?.message || "invalid", { path: parsed.error.issues[0]?.path.join(".") });
+  const members = parsed.data as BoardMember[];
+  return { members, revision: await writeRow(SITE_BOARD_KEY, { list: members }, revision) };
+}
+
+export async function readSectorsDocument() {
+  const row = await readRow(SITE_SECTORS_KEY);
+  return { sectors: parseSectors(row.content), revision: row.revision };
+}
+
+export async function saveSectorsDocument(input: Sector[], revision: string | null) {
+  const parsed = sectorsSchema.safeParse(input);
+  if (!parsed.success) throw new SitePageInvalid(parsed.error.issues[0]?.message || "invalid", { path: parsed.error.issues[0]?.path.join(".") });
+  const sectors = parsed.data as Sector[];
+  return { sectors, revision: await writeRow(SITE_SECTORS_KEY, { list: sectors }, revision) };
+}
+
 export async function readGiveSceneDocument() {
   const row = await readRow(SITE_SCENE_KEY);
   return { scene: parseGiveScene(row.content), revision: row.revision };
@@ -220,6 +246,16 @@ export async function sitePageImages(key: SitePageKey): Promise<Record<string, s
 /** The site identity, falling back to `lib/site-config.ts`. */
 export async function getSiteIdentity(): Promise<SiteIdentity> {
   return parseSiteIdentity((await allRows())[SITE_IDENTITY_KEY]);
+}
+
+/** Published sectors with an Arabic title and at least one category, in the dashboard's order. */
+export async function getPublicSectors(): Promise<Sector[]> {
+  return publicSectors(parseSectors((await allRows())[SITE_SECTORS_KEY]));
+}
+
+/** Published board and management members with a name and a photo, in the dashboard's order. */
+export async function getPublicBoard(): Promise<BoardMember[]> {
+  return publicBoard(parseBoard((await allRows())[SITE_BOARD_KEY]));
 }
 
 /** Published ambassadors with a name and a photo, in the dashboard's order. */

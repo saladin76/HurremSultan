@@ -23,6 +23,7 @@ import SessionProvider from "@/components/providers/SessionProvider";
 import { ConfettiProvider } from "../../components/providers/confetti-provider";
 import PreferredLangSync from "@/components/PreferredLangSync";
 import SyncHtmlDir from "@/components/SyncHtmlDir";
+import { ThemeSync } from "@/components/minbar/shell/ThemeToggle";
 import ScrollToTop from "@/components/minbar/ScrollToTop";
 import { MarketingRuntime } from "@/components/MarketingRuntime";
 import { CurrencyProvider } from "@/context/CurrencyContext";
@@ -148,6 +149,9 @@ export default async function Rootlayout({
       {/* React hoists a stylesheet link with `precedence` into <head>. */}
       {localeFont ? <><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link rel="stylesheet" href={localeFont} precedence="default" /></> : null}
       <SyncHtmlDir locale={locale} />
+      {/* Dark mode (checklist 11): applied before the first paint when the visitor chose it. */}
+      <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("mia-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}' }} />
+      <ThemeSync />
       <MarketingRuntime>
         {/* `mia-scope` is what confines the public design tokens to the public
             site; the dashboard shares this app's root layout and must not

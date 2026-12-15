@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { localeDirection } from "@/lib/locales";
 import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
+import ThemeToggle from "./ThemeToggle";
 import { SITE_CONFIG, siteName, siteSocialLinks, type SocialNetwork } from "@/lib/site-config";
 import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 import SocialIcon, { type SocialIconName } from "./SocialIcon";
@@ -71,6 +72,7 @@ const COLUMNS: readonly FooterColumn[] = [
       { route: "donationPolicy", key: "donationPolicy" },
       { route: "cookies", key: "cookies" },
       { route: "accessibility", key: "accessibility" },
+      { route: "siteMap", key: "siteMap" },
     ],
   },
 ];
@@ -161,6 +163,7 @@ export default function Footer({
       <footer
         id="contact"
         className="mia-foot mia-foot--photo"
+        data-theme-keep=""
         dir={dir}
         style={{ position: "relative", isolation: "isolate", overflow: "hidden", background: "var(--navy)", color: "#C9DCD8", fontFamily: "var(--font-body)", fontSize: 15 }}
       >
@@ -329,6 +332,7 @@ export default function Footer({
             </span>{" "}
             {name}  {tCommon("allRightsReserved")}
           </span>
+          <ThemeToggle />
         </div>
       </footer>
     </>

@@ -65,7 +65,9 @@ test("public linking and administrator invitation routes reject unauthorized req
 
 test("closed accounts remove verified credentials and ordinary profile edits cannot replace login email", () => {
   const source = fs.readFileSync("app/api/users/[id]/route.ts", "utf8");
-  assert.ok(source.includes('tx.donorLoginIdentity.deleteMany({ where: { userId: id } })'));
+  const closing = fs.readFileSync("lib/users/close-account.ts", "utf8");
+  assert.ok(source.includes("closeAccount(id)"));
+  assert.ok(closing.includes('tx.donorLoginIdentity.deleteMany({ where: { userId: id } })'));
   assert.ok(source.includes('error: "VERIFY_EMAIL_IN_LINKED_IDENTITIES"'));
   const auth = fs.readFileSync("app/api/auth/[...nextauth]/options.ts", "utf8");
   assert.ok(auth.includes("dbUser.mergedIntoUserId"));

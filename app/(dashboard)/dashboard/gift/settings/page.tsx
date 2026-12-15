@@ -14,7 +14,7 @@ const endpoint = "/api/admin/gift-settings";
 const ICON_NAMES: Record<string, string> = { water: "ماء", meal: "وجبة", basket: "سلة", book: "مصحف", waqf: "وقف", gift: "هدية", heart: "قلب", orphan: "يتيم" };
 const INTENTIONS: { id: GiftIntention; label: string }[] = [
   { id: "ramadan", label: "رمضان" }, { id: "eid", label: "العيد" }, { id: "baby", label: "مولود" }, { id: "wedding", label: "زواج" }, { id: "recovery", label: "بنية الشفاء" },
-  { id: "success", label: "نجاح" }, { id: "hajj", label: "حج وعمرة" }, { id: "memory", label: "عن روح فقيد" }, { id: "none", label: "محبةً وتقديرًا" },
+  { id: "success", label: "نجاح" }, { id: "hajj", label: "حج وعمرة" }, { id: "memory", label: "عن روح فقيد" }, { id: "thanks", label: "شكر وامتنان" }, { id: "none", label: "محبةً وتقديرًا" },
 ];
 const SUGGESTED_GIFTS: ImpactGift[] = [
   { id: "water", projectId: "", icon: "water", name: { ar: "سقيا ماء", en: "Water for a family", tr: "Su ikramı" }, note: { ar: "مياه صالحة للشرب لأسرة محتاجة", en: "Clean drinking water for a family in need", tr: "İhtiyaç sahibi bir aileye temiz içme suyu" }, intentions: ["baby", "recovery", "none"] },

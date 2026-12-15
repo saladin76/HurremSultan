@@ -59,6 +59,8 @@ const SEGMENT_LABELS: Record<string, string> = {
   get identity() { return dt("بيانات المؤسسة"); },
   get ambassadors() { return dt("سفراء الإحسان"); },
   get scene() { return dt("ابنِ عطاءك بيدك"); },
+  get sectors() { return dt("قطاعات عملنا"); },
+  get board() { return dt("مجلس الأمناء والإدارة التنفيذية"); },
   get badges() { return dt("الشارات"); },
   get messages() { return dt("الرسائل"); },
   get telegram() { return dt("تيليجرام"); },

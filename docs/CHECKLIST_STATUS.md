@@ -10,7 +10,7 @@ One row per item of the foundation's acceptance checklist, by its number in the 
 - **Planned (Round X)**: not built yet; the round is in the plan.
 - **Server**: works behind the page; to be tested on the deployed site.
 
-Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout consents, failure page).
+Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, zakat, account, sitemap, dark mode, board and sectors pages, certificate fix).
 
 ## 1. Fonts (1–8)
 
@@ -31,7 +31,7 @@ Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout co
 |---|------|--------|------|
 | 9 | #هي_السند colour palette | Done | `tailwind.site.config.ts` from `lib/site-config.ts` |
 | 10 | Calm light default | Done | |
-| 11 | Optional dark mode from the footer | Planned (Round A leftover) | The home scene already has its night version |
+| 11 | Optional dark mode from the footer | Done | `aea8d65`: footer switch, kept on the device, applied before paint; photos and videos keep their colours |
 | 12 | Logo, favicon, dark-mode logo | Foundation | A dark-mode logo file is needed |
 | 13 | One spelling of the name | Done | حُرّم everywhere (owner's decision, 2026-12-14) |
 | 14 | One icon set | Planned (Round F) | |
@@ -133,14 +133,14 @@ Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout co
 | # | Item | Status | Note |
 |---|------|--------|------|
 | 72 | Gift page: project, occasion, amount, card, payment | Done | Existing gift flow |
-| 73 | Occasions with a default text each | Planned (Round E) | |
+| 73 | Occasions with a default text each | Done | `aea8d65`: four occasions (Eid, Ramadan, thanks, memory) each with its own default text, all 8 languages |
 | 74 | Fields (names, message, show/hide amount) | Done | Existing |
-| 75 | Live preview | Planned (Round E) | To verify on phones |
-| 76 | Card design (logo, ribbon, project, contact, QR) | Planned (Round E) | |
+| 75 | Live preview | Done | `aea8d65`: the card redraws as the donor types; checked at 1440 and 390 px |
+| 76 | Card design (logo, ribbon, project, contact, QR) | Done | `aea8d65`: logo, ribbon, project line, contact from the site identity, QR to the project or waqf page |
 | 77 | Thmanyah on the card | Done | `b66f324` |
-| 78 | "شكل أولي" watermark on the edges only | Planned (Round E) | |
-| 79 | Card in the donor's language, with a picker | Planned (Round E) | |
-| 80 | High-resolution image and print PDF | Planned (Round E) | |
+| 78 | "شكل أولي" watermark on the edges only | Done | `aea8d65`: the mark sits on the four edges only, never over the text |
+| 79 | Card in the donor's language, with a picker | Done | `aea8d65`: card language picker, independent of the site language, kept with the order for the recipient |
+| 80 | High-resolution image and print PDF | Done | `aea8d65`: 3× PNG of each side and a two-page print PDF, behind the gift token |
 | 81 | Delivery: download, email, WhatsApp | Done | Existing |
 
 ## 11. Project page (82–92)
@@ -177,8 +177,8 @@ Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout co
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 102 | Zakat page and calculator | Planned (Round E) | The home page has the mini calculator (`641e694`) |
-| 103 | Nisab from gold and silver prices, with date | Planned (Round E) | |
+| 102 | Zakat page and calculator | Done | `aea8d65`: the five-section calculator; the result goes to the cart as a zakat line |
+| 103 | Nisab from gold and silver prices, with date | Done | `aea8d65`: gold and silver prices and their date set in Dashboard → Site identity, shown on the page |
 | 104 | No zakat acceptance claims before approval | Foundation | Texts wait for the Sharia reviewer (156) |
 | 105 | Distribution by country and hijri reminder | Foundation | The concept's extra: needs a decision |
 
@@ -187,24 +187,24 @@ Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout co
 | # | Item | Status | Note |
 |---|------|--------|------|
 | 106 | Sign-in without a password | Done | Existing email code |
-| 107 | "My impact" | Planned (Round E) | |
+| 107 | "My impact" | Done | `aea8d65`: projects supported and the latest news from them |
 | 108 | Donations, receipts, give again | Done | Existing |
-| 109 | Donation certificate | Planned (Round G) | The serial and date fix is Round G |
-| 110 | Gifts, reminders, favourites, profile | Planned (Round E) | Reminders exist (`823b9bf`) |
-| 111 | Delete account | Planned (Round E) | |
+| 109 | Donation certificate | Done | `c27dda8`: serial and issue date now printed (they were missing); name and Thmanyah font were already there. The project and amount are on the receipt |
+| 110 | Gifts, reminders, favourites, profile | Done | `aea8d65`: my gifts (open, certificate, card), reminders (`823b9bf`), favourites (heart on each project), profile |
+| 111 | Delete account | Done | `aea8d65`: the donor confirms; personal data is removed, donations are kept anonymised for receipts and the law |
 
 ## 15. Pages (112–120)
 
 | # | Item | Status | Note |
 |---|------|--------|------|
 | 112 | Every page of the live site, same paths | Done | `4ef154e` |
-| 113 | Board and management page | Planned (Round F) | Waits for the members' details (149) |
+| 113 | Board and management page | Foundation | `c8caa07`: the page and Dashboard → Site content → Board are ready; waiting for the members’ photos and bios (149) |
 | 114 | About, vision, donor rights, privacy, contact | Planned (Round F) | |
 | 115 | News, blog, videos | Done | Videos page `0974d5d` |
-| 116 | Sitemap page | Planned (Round A leftover) | |
+| 116 | Sitemap page | Done | `aea8d65`: `/site-map`, linked from the footer |
 | 117 | Correct 404 page | Done | Existing |
 | 118 | Search page | Done | Existing |
-| 119 | Categories and "قطاعات عملنا" | Planned (Round F) | |
+| 119 | Categories and "قطاعات عملنا" | Done | `c8caa07`: a page per category (existing) and `/our-sectors`, built in Dashboard → Site content → Our sectors; hidden until a sector is published |
 | 120 | New concept pages | Done | Kept by the owner: waqf, qurbani, volunteering, #هي_السند |
 
 ## 16. Messages (121–126)
@@ -225,7 +225,7 @@ Last updated: 2026-12-15, end of Round D (currencies, Turkish cards, checkout co
 | 127 | Title, description, image per page | Server | Existing |
 | 128 | Structured data | Server | Existing |
 | 129 | One H1 per page | Server | Existing |
-| 130 | Index per language, hreflang only for translated pages | Planned (Round A leftover) | |
+| 130 | Index per language, hreflang only for translated pages | Done | `aea8d65`: projects and categories list only the languages they are translated into |
 | 131 | sitemap.xml | Server | Existing; `/videos` added (`0974d5d`) |
 | 132 | 301 redirects | Done | `4ef154e`; www and the old domain are set on the host |
 | 133 | noindex for private pages | Server | Existing |

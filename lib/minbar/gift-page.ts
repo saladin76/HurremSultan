@@ -15,6 +15,7 @@ export const PAGE_OCCASIONS = [
   { id: "recovery", tint: "#3F7A6B", theme: "floral", icon: "M12 21s-7-4.4-9.3-9C1.2 8.6 3.2 5 6.6 5c2 0 3.4 1.2 5.4 3.4C14 6.2 15.4 5 17.4 5c3.4 0 5.4 3.6 3.9 7-2.3 4.6-9.3 9-9.3 9z" },
   { id: "success", tint: "#1F6FB2", theme: "arabesque", icon: "M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5" },
   { id: "hajj", tint: "#5E6B4E", theme: "dome", icon: "M4 20V9l8-5 8 5v11M9 20v-6h6v6" },
+  { id: "thanks", tint: "#8C5512", theme: "ivory", icon: "M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7" },
   { id: "memory", tint: "#4F5B4A", theme: "calm", icon: "M12 3c-2 3-5 4.5-5 8a5 5 0 0 0 10 0c0-3.5-3-5-5-8zM12 21v-5" },
   { id: "none", tint: "#7A2419", theme: "dome", icon: "M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" },
 ] as const satisfies ReadonlyArray<{ id: GiftCard["occasion"]; tint: string; theme: GiftCard["theme"]; icon: string }>;

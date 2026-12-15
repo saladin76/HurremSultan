@@ -34,6 +34,24 @@ export default function SitePagesIndex() {
           </div>
         </Card>
       </Link>
+      <Link href="/dashboard/site-pages/board" className="block">
+        <Card className="flex items-center gap-4 p-5 transition hover:border-slate-400">
+          <Users className="h-6 w-6 text-slate-500" />
+          <div>
+            <h2 className="font-bold">{dt("مجلس الأمناء والإدارة التنفيذية")}</h2>
+            <p className="text-sm text-slate-500">{dt("صورة واسم وصفة ونبذة كل عضو، لصفحة «الإدارة»")}</p>
+          </div>
+        </Card>
+      </Link>
+      <Link href="/dashboard/site-pages/sectors" className="block">
+        <Card className="flex items-center gap-4 p-5 transition hover:border-slate-400">
+          <Building2 className="h-6 w-6 text-slate-500" />
+          <div>
+            <h2 className="font-bold">{dt("قطاعات عملنا")}</h2>
+            <p className="text-sm text-slate-500">{dt("عناوين وصور القطاعات والتصنيفات التي تضمها، لصفحة «قطاعات عملنا»")}</p>
+          </div>
+        </Card>
+      </Link>
       <Link href="/dashboard/site-pages/scene" className="block">
         <Card className="flex items-center gap-4 p-5 transition hover:border-slate-400">
           <Sparkles className="h-6 w-6 text-slate-500" />

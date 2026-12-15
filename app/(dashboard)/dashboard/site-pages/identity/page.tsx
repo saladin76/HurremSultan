@@ -15,7 +15,7 @@ type Group = keyof SiteIdentity;
 const endpoint = "/api/admin/site-identity";
 
 /** Field labels (Arabic, shown through `dt`); `ltr` fields hold numbers, emails and links. */
-const FIELDS: { group: Group; title: string; fields: { key: string; label: string; ltr?: boolean; hint?: string }[] }[] = [
+const FIELDS: { group: Group; title: string; fields: { key: string; label: string; ltr?: boolean; hint?: string; type?: "date" }[] }[] = [
   {
     group: "contact", title: "التواصل",
     fields: [
@@ -53,6 +53,14 @@ const FIELDS: { group: Group; title: string; fields: { key: string; label: strin
       { key: "wells", label: "عدد الآبار المحفورة", ltr: true },
       { key: "mosques", label: "عدد المساجد المبنية أو المرممة", ltr: true },
       { key: "countries", label: "عدد الدول (فارغ = عدد دول الخريطة)", ltr: true },
+    ],
+  },
+  {
+    group: "zakat", title: "أسعار النصاب (حاسبة الزكاة)",
+    fields: [
+      { key: "goldUsd", label: "سعر جرام الذهب عيار ٢٤ بالدولار", ltr: true },
+      { key: "silverUsd", label: "سعر جرام الفضة بالدولار", ltr: true },
+      { key: "pricedOn", label: "تاريخ السعر", ltr: true, type: "date" },
     ],
   },
 ];
@@ -127,12 +135,12 @@ export default function SiteIdentityEditor() {
             <Card key={group} className="space-y-4 p-5">
               <h2 className="text-lg font-bold">{dt(title)}</h2>
               <div className="grid gap-4 md:grid-cols-2">
-                {fields.map(({ key, label, ltr }) => {
+                {fields.map(({ key, label, ltr, type }) => {
                   const path = `${group}.${key}`;
                   return (
                     <label key={key} className="block space-y-1 text-sm">
                       <span>{dt(label)}</span>
-                      <input dir={ltr ? "ltr" : "auto"} className={`${field} ${problemPath === path ? "border-red-500" : ""}`}
+                      <input type={type ?? "text"} dir={ltr ? "ltr" : "auto"} className={`${field} ${problemPath === path ? "border-red-500" : ""}`}
                         value={(draft[group] as Record<string, string>)[key] ?? ""}
                         placeholder={(document.defaults[group] as Record<string, string>)[key] ?? ""}
                         onChange={(event) => set(group, key, event.target.value)} />

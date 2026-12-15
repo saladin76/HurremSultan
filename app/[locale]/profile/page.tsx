@@ -10,6 +10,10 @@ import { subscriptionRequestNavigationCopy } from "@/lib/donations/subscription-
 import { isSettledProfileDonation, profileDonationDate, profileDonationMatchesPeriod, successfulRecurringMonthCount } from "@/lib/minbar/profile-donation-stats";
 import PaymentCards from "@/components/minbar/account/PaymentCards";
 import ReminderManager from "@/components/minbar/account/ReminderManager";
+import MyGifts from "@/components/minbar/account/MyGifts";
+import MyImpact from "@/components/minbar/account/MyImpact";
+import MyFavorites from "@/components/minbar/account/MyFavorites";
+import DeleteAccount from "@/components/minbar/account/DeleteAccount";
 import { SubscriptionCardChange, SubscriptionCardChangeResult } from "@/components/minbar/account/SubscriptionCardChange";
 import { fetchDocument, saveDocument } from "@/lib/minbar/document-download";
 import { useSession, signOut } from "next-auth/react";
@@ -40,6 +44,9 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  Gift,
+  Heart,
+  Sparkles,
   ClipboardList,
   CreditCard,
   ChevronRight,
@@ -187,6 +194,7 @@ const ProfilePage = () => {
   /* A plan the scheduler could not charge needs its own words, not "cancelled". */
   const tRecurring = useTranslations("Recurring");
   const tRemind = useTranslations("reminders");
+  const tAcc = useTranslations("account.nav");
   const { data: session, status: sessionStatus } = useSession();
   const locale = useLocale();
   const isRtl = locale === "ar";
@@ -196,6 +204,9 @@ const ProfilePage = () => {
     { id: "overview", label: subscriptionRequestFollowUp(locale)[11], icon: Receipt, description: t("nav.donationsDesc") },
     { id: "account", label: t("nav.myinfo"), icon: User, description: t("nav.accountDesc") },
     { id: "donations", label: t("nav.donations"), icon: HandHeart, description: t("nav.donationsDesc") },
+    { id: "impact", label: tAcc("impact"), icon: Sparkles, description: tAcc("impactDesc") },
+    { id: "gifts", label: tAcc("gifts"), icon: Gift, description: tAcc("giftsDesc") },
+    { id: "favorites", label: tAcc("favorites"), icon: Heart, description: tAcc("favoritesDesc") },
     { id: "reminders", label: tRemind("tab"), icon: Bell, description: tRemind("noCharge") },
     { id: "subscriptions", label: t("nav.subscriptions"), icon: Repeat, description: t("subscriptions.settingsTableTitle") },
     { id: "cards", label: cardCopy("cardsTitle"), icon: CreditCard, description: cardCopy("cardsNavDescription") },
@@ -552,6 +563,8 @@ const ProfilePage = () => {
             </div>
           </Card>
         </section>
+
+        <DeleteAccount />
       </div>
     );
   };
@@ -1035,6 +1048,12 @@ const ProfilePage = () => {
         return <><SubscriptionCardChangeResult />{renderSubscriptions(currentUser)}</>;
       case "reminders":
         return <ReminderManager />;
+      case "impact":
+        return <MyImpact />;
+      case "gifts":
+        return <MyGifts />;
+      case "favorites":
+        return <MyFavorites />;
       case "cards":
         return <PaymentCards locale={locale} />;
       case "requests":

@@ -5684,3 +5684,10 @@ html[data-mia-drawer="open"] body .mia-scope .cg-launch-wrap[data-draggable] { d
 .mia-scope .mia-locale-bar, .mia-head .mia-locale-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 8px 44px; background: var(--ivory); border-bottom: 1px solid var(--border); font-size: 14px; color: var(--ink); position: relative; }
 .mia-scope .mia-locale-bar a { font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .mia-scope .mia-locale-bar button { position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+/* Dark mode (checklist 11), switched in the footer and kept on the device. The page's colours are
+   inverted with their hues kept; photographs, video, maps and anything painted from an image are
+   inverted back so they show as taken. The root element is the only one a filter can sit on
+   without breaking the fixed header and bars. */
+html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); background: #fff; }
+html[data-theme="dark"] :is(img, video, iframe, canvas, [data-theme-keep], [style*="background-image"]) { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="dark"] :is([data-theme-keep], [style*="background-image"]) :is(img, video, iframe, canvas) { filter: none; }

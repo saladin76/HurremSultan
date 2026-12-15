@@ -222,6 +222,9 @@ function members(role = "ADMIN", live = 0, targetRole = "DONOR") {
     "donorCommunicationProfile",
     "donorLoginIdentity",
     "donorLoginChallenge",
+    "givingReminder",
+    "newsletterSubscriber",
+    "favoriteProject",
   ])
     prisma[name] = { deleteMany: track(name), updateMany: track(name) };
   prisma.$transaction = async (fn: (tx: Row) => Promise<unknown>) => fn(prisma);
@@ -246,6 +249,7 @@ function members(role = "ADMIN", live = 0, targetRole = "DONOR") {
     "@/lib/dashboard/donation-financial-summary": {},
     "@/lib/dashboard/donation-list-privacy": { donationListSafeFields },
     "@/lib/prisma": { prisma },
+    "@/lib/users/close-account": load("lib/users/close-account.ts", { "server-only": {}, "@/lib/prisma": { prisma } }),
   });
   const invoke = (method: string, body: Row = {}) =>
     api[method](

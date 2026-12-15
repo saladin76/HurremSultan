@@ -1014,7 +1014,62 @@
     "totalDonated": "Total Donated",
     "donationCount": "Number of Donations",
     "activeSubs": "Active Recurring Plans",
-    "noActivePlan": "No active recurring plan."
+    "noActivePlan": "No active recurring plan.",
+    "myGifts": {
+      "loading": "Loading…",
+      "failed": "Your gifts could not be loaded. Please try again.",
+      "empty": "You have not given a gift yet.",
+      "giveOne": "Give a gift",
+      "to": "To {name}",
+      "scheduled": "Sent on {date}",
+      "sent": "Sent",
+      "ready": "Ready",
+      "givenOn": "Given on {date}",
+      "open": "View the card",
+      "image": "Card image",
+      "print": "To print (PDF)",
+      "certificate": "Certificate"
+    },
+    "myImpact": {
+      "loading": "Loading…",
+      "failed": "Your impact could not be loaded. Please try again.",
+      "projectsTitle": "Projects you supported",
+      "noProjects": "The projects you give to will appear here.",
+      "times": "{n, plural, one {# donation} other {# donations}}",
+      "lastOn": "last on {date}",
+      "spentTitle": "How your donation is spent",
+      "spentBody": "Every donation goes to the project or cause you chose, carried out by the foundation's team with its field partners. The foundation publishes news of its work and its periodic reports on the site, and you can ask us about any donation at any time.",
+      "newsTitle": "Latest from the foundation"
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "body": "Your name, email, phone, saved cards and reminders are deleted, and you can no longer sign in. Your donations and their receipts are kept without your name, as the law requires.",
+      "button": "Delete my account",
+      "confirmTitle": "Are you sure?",
+      "confirmBody": "This cannot be undone. You will be signed out at once.",
+      "confirm": "Yes, delete my account",
+      "deleting": "Deleting…",
+      "cancel": "Cancel",
+      "activePlans": "You have an active monthly donation. Stop it first under \"Monthly donations\", then delete the account.",
+      "failed": "The account could not be deleted right now. Please try again or contact us."
+    },
+    "nav": {
+      "gifts": "My gifts",
+      "giftsDesc": "The cards you gave and their certificates",
+      "impact": "My impact",
+      "impactDesc": "The projects you supported and the foundation's news",
+      "favorites": "Favourites",
+      "favoritesDesc": "The projects you saved"
+    },
+    "favorites": {
+      "add": "Save to favourites",
+      "remove": "Remove from favourites",
+      "removeShort": "Remove",
+      "donate": "Donate",
+      "empty": "You have not saved any projects yet. Tap the heart on a project page to keep it here.",
+      "loading": "Loading…",
+      "failed": "Your favourites could not be loaded. Please try again."
+    }
   },
   "achievements": {
     "hero": {
@@ -2065,7 +2120,12 @@
     "skipToContent": "Skip to content",
     "localeSuggestText": "This page is available in English.",
     "localeSuggestAction": "View in English",
-    "localeSuggestDismiss": "Close"
+    "localeSuggestDismiss": "Close",
+    "siteMap": "Sitemap",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "board": "Board and management",
+    "sectors": "Our sectors"
   },
   "partner": {
     "metaDescription": "Institutional partnerships with companies, organisations and donor bodies to support Al-Quds and Gaza projects at a wider scale.",
@@ -2472,8 +2532,7 @@
     "calcSummary": "Your Zakat Summary",
     "netZakatable": "Net Zakatable Wealth",
     "zakatDueRate": "Zakat due at 2.5%",
-    "directZakatTo": "Direct Your Zakat to",
-    "spendNote": "Zakat is spent only on its prescribed categories, and the donation type appears as Zakat on the receipt.",
+    "spendNote": "The amount is recorded as zakat on your receipt.",
     "whatIsDue": "What Zakat is Due on",
     "dueNote": "Zakat is due on growing wealth once it reaches the nisab and a lunar year has passed, with due debts deducted.",
     "zakatableFunds": "Wealth Subject to Zakat",
@@ -2540,12 +2599,6 @@
     "verdictNoRate": "Enter the gram price to determine the nisab.",
     "verdictAboveNisab": "Your wealth has reached the nisab, so Zakat is due once a full year has passed on it.",
     "verdictBelowNisab": "Your wealth has not reached the nisab, so no Zakat is due in this calculation.",
-    "target_mostNeeded": "Where the Need is Greatest",
-    "target_zakatPalestine": "Your Zakat for Palestine",
-    "target_reliefQuds": "Relief for Families in Al-Quds",
-    "target_hotMealsGaza": "Hot Meals in Gaza",
-    "target_parcelsGaza": "Food Parcels for Gaza",
-    "target_qudsEducation": "Education Support for Al-Quds Students",
     "zak_cash_title": "Cash and Balances ",
     "zak_cash_text": "What is in your hand and accounts on calculation day.",
     "zak_metal_title": "Gold and Silver ",
@@ -2609,7 +2662,9 @@
     "qcTrade": "Investments & Trade",
     "qcDebts": "Outstanding Liabilities",
     "fld_gold22_label": "22-Karat Gold",
-    "fld_gold22_note": "Counted at 22/24 of the price"
+    "fld_gold22_note": "Counted at 22/24 of the price",
+    "pricesDated": "Gold and silver prices as of {date}",
+    "payZakat": "Pay your zakat now"
   },
   "volunteer": {
     "heroTitle": "Volunteer With Us",
@@ -2842,7 +2897,9 @@
     "commentPh": "Write a prayer or a word of support…",
     "commentSend": "Send",
     "commentSignIn": "Sign in to leave a message",
-    "commentFailed": "Your message could not be sent. Please try again."
+    "commentFailed": "Your message could not be sent. Please try again.",
+    "saveFavorite": "Save to favourites",
+    "removeFavorite": "Remove from favourites"
   },
   "CategoryNav": {
     "showMore": "Show more ({count})",
@@ -3095,6 +3152,12 @@
         "msg1": "O Allah, forgive and have mercy on them, and make this charity a light for them.",
         "msg2": "O Allah, make their grave a garden of Paradise and grant them the reward of this charity."
       },
+      "thanks": {
+        "label": "Thanks",
+        "head": "Thank you, from the heart",
+        "msg1": "In gratitude for your kindness, I gave an ongoing charity in your name. May God reward you.",
+        "msg2": "Words could not repay you, so I made it a charity whose reward stays with you."
+      },
       "none": {
         "label": "With love and appreciation",
         "head": "A gift of goodness",
@@ -3238,7 +3301,14 @@
       "email": "{name}'s email address is not valid",
       "date": "Choose a time at least 5 minutes from now and within a year",
       "generic": "The gift could not be added to the basket. Check the details and try again."
-    }
+    },
+    "cardLang": "Card language",
+    "cardLangNote": "The card is written in this language, whatever the site's language.",
+    "draftMark": "Preview",
+    "qrNote": "Scan to visit the project",
+    "downloadPng": "Download the card image",
+    "downloadPdf": "Download the card to print (PDF)",
+    "downloadFailed": "The file could not be prepared right now. Please try again shortly."
   },
   "sitePages": {
     "bank": {
@@ -3436,7 +3506,8 @@
       "transparencyTitle": "Our accounts and reports",
       "transparencyText": "Our official bank accounts, and activity and impact reports.",
       "banksLink": "Bank accounts",
-      "reportsLink": "Reports"
+      "reportsLink": "Reports",
+      "boardLink": "Board and management"
     },
     "qurbani": {
       "metaTitle": "Qurbani",
@@ -4011,5 +4082,27 @@
     "emailIntro": "You asked to subscribe to our newsletter. Press the button to confirm your email.",
     "emailButton": "Confirm subscription",
     "emailIgnore": "If you didn’t ask for this, ignore this email and we won’t write to you."
+  },
+  "SiteMap": {
+    "title": "Sitemap",
+    "lead": "Every page and project of the site in one place.",
+    "pages": "Pages",
+    "byCause": "Projects by cause",
+    "otherProjects": "Other projects",
+    "gift": "Gift a donation",
+    "videos": "Achievement videos"
+  },
+  "Board": {
+    "title": "Board of trustees and management",
+    "lead": "The people who hold the foundation in trust and run its work.",
+    "boardTitle": "Board of trustees",
+    "executiveTitle": "Executive management",
+    "empty": "The names of the board of trustees and the executive management will be published here soon.",
+    "back": "← About us"
+  },
+  "Sectors": {
+    "title": "Our sectors",
+    "lead": "The fields the foundation works in, each with the causes you can support.",
+    "projects": "{count, plural, =0 {No projects yet} one {# project} other {# projects}}"
   }
 }

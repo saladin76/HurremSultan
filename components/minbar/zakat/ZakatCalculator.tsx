@@ -3,6 +3,9 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 import { decimalAmount } from "@/lib/minbar/numeric-input";
 import { useMemo, useState, type CSSProperties, type ReactElement } from "react";
+import { useRouter } from "next/navigation";
+import { addToCart } from "@/lib/minbar/cart";
+import { useDonationAmount } from "@/hooks/useDonationAmount";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/minbar/ds";
 import { miaPath } from "@/lib/minbar/routes";
@@ -84,18 +87,21 @@ const GROUP_ICONS: Record<string, ReactElement> = {
 const ZAKATABLE = ["cash", "metal", "trade", "shares", "loans", "bizProp"] as const;
 const EXEMPT = ["home", "tools", "furniture", "badDebt", "rentedProp"] as const;
 const FAQS = ["hawl", "metal", "salary", "jewelry", "early", "channels"] as const;
-const TARGETS = ["mostNeeded", "zakatPalestine", "reliefQuds", "hotMealsGaza", "parcelsGaza", "qudsEducation"] as const;
 
 export interface ZakatCalculatorProps {
-  /** Optional daily rates per gram, in USD. */
-  rates?: { gold?: number; silver?: number };
+  /** Rates per gram in USD, set in the dashboard, and the day they were set (YYYY-MM-DD). */
+  rates?: { gold?: number; silver?: number; pricedOn?: string };
+  /** The category bound to the zakat page; "Pay" puts the zakat due there. */
+  zakatCategory?: { id: string; name: string } | null;
   /** Zakat guide PDF, when one is published. */
   guidePdfHref?: string;
   whatsappNumber?: string;
 }
 
-export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = SITE_CONFIG.contact.whatsapp }: ZakatCalculatorProps) {
+export default function ZakatCalculator({ rates, zakatCategory = null, guidePdfHref, whatsappNumber = SITE_CONFIG.contact.whatsapp }: ZakatCalculatorProps) {
   const locale = useLocale();
+  const router = useRouter();
+  const { fromLocal, tooSmall } = useDonationAmount();
   const t = useTranslations("zakat");
   const tCommon = useTranslations("common");
   const { formatLocal: format, code, symbol, rate } = useMinbarMoney();
@@ -106,9 +112,10 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
   const [prices, setPrices] = useState<Record<string, { gold?: string; silver?: string }>>({});
   const [amounts, setAmounts] = useState<Record<string, Record<string, string>>>({});
   const values = amounts[code] ?? EMPTY_VALUES;
-  const goldRate = prices[code]?.gold ?? (rates?.gold && rate ? String(rates.gold * rate) : "");
-  const silverRate = prices[code]?.silver ?? (rates?.silver && rate ? String(rates.silver * rate) : "");
-  const [target, setTarget] = useState<string>(TARGETS[0]);
+  const local = (usd?: number) => (usd && rate ? String(Math.round(usd * rate * 100) / 100) : "");
+  const goldRate = prices[code]?.gold ?? local(rates?.gold);
+  const silverRate = prices[code]?.silver ?? local(rates?.silver);
+  const pricedOn = rates?.pricedOn ? new Date(rates.pricedOn + "T12:00:00Z") : null;
   const [openFaq, setOpenFaq] = useState(0);
 
   const totals = useMemo(
@@ -116,6 +123,14 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
     [values, goldRate, silverRate, mode],
   );
   const aboveNisab = totals.nisab > 0 && totals.net >= totals.nisab;
+  /* The zakat due goes in the basket as one zakat line to the zakat page's category (checklist 102);
+     with no such category the donor picks a project instead. */
+  const payZakat = () => {
+    const given = fromLocal(Math.round(totals.due * 100) / 100);
+    if (!zakatCategory || !(given.usd > 0) || tooSmall(given.usd, given.local)) { router.push(miaPath("projects", locale)); return; }
+    addToCart({ categoryId: zakatCategory.id, title: zakatCategory.name, typeKey: "zakat", freqKey: "once", amount: given.usd, currency: "USD", ...(given.local ? { local: given.local } : {}) });
+    router.push(miaPath("cart", locale));
+  };
   const setField = (key: string, raw: string) =>
     setAmounts((previous) => ({
       ...previous,
@@ -194,7 +209,12 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
             </b>
           </span>
 
-          <span style={{ marginInlineStart: "auto", maxWidth: "46ch", color: "var(--muted)", fontSize: 13, lineHeight: 1.7 }}>{t("nisabNote")}</span>
+          <span style={{ marginInlineStart: "auto", maxWidth: "46ch", display: "grid", gap: 4, color: "var(--muted)", fontSize: 13, lineHeight: 1.7 }}>
+            {pricedOn && !Number.isNaN(pricedOn.getTime()) && (rates?.gold || rates?.silver) ? (
+              <b style={{ color: "var(--deep)" }}>{t("pricesDated", { date: new Intl.DateTimeFormat(locale + "-u-nu-latn", { dateStyle: "long", timeZone: "UTC" }).format(pricedOn) })}</b>
+            ) : null}
+            <span>{t("nisabNote")}</span>
+          </span>
         </div>
       </section>
 
@@ -301,23 +321,8 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
               </b>
             </span>
 
-            <label style={{ display: "grid", gap: 6 }}>
-              <span style={microLabel}>{t("directZakatTo")}</span>
-              <select
-                value={target}
-                onChange={(e) => setTarget(e.target.value)}
-                style={{ height: 44, border: "1px solid var(--border)", background: "#fff", padding: "0 12px", fontFamily: "inherit", fontWeight: 800, fontSize: 14, color: "var(--deep)", cursor: "pointer" }}
-              >
-                {TARGETS.map((id) => (
-                  <option key={id} value={id}>
-                    {t(`target_${id}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <Button variant="primary" href={miaPath("projects", locale)} full style={{ height: 50 }}>
-              {tCommon("donateNow")}
+            <Button variant="primary" full style={{ height: 50 }} disabled={!(totals.due > 0)} onClick={payZakat}>
+              {t("payZakat")}
             </Button>
             <small style={{ color: "var(--muted)", fontSize: 12, lineHeight: 1.75 }}>{t("spendNote")}</small>
           </div>

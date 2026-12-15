@@ -7,10 +7,12 @@
  */
 
 export const GIFT_CHANNELS = ["EMAIL", "WHATSAPP"] as const;
-export const GIFT_OCCASIONS = ["ramadan", "eid", "baby", "wedding", "recovery", "success", "hajj", "memory", "none"] as const;
+export const GIFT_OCCASIONS = ["ramadan", "eid", "baby", "wedding", "recovery", "success", "hajj", "memory", "thanks", "none"] as const;
 export const GIFT_THEMES = ["dome", "night", "ivory", "arabesque", "floral", "calm"] as const;
 export const GIFT_FONTS = ["naskh", "ruqaa", "modern"] as const;
 export const GIFT_LAYOUTS = ["classic", "center", "minimal"] as const;
+/** The languages a card can be written in (the site's locales). */
+export const GIFT_CARD_LANGS = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
 /** The card designed on the gift page; validated here, stored on the line as `giftCard`. */
 export interface GiftCard {
   occasion: (typeof GIFT_OCCASIONS)[number];
@@ -26,6 +28,8 @@ export interface GiftCard {
   headline?: string | null;
   showLogo?: boolean;
   showSeal?: boolean;
+  /** The card's own language, picked apart from the site's; absent on older cards (the page's language). */
+  lang?: (typeof GIFT_CARD_LANGS)[number];
 }
 const SEND_AT_MAX_DAYS = 366;
 export type GiftChannel = (typeof GIFT_CHANNELS)[number];
@@ -119,6 +123,7 @@ export function parseGiftOrder(raw: unknown): GiftParseResult {
     if (typeof c.showLogo === "boolean") extra.showLogo = c.showLogo;
     if (typeof c.showSeal === "boolean") extra.showSeal = c.showSeal;
     if (str(c.headline, 40)) extra.headline = str(c.headline, 40);
+    if ((GIFT_CARD_LANGS as readonly string[]).includes(String(c.lang))) extra.lang = c.lang as GiftCard["lang"];
     card = { occasion, theme, accent, font, signature: str(c.signature, 60) || null, anonymous: c.anonymous === true, ...extra };
   }
 

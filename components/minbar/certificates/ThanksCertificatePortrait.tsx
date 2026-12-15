@@ -53,7 +53,7 @@ export default function ThanksCertificatePortrait({ donorName, copy, verse, duaV
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "end", gap: "3cqw", paddingTop: "3%" }}>
           <div style={{ justifySelf: "start", textAlign: "start", fontSize: "clamp(9px,1.6cqw,12px)", lineHeight: 1.8, color: C.muted }}>
-            {issuedDate && <span><bdi dir="ltr">{serial}</bdi><br />{issuedDate}</span>}
+            {serial || issuedDate ? <span>{serial ? <bdi dir="ltr">{serial}</bdi> : null}{serial && issuedDate ? <br /> : null}{issuedDate}</span> : null}
           </div>
           <div style={{ display: "grid", justifyItems: "center", gap: "0.8cqw" }}>
             <span style={{ fontFamily: display, fontSize: "clamp(13px,3.2cqw,24px)", fontWeight: 700, whiteSpace: "nowrap" }}>{copy.orgName}</span>

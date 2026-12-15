@@ -1,4 +1,5 @@
 "use client";
+import FavoriteButton from "./FavoriteButton";
 
 import { PublicRichText } from "@/components/content/PublicRichText";
 
@@ -133,6 +134,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                   {project.regionLabel}
                 </span>
               ) : null}
+              <FavoriteButton campaignId={project.id} />
             </ProjectHeroMedia>
 
             <div className="pd-project-summary" style={{ display: "grid", gap: 12 }}>

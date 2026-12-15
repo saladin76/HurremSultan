@@ -119,6 +119,7 @@ export function buildThanksDocument(docs: IssuedDocuments, copy: ThanksCopy, loc
     certificateId: docs.thanks.id,
     donationId: docs.donationId,
     serial: docs.thanks.serial,
+    issuedDate: documentDate(docs.thanks.issuedAt, locale),
     donorName: docs.thanks.donorName,
     copy,
     verse: certificateVerse(locale, "baqarah_261"),

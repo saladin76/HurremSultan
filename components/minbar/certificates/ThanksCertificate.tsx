@@ -111,7 +111,7 @@ export default function ThanksCertificate({ donorName, copy, verse, duaVerse, di
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "end", gap: "3cqw", paddingTop: "1.2%" }}>
           <div style={{ justifySelf: "start", textAlign: "start", fontSize: "clamp(9px,1.2cqw,13px)", lineHeight: 1.8, color: C.muted }}>
-            {issuedDate && <span><bdi dir="ltr">{serial}</bdi><br />{issuedDate}</span>}
+            {serial || issuedDate ? <span>{serial ? <bdi dir="ltr">{serial}</bdi> : null}{serial && issuedDate ? <br /> : null}{issuedDate}</span> : null}
           </div>
           <div style={{ display: "grid", justifyItems: "center", gap: "0.4cqw" }}>
             <span style={{ fontFamily: display, fontSize: "clamp(14px,2.4cqw,26px)", fontWeight: 700, whiteSpace: "nowrap" }}>{copy.orgName}</span>

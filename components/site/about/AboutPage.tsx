@@ -236,6 +236,9 @@ export default async function AboutPage({
             <Link href={`${miaPath("news", locale)}?tab=reports`} className={blueChip}>
               {t("reportsLink")}
             </Link>
+            <Link href={miaPath("about", locale, "board")} className={blueChip}>
+              {t("boardLink")}
+            </Link>
           </div>
         </div>
       </section>

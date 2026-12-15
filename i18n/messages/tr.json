@@ -1014,7 +1014,62 @@
     "totalDonated": "Toplam Bağış",
     "donationCount": "Bağış Sayısı",
     "activeSubs": "Aktif Düzenli Bağışlar",
-    "noActivePlan": "Şu anda aktif bir düzenli bağış yok."
+    "noActivePlan": "Şu anda aktif bir düzenli bağış yok.",
+    "myGifts": {
+      "loading": "Yükleniyor…",
+      "failed": "Hediyeleriniz yüklenemedi. Lütfen tekrar deneyin.",
+      "empty": "Henüz bir bağış hediye etmediniz.",
+      "giveOne": "Bağış hediye et",
+      "to": "{name} için",
+      "scheduled": "{date} tarihinde gönderilecek",
+      "sent": "Gönderildi",
+      "ready": "Hazır",
+      "givenOn": "{date} tarihinde",
+      "open": "Kartı gör",
+      "image": "Kart görseli",
+      "print": "Baskı için (PDF)",
+      "certificate": "Sertifika"
+    },
+    "myImpact": {
+      "loading": "Yükleniyor…",
+      "failed": "Etkiniz yüklenemedi. Lütfen tekrar deneyin.",
+      "projectsTitle": "Desteklediğiniz projeler",
+      "noProjects": "Bağış yaptığınız projeler burada görünecek.",
+      "times": "{n} bağış",
+      "lastOn": "son {date}",
+      "spentTitle": "Bağışınız nasıl harcanır",
+      "spentBody": "Her bağış, seçtiğiniz projeye veya alana gider ve vakıf ekibi tarafından saha ortaklarıyla birlikte yürütülür. Vakıf, çalışmalarının haberlerini ve dönemsel raporlarını sitede yayımlar; dilediğiniz zaman herhangi bir bağışınızı bize sorabilirsiniz.",
+      "newsTitle": "Vakıftan son haberler"
+    },
+    "deleteAccount": {
+      "title": "Hesabı sil",
+      "body": "Adınız, e-postanız, telefonunuz, kayıtlı kartlarınız ve hatırlatmalarınız silinir ve artık giriş yapamazsınız. Bağışlarınız ve makbuzları, yasanın gerektirdiği şekilde adınız olmadan saklanır.",
+      "button": "Hesabımı sil",
+      "confirmTitle": "Emin misiniz?",
+      "confirmBody": "Bu işlem geri alınamaz. Hemen oturumunuz kapatılır.",
+      "confirm": "Evet, hesabımı sil",
+      "deleting": "Siliniyor…",
+      "cancel": "Vazgeç",
+      "activePlans": "Devam eden bir aylık bağışınız var. Önce «Aylık bağışlarım» bölümünden durdurun, sonra hesabı silin.",
+      "failed": "Hesap şu anda silinemedi. Lütfen tekrar deneyin veya bize ulaşın."
+    },
+    "nav": {
+      "gifts": "Hediyelerim",
+      "giftsDesc": "Hediye ettiğiniz kartlar ve sertifikaları",
+      "impact": "Etkim",
+      "impactDesc": "Desteklediğiniz projeler ve vakıf haberleri",
+      "favorites": "Favoriler",
+      "favoritesDesc": "Kaydettiğiniz projeler"
+    },
+    "favorites": {
+      "add": "Favorilere ekle",
+      "remove": "Favorilerden çıkar",
+      "removeShort": "Çıkar",
+      "donate": "Bağış yap",
+      "empty": "Henüz proje kaydetmediniz. Bir proje sayfasındaki kalbe dokunarak burada saklayın.",
+      "loading": "Yükleniyor…",
+      "failed": "Favorileriniz yüklenemedi. Lütfen tekrar deneyin."
+    }
   },
   "achievements": {
     "hero": {
@@ -2065,7 +2120,12 @@
     "skipToContent": "İçeriğe geç",
     "localeSuggestText": "Bu sayfa Türkçe olarak da mevcut.",
     "localeSuggestAction": "Türkçe görüntüle",
-    "localeSuggestDismiss": "Kapat"
+    "localeSuggestDismiss": "Kapat",
+    "siteMap": "Site haritası",
+    "darkMode": "Karanlık mod",
+    "lightMode": "Aydınlık mod",
+    "board": "Mütevelli heyeti ve yönetim",
+    "sectors": "Çalışma alanlarımız"
   },
   "partner": {
     "metaDescription": "Kudüs ve Gazze projelerini daha geniş ölçekte desteklemek için şirketler, kuruluşlar ve bağışçı kurumlarla kurumsal ortaklıklar.",
@@ -2472,8 +2532,7 @@
     "calcSummary": "Zekât Özetiniz",
     "netZakatable": "Net Zekâta Tabi Mal",
     "zakatDueRate": "Ödenecek Zekât %2,5",
-    "directZakatTo": "Zekâtını Şuraya Yönlendir",
-    "spendNote": "Zekât yalnızca şer'î kalemlerine harcanır ve makbuzda bağış türü zekât olarak görünür.",
+    "spendNote": "Tutar makbuzunuzda zekât olarak kaydedilir.",
     "whatIsDue": "Zekât Neye Farzdır",
     "dueNote": "Zekât, nisaba ulaşıp üzerinden bir yıl geçen artıcı malda farzdır; vadesi gelmiş borçlar düşülür.",
     "zakatableFunds": "Zekâta Tabi Mallar",
@@ -2540,12 +2599,6 @@
     "verdictNoRate": "Nisabı belirlemek için gram fiyatını girin.",
     "verdictAboveNisab": "Malınız nisaba ulaştı; üzerinden bir yıl geçtiğinde zekât gerekir.",
     "verdictBelowNisab": "Malınız nisaba ulaşmadı; bu hesapta zekât gerekmiyor.",
-    "target_mostNeeded": "İhtiyacın en Çok Olduğu Yer",
-    "target_zakatPalestine": "Filistin İçin Zekâtın",
-    "target_reliefQuds": "Kudüs'te Ailelere Yardım",
-    "target_hotMealsGaza": "Gazze'de Sıcak Yemekler",
-    "target_parcelsGaza": "Gazze Halkına Gıda Kolileri",
-    "target_qudsEducation": "Kudüs Öğrencilerine Eğitim Desteği",
     "zak_cash_title": "Nakit ve Bakiyeler ",
     "zak_cash_text": "Hesap gününde elindeki ve hesaplarındaki tutar.",
     "zak_metal_title": "Altın ve Gümüş ",
@@ -2609,7 +2662,9 @@
     "qcTrade": "Yatırımlar ve Ticaret",
     "qcDebts": "Vadesi Gelen Borçlar",
     "fld_gold22_label": "22 Ayar Altın",
-    "fld_gold22_note": "24 ayar fiyatının 22/24’ü üzerinden hesaplanır"
+    "fld_gold22_note": "24 ayar fiyatının 22/24’ü üzerinden hesaplanır",
+    "pricesDated": "{date} tarihli altın ve gümüş fiyatları",
+    "payZakat": "Zekâtını şimdi ver"
   },
   "volunteer": {
     "heroTitle": "Bizimle Gönüllü Olun",
@@ -2842,7 +2897,9 @@
     "commentPh": "Bir dua ya da destek sözü yazın…",
     "commentSend": "Gönder",
     "commentSignIn": "Mesaj bırakmak için giriş yapın",
-    "commentFailed": "Mesajınız gönderilemedi. Lütfen tekrar deneyin."
+    "commentFailed": "Mesajınız gönderilemedi. Lütfen tekrar deneyin.",
+    "saveFavorite": "Favorilere ekle",
+    "removeFavorite": "Favorilerden çıkar"
   },
   "CategoryNav": {
     "showMore": "Daha fazla göster ({count})",
@@ -3095,6 +3152,12 @@
         "msg1": "Allah'ım onu bağışla ve ona rahmet et; bu sadakayı kabrine nur eyle.",
         "msg2": "Allah'ım kabrini cennet bahçelerinden bir bahçe eyle, bu sadakanın sevabını ona ulaştır."
       },
+      "thanks": {
+        "label": "Teşekkür",
+        "head": "Yürekten teşekkürler",
+        "msg1": "İyiliğine şükran olarak senin adına sadaka-i cariye bağışladım. Allah senden razı olsun.",
+        "msg2": "Sana olan teşekkürümü kelimeler anlatamaz; sevabı sana kalacak bir sadakaya dönüştürdüm."
+      },
       "none": {
         "label": "Sevgi ve takdirle",
         "head": "Hayır hediyesi",
@@ -3238,7 +3301,14 @@
       "email": "{name} için e-posta adresi geçersiz",
       "date": "En az 5 dakika sonrası ve bir yıl içinde bir zaman seçin",
       "generic": "Hediye sepete eklenemedi. Bilgileri kontrol edip tekrar deneyin."
-    }
+    },
+    "cardLang": "Kart dili",
+    "cardLangNote": "Kart, sitenin dili ne olursa olsun bu dilde yazılır.",
+    "draftMark": "Taslak",
+    "qrNote": "Projeyi görmek için kodu okutun",
+    "downloadPng": "Kart görselini indir",
+    "downloadPdf": "Kartı baskı için indir (PDF)",
+    "downloadFailed": "Dosya şu anda hazırlanamadı. Lütfen birazdan tekrar deneyin."
   },
   "sitePages": {
     "bank": {
@@ -3436,7 +3506,8 @@
       "transparencyTitle": "Hesaplarımız ve raporlarımız",
       "transparencyText": "Resmî banka hesapları ile faaliyet ve etki raporları.",
       "banksLink": "Banka hesapları",
-      "reportsLink": "Raporlar"
+      "reportsLink": "Raporlar",
+      "boardLink": "Mütevelli heyeti ve yönetim"
     },
     "qurbani": {
       "metaTitle": "Kurban",
@@ -4011,5 +4082,27 @@
     "emailIntro": "Bültenimize abone olmak istediniz. E-postanızı onaylamak için düğmeye basın.",
     "emailButton": "Aboneliği onayla",
     "emailIgnore": "Bunu siz istemediyseniz bu e-postayı yok sayın; size yazmayacağız."
+  },
+  "SiteMap": {
+    "title": "Site haritası",
+    "lead": "Sitenin tüm sayfaları ve projeleri tek yerde.",
+    "pages": "Sayfalar",
+    "byCause": "Alanlara göre projeler",
+    "otherProjects": "Diğer projeler",
+    "gift": "Bağış hediye et",
+    "videos": "Başarı videoları"
+  },
+  "Board": {
+    "title": "Mütevelli heyeti ve yönetim",
+    "lead": "Vakfın emanetini taşıyan ve çalışmalarını yöneten kişiler.",
+    "boardTitle": "Mütevelli heyeti",
+    "executiveTitle": "İcra yönetimi",
+    "empty": "Mütevelli heyeti ve icra yönetiminin isimleri yakında burada yayımlanacak.",
+    "back": "← Hakkımızda"
+  },
+  "Sectors": {
+    "title": "Çalışma alanlarımız",
+    "lead": "Vakfın çalıştığı alanlar ve her birinde destekleyebileceğiniz konular.",
+    "projects": "{count, plural, =0 {Henüz proje yok} other {# proje}}"
   }
 }

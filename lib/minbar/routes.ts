@@ -55,7 +55,10 @@ export type MinbarRoute =
   | "qurbani"
   | "sheIsTheSupport"
   | "getInvolved"
-  | "about";
+  | "about"
+  /* The readable sitemap (checklist 116); the XML one stays at /sitemap.xml. */
+  | "siteMap"
+  | "sectors";
 /** Canonical slug per page, relative to `/{locale}`. */
 export const SLUGS: Record<MinbarRoute, string> = {
   home: "",
@@ -101,6 +104,8 @@ export const SLUGS: Record<MinbarRoute, string> = {
   sheIsTheSupport: "she-is-the-support",
   getInvolved: "get-involved",
   about: "about-us",
+  siteMap: "site-map",
+  sectors: "our-sectors",
 };
 /**
  * Slugs a page USED to have, per the locale that had them. Nothing links to

@@ -1918,3 +1918,14 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 ## Currencies, checkout consents, failure page (2026-12-15)
 
 - `DonationDialog.chargeLine`, `DonationDialog.chargeNote`, `cart.consents.*` and `DonationFailed.reference` / `referenceHint`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check.
+
+## Gift card, zakat, account, sitemap, dark mode (2026-12-15)
+
+- `giftPage.occasions.thanks`, `giftPage.cardLang` / `cardLangNote` / `draftMark` / `qrNote` / `downloadPng` / `downloadPdf` / `downloadFailed`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check. The card text in each language comes from that language's file, so a fix there changes the printed card too.
+- `zakat.pricesDated`, `zakat.payZakat`, `zakat.spendNote`: same.
+- `account.nav.*` (impact, gifts, favourites), `account.myGifts.*`, `account.myImpact.*`, `account.deleteAccount.*`, `account.favorites.*`, `ProjectExtras.saveFavorite` / `removeFavorite`: same. The delete-account wording has legal weight: have it read in every language.
+- `SiteMap.*`, `navigation.siteMap`, `navigation.darkMode` / `lightMode`: same.
+
+## Board and sectors pages (2026-12-15)
+
+- `Board.*`, `navigation.board`, `sitePages.about.boardLink`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check. "مجلس الأمناء" is rendered as the usual term for a foundation's governing board in each language (Mütevelli heyeti, Kuratorium, Patronato…): confirm the foundation's official names.

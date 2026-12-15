@@ -171,17 +171,37 @@ async function getBrowser(): Promise<Browser> {
   return browser;
 }
 
+type Page = Awaited<ReturnType<Browser["newPage"]>>;
+
+/* Wait for the network to go quiet and for the fonts to be ready: a sheet
+   printed before its web font or artwork arrived would fall back to
+   whatever the machine has. */
+async function loadDocument(page: Page, html: string): Promise<void> {
+  await page.setContent(html, { waitUntil: "load", timeout: 45_000 });
+  await page.waitForNetworkIdle({ idleTime: 500, timeout: 30_000 }).catch(() => undefined);
+  await page.evaluate(() => (document as unknown as { fonts: { ready: Promise<unknown> } }).fonts.ready);
+}
+
+/** Render an HTML document to a PNG of the given CSS size, at `scale` device pixels per CSS pixel. */
+export async function htmlToPng(html: string, size: { width: number; height: number; scale: number }): Promise<Buffer> {
+  const browser = await getBrowser();
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: size.width, height: size.height, deviceScaleFactor: size.scale });
+    await loadDocument(page, html);
+    const png = await page.screenshot({ type: "png", clip: { x: 0, y: 0, width: size.width, height: size.height } });
+    return Buffer.from(png);
+  } finally {
+    await page.close().catch(() => undefined);
+  }
+}
+
 /** Render an HTML document to a PDF buffer. */
 export async function htmlToPdf(html: string, options: PdfOptions): Promise<Buffer> {
   const browser = await getBrowser();
   const page = await browser.newPage();
   try {
-    /* Wait for the network to go quiet and for the fonts to be ready: a sheet
-       printed before its web font or artwork arrived would fall back to
-       whatever the machine has. */
-    await page.setContent(html, { waitUntil: "load", timeout: 45_000 });
-    await page.waitForNetworkIdle({ idleTime: 500, timeout: 30_000 }).catch(() => undefined);
-    await page.evaluate(() => (document as unknown as { fonts: { ready: Promise<unknown> } }).fonts.ready);
+    await loadDocument(page, html);
     const scriptFontReady = await page.evaluate(async () => {
       const root = document.documentElement;
       const family = root.dataset.documentFont;

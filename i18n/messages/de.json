@@ -1014,7 +1014,62 @@
     "totalDonated": "Gesamtspenden",
     "donationCount": "Anzahl der Spenden",
     "activeSubs": "Aktive Dauerspenden",
-    "noActivePlan": "Derzeit keine aktive Dauerspende."
+    "noActivePlan": "Derzeit keine aktive Dauerspende.",
+    "myGifts": {
+      "loading": "Wird geladen…",
+      "failed": "Deine Geschenke konnten nicht geladen werden. Bitte versuche es erneut.",
+      "empty": "Du hast noch keine Spende verschenkt.",
+      "giveOne": "Spende verschenken",
+      "to": "Für {name}",
+      "scheduled": "Wird am {date} gesendet",
+      "sent": "Gesendet",
+      "ready": "Bereit",
+      "givenOn": "Am {date}",
+      "open": "Karte ansehen",
+      "image": "Kartenbild",
+      "print": "Zum Drucken (PDF)",
+      "certificate": "Urkunde"
+    },
+    "myImpact": {
+      "loading": "Wird geladen…",
+      "failed": "Deine Wirkung konnte nicht geladen werden. Bitte versuche es erneut.",
+      "projectsTitle": "Projekte, die du unterstützt hast",
+      "noProjects": "Hier erscheinen die Projekte, die du unterstützt.",
+      "times": "{n, plural, one {# Spende} other {# Spenden}}",
+      "lastOn": "zuletzt am {date}",
+      "spentTitle": "Wie deine Spende verwendet wird",
+      "spentBody": "Jede Spende geht an das Projekt oder den Bereich, den du gewählt hast, und wird vom Team der Stiftung mit ihren Partnern vor Ort umgesetzt. Die Stiftung veröffentlicht Neuigkeiten über ihre Arbeit und ihre regelmäßigen Berichte auf der Website, und du kannst uns jederzeit zu jeder Spende fragen.",
+      "newsTitle": "Neues von der Stiftung"
+    },
+    "deleteAccount": {
+      "title": "Konto löschen",
+      "body": "Dein Name, deine E-Mail, Telefonnummer, gespeicherten Karten und Erinnerungen werden gelöscht, und du kannst dich nicht mehr anmelden. Deine Spenden und Quittungen bleiben ohne deinen Namen erhalten, wie es das Gesetz verlangt.",
+      "button": "Mein Konto löschen",
+      "confirmTitle": "Bist du sicher?",
+      "confirmBody": "Das kann nicht rückgängig gemacht werden. Du wirst sofort abgemeldet.",
+      "confirm": "Ja, mein Konto löschen",
+      "deleting": "Wird gelöscht…",
+      "cancel": "Abbrechen",
+      "activePlans": "Du hast eine laufende monatliche Spende. Beende sie zuerst unter „Monatliche Spenden“ und lösche dann das Konto.",
+      "failed": "Das Konto konnte gerade nicht gelöscht werden. Bitte versuche es erneut oder kontaktiere uns."
+    },
+    "nav": {
+      "gifts": "Meine Geschenke",
+      "giftsDesc": "Die verschenkten Karten und ihre Urkunden",
+      "impact": "Meine Wirkung",
+      "impactDesc": "Die unterstützten Projekte und Neuigkeiten der Stiftung",
+      "favorites": "Favoriten",
+      "favoritesDesc": "Die Projekte, die du gespeichert hast"
+    },
+    "favorites": {
+      "add": "Zu Favoriten hinzufügen",
+      "remove": "Aus Favoriten entfernen",
+      "removeShort": "Entfernen",
+      "donate": "Spenden",
+      "empty": "Du hast noch keine Projekte gespeichert. Tippe auf das Herz auf einer Projektseite, um es hier zu behalten.",
+      "loading": "Wird geladen…",
+      "failed": "Deine Favoriten konnten nicht geladen werden. Bitte versuche es erneut."
+    }
   },
   "achievements": {
     "hero": {
@@ -2065,7 +2120,12 @@
     "skipToContent": "Zum Inhalt springen",
     "localeSuggestText": "Diese Seite ist auch auf Deutsch verfügbar.",
     "localeSuggestAction": "Auf Deutsch ansehen",
-    "localeSuggestDismiss": "Schließen"
+    "localeSuggestDismiss": "Schließen",
+    "siteMap": "Sitemap",
+    "darkMode": "Dunkler Modus",
+    "lightMode": "Heller Modus",
+    "board": "Kuratorium und Leitung",
+    "sectors": "Unsere Bereiche"
   },
   "partner": {
     "metaDescription": "Institutionelle Partnerschaften mit Unternehmen, Organisationen und Geberinstitutionen zur breiteren Unterstützung der Projekte in Al-Quds und Gaza.",
@@ -2472,8 +2532,7 @@
     "calcSummary": "Ihre Zakat-Übersicht",
     "netZakatable": "Zakatpflichtiges Nettovermögen",
     "zakatDueRate": "Fällige Zakat 2,5 %",
-    "directZakatTo": "Ihre Zakat Richten an",
-    "spendNote": "Zakat wird ausschließlich für ihre vorgeschriebenen Kategorien verwendet; die Spendenart erscheint auf dem Beleg als Zakat.",
+    "spendNote": "Der Betrag wird auf Ihrer Quittung als Zakat ausgewiesen.",
     "whatIsDue": "Worauf Zakat Fällig Ist",
     "dueNote": "Zakat ist auf wachsendes Vermögen fällig, sobald es den Nisab erreicht und ein Mondjahr vergangen ist; fällige Schulden werden abgezogen.",
     "zakatableFunds": "Zakatpflichtiges Vermögen",
@@ -2540,12 +2599,6 @@
     "verdictNoRate": "Geben Sie den Grammpreis ein, um den Nisab zu bestimmen.",
     "verdictAboveNisab": "Ihr Vermögen hat den Nisab erreicht; Zakat ist nach einem vollen Mondjahr fällig.",
     "verdictBelowNisab": "Ihr Vermögen hat den Nisab nicht erreicht; in dieser Berechnung ist keine Zakat fällig.",
-    "target_mostNeeded": "Wo der Bedarf am größten ist",
-    "target_zakatPalestine": "Ihre Zakat Für Palästina",
-    "target_reliefQuds": "Hilfe Für Familien in Al-Quds",
-    "target_hotMealsGaza": "Warme Mahlzeiten in Gaza",
-    "target_parcelsGaza": "Lebensmittelpakete Für Gaza",
-    "target_qudsEducation": "Bildungsförderung Für Schüler in Al-Quds",
     "zak_cash_title": "Bargeld und Guthaben ",
     "zak_cash_text": "Was sich am Berechnungstag in Ihrem Besitz und auf Ihren Konten befindet.",
     "zak_metal_title": "Gold und Silber ",
@@ -2609,7 +2662,9 @@
     "qcTrade": "Investitionen und Handel",
     "qcDebts": "Fällige Verbindlichkeiten",
     "fld_gold22_label": "22-karätiges Gold",
-    "fld_gold22_note": "Wird mit 22/24 des Preises berechnet"
+    "fld_gold22_note": "Wird mit 22/24 des Preises berechnet",
+    "pricesDated": "Gold- und Silberpreise vom {date}",
+    "payZakat": "Zakat jetzt entrichten"
   },
   "volunteer": {
     "heroTitle": "Engagieren Sie sich ehrenamtlich",
@@ -2842,7 +2897,9 @@
     "commentPh": "Schreiben Sie ein Bittgebet oder ein Wort der Unterstützung…",
     "commentSend": "Senden",
     "commentSignIn": "Melden Sie sich an, um eine Nachricht zu hinterlassen",
-    "commentFailed": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+    "commentFailed": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "saveFavorite": "Zu Favoriten hinzufügen",
+    "removeFavorite": "Aus Favoriten entfernen"
   },
   "CategoryNav": {
     "showMore": "Mehr anzeigen ({count})",
@@ -3095,6 +3152,12 @@
         "msg1": "O Allah, vergib ihm und erbarme Dich seiner, und mache diese Spende zu einem Licht für ihn.",
         "msg2": "O Allah, mache sein Grab zu einem Garten des Paradieses und schenke ihm den Lohn dieser Spende."
       },
+      "thanks": {
+        "label": "Dank",
+        "head": "Von Herzen danke",
+        "msg1": "Aus Dankbarkeit für deine Güte habe ich in deinem Namen eine fortlaufende Spende gegeben. Möge Gott dich belohnen.",
+        "msg2": "Worte reichen nicht, um dir zu danken – darum wurde daraus eine Spende, deren Lohn bei dir bleibt."
+      },
       "none": {
         "label": "Mit Liebe und Wertschätzung",
         "head": "Ein Geschenk des Guten",
@@ -3238,7 +3301,14 @@
       "email": "Die E-Mail-Adresse von {name} ist ungültig",
       "date": "Wählen Sie eine Zeit mindestens 5 Minuten ab jetzt und innerhalb eines Jahres",
       "generic": "Das Geschenk konnte nicht in den Warenkorb gelegt werden. Prüfen Sie die Angaben und versuchen Sie es erneut."
-    }
+    },
+    "cardLang": "Sprache der Karte",
+    "cardLangNote": "Die Karte wird in dieser Sprache geschrieben, unabhängig von der Sprache der Website.",
+    "draftMark": "Entwurf",
+    "qrNote": "Scannen, um das Projekt zu sehen",
+    "downloadPng": "Kartenbild herunterladen",
+    "downloadPdf": "Karte zum Drucken herunterladen (PDF)",
+    "downloadFailed": "Die Datei konnte gerade nicht erstellt werden. Bitte versuche es gleich noch einmal."
   },
   "sitePages": {
     "bank": {
@@ -3436,7 +3506,8 @@
       "transparencyTitle": "Unsere Konten und Berichte",
       "transparencyText": "Die offiziellen Bankkonten sowie Tätigkeits- und Wirkungsberichte.",
       "banksLink": "Bankkonten",
-      "reportsLink": "Berichte"
+      "reportsLink": "Berichte",
+      "boardLink": "Kuratorium und Leitung"
     },
     "qurbani": {
       "metaTitle": "Qurbani",
@@ -4011,5 +4082,27 @@
     "emailIntro": "Sie möchten unseren Newsletter abonnieren. Drücken Sie die Schaltfläche, um Ihre E-Mail-Adresse zu bestätigen.",
     "emailButton": "Abonnement bestätigen",
     "emailIgnore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail; wir schreiben Ihnen nicht."
+  },
+  "SiteMap": {
+    "title": "Sitemap",
+    "lead": "Alle Seiten und Projekte der Website an einem Ort.",
+    "pages": "Seiten",
+    "byCause": "Projekte nach Bereich",
+    "otherProjects": "Weitere Projekte",
+    "gift": "Spende verschenken",
+    "videos": "Videos unserer Arbeit"
+  },
+  "Board": {
+    "title": "Kuratorium und Geschäftsführung",
+    "lead": "Die Menschen, die die Stiftung treuhänderisch tragen und ihre Arbeit leiten.",
+    "boardTitle": "Kuratorium",
+    "executiveTitle": "Geschäftsführung",
+    "empty": "Die Namen des Kuratoriums und der Geschäftsführung werden hier bald veröffentlicht.",
+    "back": "← Über uns"
+  },
+  "Sectors": {
+    "title": "Unsere Bereiche",
+    "lead": "Die Felder, in denen die Stiftung arbeitet, jeweils mit den Anliegen, die Sie unterstützen können.",
+    "projects": "{count, plural, =0 {Noch keine Projekte} one {# Projekt} other {# Projekte}}"
   }
 }

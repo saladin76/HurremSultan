@@ -11,6 +11,7 @@ import {
 import { requireAdminSession, isRevenueDashboardUser } from '@/lib/dashboard/api-auth';
 import { donationListSafeFields } from "@/lib/dashboard/donation-list-privacy";
 import { writeAuditLog } from '@/lib/audit-log';
+import { closeAccount } from '@/lib/users/close-account';
 import { getBadgeIdsByUser } from '@/lib/badge-criteria';
 import { PAID_DONATION_FILTER } from '@/lib/dashboard/donation-usd-revenue';
 import { setProfileConsent, upsertProfileForUser } from '@/lib/communication/donor-communication-profile-service';
@@ -506,20 +507,8 @@ export async function PUT(
   }
 }
 
-/** Placeholder identity written over a deleted account. `.invalid` is a reserved
- * TLD, so nothing is ever delivered to it, and the id keeps `email` unique. */
-const DELETED_DONOR_NAME = 'متبرع محذوف';
-function deletedEmailFor(id: string) {
-  return `deleted+${id}@deleted.invalid`;
-}
-
-// DELETE /api/users/[id] - Close an account (admin only).
-//
-// Financial records are append-only, so this never deletes the user row or
-// anything that hangs off it financially. Donations, subscriptions, receipts
-// and certificates keep pointing at the same donorId. What goes is the person:
-// their personal data is overwritten, sign-in is made impossible, and saved
-// cards, OAuth links, sessions and cart are removed.
+// DELETE /api/users/[id] - Close an account (admin only). See `closeAccount`:
+// financial records stay, the person's data goes.
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -534,74 +523,18 @@ export async function DELETE(
       return NextResponse.json({ error: 'You cannot delete your own account' }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { id },
-      select: { id: true, name: true, email: true, role: true },
-    });
-
-    if (!user) {
-      return NextResponse.json(
-        { error: 'User not found' },
-        { status: 404 }
-      );
+    const closed = await closeAccount(id);
+    if (!closed.ok) {
+      if (closed.error === "NOT_FOUND") return NextResponse.json({ error: 'User not found' }, { status: 404 });
+      if (closed.error === "ADMIN_ACCOUNT") return NextResponse.json({ error: "ADMIN_ACCOUNT_CHANGE_ROLE_FIRST" }, { status: 409 });
+      if (closed.error === "ACTIVE_SUBSCRIPTIONS" && closed.livePlans) return NextResponse.json({
+        error: 'ACTIVE_SUBSCRIPTIONS',
+        message: `This donor has ${closed.livePlans} active or paused recurring plan(s). Cancel them before deleting the account.`,
+      }, { status: 409 });
+      return NextResponse.json({ error: closed.error }, { status: 409 });
     }
-
-    if (user.role === "ADMIN") return NextResponse.json({ error: "ADMIN_ACCOUNT_CHANGE_ROLE_FIRST" }, { status: 409 });
-
-    // A live plan would keep charging a card whose owner no longer has an
-    // account to manage it. Cancel it first (the monthly dashboard cancels at
-    // the provider), then close the account.
-    const livePlans = await prisma.subscription.count({
-      where: { donorId: id, status: { in: ['ACTIVE', 'PAUSED'] } },
-    });
-    if (livePlans > 0) {
-      return NextResponse.json(
-        {
-          error: 'ACTIVE_SUBSCRIPTIONS',
-          message: `This donor has ${livePlans} active or paused recurring plan(s). Cancel them before deleting the account.`,
-        },
-        { status: 409 }
-      );
-    }
-
-    const donationCount = await prisma.donation.count({ where: { donorId: id } });
-
-    await prisma.$transaction(async (tx) => {
-      const current = await tx.user.findUnique({ where: { id }, select: { role: true } });
-      if (!current || current.role === "ADMIN") throw new Error("ACCOUNT_CHANGED");
-      if (await tx.subscription.count({ where: { donorId: id, status: { in: ["ACTIVE", "PAUSED"] } } })) throw new Error("ACTIVE_SUBSCRIPTIONS");
-      await tx.account.deleteMany({ where: { userId: id } });
-      await tx.donorLoginIdentity.deleteMany({ where: { userId: id } });
-      await tx.donorLoginChallenge.updateMany({ where: { OR: [{ linkUserId: id }, { invitationUserId: id }] }, data: { consumed: true } });
-      await tx.session.deleteMany({ where: { userId: id } });
-      await tx.cartItem.deleteMany({ where: { userId: id } });
-      // Inactive plans retain their history but cannot reference a removed card.
-      await tx.subscription.updateMany({ where: { donorId: id, status: { notIn: ["ACTIVE", "PAUSED"] } }, data: { paymentCardId: null } });
-      await tx.creditCard.deleteMany({ where: { userId: id } });
-      await tx.donorCommunicationProfile.updateMany({ where: { userId: id }, data: { email: null, phone: null, doNotContact: true, emailOptIn: false, smsOptIn: false, whatsappOptIn: false } });
-      await tx.user.update({
-        where: { id },
-        data: {
-          name: DELETED_DONOR_NAME,
-          email: deletedEmailFor(id),
-          emailVerified: null,
-          image: null,
-          password: null,
-          phone: null,
-          birthdate: null,
-          gender: null,
-          city: null,
-          region: null,
-          clarityId: null,
-          country: null, countryCode: null, countryName: null,
-          registeredAt: null, verifiedAt: null,
-          role: 'DONOR',
-          dashboardPermissions: [],
-          emailNotifications: false,
-          smsNotifications: false,
-        },
-      });
-    });
+    const user = { id, ...closed.previous };
+    const donationCount = closed.donationsKept;
 
     const actor = session!.user;
     await writeAuditLog({
@@ -624,8 +557,6 @@ export async function DELETE(
       { status: 200 }
     );
   } catch (error) {
-    if (error instanceof Error && ["ACCOUNT_CHANGED", "ACTIVE_SUBSCRIPTIONS"].includes(error.message)) return NextResponse.json({ error: error.message }, { status: 409 });
-    if ((error as { code?: string })?.code === "P2034") return NextResponse.json({ error: "ACCOUNT_CHANGED" }, { status: 409 });
     console.error('Error deleting user:', error);
     return NextResponse.json(
       { error: 'Failed to delete user' },

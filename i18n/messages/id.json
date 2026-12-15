@@ -1014,7 +1014,62 @@
     "totalDonated": "Total Donasi",
     "donationCount": "Jumlah Donasi",
     "activeSubs": "Donasi Rutin Aktif",
-    "noActivePlan": "Tidak ada donasi rutin yang aktif."
+    "noActivePlan": "Tidak ada donasi rutin yang aktif.",
+    "myGifts": {
+      "loading": "Memuat…",
+      "failed": "Hadiah Anda tidak dapat dimuat. Coba lagi.",
+      "empty": "Anda belum menghadiahkan donasi.",
+      "giveOne": "Hadiahkan donasi",
+      "to": "Untuk {name}",
+      "scheduled": "Dikirim pada {date}",
+      "sent": "Terkirim",
+      "ready": "Siap",
+      "givenOn": "Pada {date}",
+      "open": "Lihat kartu",
+      "image": "Gambar kartu",
+      "print": "Untuk dicetak (PDF)",
+      "certificate": "Sertifikat"
+    },
+    "myImpact": {
+      "loading": "Memuat…",
+      "failed": "Dampak Anda tidak dapat dimuat. Coba lagi.",
+      "projectsTitle": "Proyek yang Anda dukung",
+      "noProjects": "Proyek yang Anda dukung akan tampil di sini.",
+      "times": "{n} donasi",
+      "lastOn": "terakhir {date}",
+      "spentTitle": "Bagaimana donasi Anda digunakan",
+      "spentBody": "Setiap donasi disalurkan ke proyek atau bidang yang Anda pilih, dilaksanakan oleh tim yayasan bersama mitra lapangannya. Yayasan menerbitkan berita kegiatan dan laporan berkalanya di situs, dan Anda dapat menanyakan donasi apa pun kepada kami kapan saja.",
+      "newsTitle": "Berita terbaru yayasan"
+    },
+    "deleteAccount": {
+      "title": "Hapus akun",
+      "body": "Nama, email, telepon, kartu tersimpan, dan pengingat Anda dihapus, dan Anda tidak dapat masuk lagi. Donasi dan tanda terimanya tetap disimpan tanpa nama Anda, sesuai ketentuan hukum.",
+      "button": "Hapus akun saya",
+      "confirmTitle": "Anda yakin?",
+      "confirmBody": "Tindakan ini tidak dapat dibatalkan. Anda akan langsung keluar.",
+      "confirm": "Ya, hapus akun saya",
+      "deleting": "Menghapus…",
+      "cancel": "Batal",
+      "activePlans": "Anda memiliki donasi bulanan yang aktif. Hentikan dulu di \"Donasi bulanan\", lalu hapus akun.",
+      "failed": "Akun tidak dapat dihapus saat ini. Coba lagi atau hubungi kami."
+    },
+    "nav": {
+      "gifts": "Hadiah saya",
+      "giftsDesc": "Kartu yang Anda hadiahkan dan sertifikatnya",
+      "impact": "Dampak saya",
+      "impactDesc": "Proyek yang Anda dukung dan berita yayasan",
+      "favorites": "Favorit",
+      "favoritesDesc": "Proyek yang Anda simpan"
+    },
+    "favorites": {
+      "add": "Simpan ke favorit",
+      "remove": "Hapus dari favorit",
+      "removeShort": "Hapus",
+      "donate": "Donasi",
+      "empty": "Anda belum menyimpan proyek. Ketuk ikon hati di halaman proyek untuk menyimpannya di sini.",
+      "loading": "Memuat…",
+      "failed": "Favorit Anda tidak dapat dimuat. Coba lagi."
+    }
   },
   "achievements": {
     "hero": {
@@ -2065,7 +2120,12 @@
     "skipToContent": "Lewati ke konten",
     "localeSuggestText": "Halaman ini tersedia dalam Bahasa Indonesia.",
     "localeSuggestAction": "Lihat dalam Bahasa Indonesia",
-    "localeSuggestDismiss": "Tutup"
+    "localeSuggestDismiss": "Tutup",
+    "siteMap": "Peta situs",
+    "darkMode": "Mode gelap",
+    "lightMode": "Mode terang",
+    "board": "Dewan dan manajemen",
+    "sectors": "Sektor kerja kami"
   },
   "partner": {
     "metaDescription": "Kemitraan kelembagaan dengan perusahaan, organisasi, dan lembaga donor untuk mendukung proyek Al-Quds dan Gaza dalam skala yang lebih luas.",
@@ -2472,8 +2532,7 @@
     "calcSummary": "Ringkasan Zakat Anda",
     "netZakatable": "Harta Bersih Yang Wajib Dizakati",
     "zakatDueRate": "Zakat Yang Wajib 2,5%",
-    "directZakatTo": "Salurkan Zakat Anda ke",
-    "spendNote": "Zakat hanya disalurkan pada asnaf yang ditetapkan, dan jenis donasi tercantum sebagai Zakat pada kuitansi.",
+    "spendNote": "Jumlahnya dicatat sebagai zakat di tanda terima Anda.",
     "whatIsDue": "Harta Apa Yang Wajib Dizakati",
     "dueNote": "Zakat wajib atas harta yang berkembang bila mencapai nisab dan telah berlalu satu tahun, setelah dikurangi utang yang jatuh tempo.",
     "zakatableFunds": "Harta Yang Wajib Dizakati",
@@ -2540,12 +2599,6 @@
     "verdictNoRate": "Masukkan harga per gram untuk menentukan nisab.",
     "verdictAboveNisab": "Harta Anda telah mencapai nisab; Zakat wajib setelah genap satu tahun hijriah.",
     "verdictBelowNisab": "Harta Anda belum mencapai nisab; tidak ada Zakat wajib dalam perhitungan ini.",
-    "target_mostNeeded": "Tempat Yang Paling Membutuhkan",
-    "target_zakatPalestine": "Zakat Anda Untuk Palestina",
-    "target_reliefQuds": "Bantuan Keluarga di Al-Quds",
-    "target_hotMealsGaza": "Makanan Hangat di Gaza",
-    "target_parcelsGaza": "Paket Bahan Makanan Untuk Gaza",
-    "target_qudsEducation": "Dukungan Pendidikan Pelajar Al-Quds",
     "zak_cash_title": "Uang Tunai dan Saldo ",
     "zak_cash_text": "Yang ada di tangan dan rekening Anda pada hari perhitungan.",
     "zak_metal_title": "Emas dan Perak ",
@@ -2609,7 +2662,9 @@
     "qcTrade": "Investasi dan Perdagangan",
     "qcDebts": "Kewajiban yang Jatuh Tempo",
     "fld_gold22_label": "Emas 22 karat",
-    "fld_gold22_note": "Dihitung 22/24 dari harga"
+    "fld_gold22_note": "Dihitung 22/24 dari harga",
+    "pricesDated": "Harga emas dan perak per {date}",
+    "payZakat": "Tunaikan zakat sekarang"
   },
   "volunteer": {
     "heroTitle": "Jadi Relawan Bersama Kami",
@@ -2842,7 +2897,9 @@
     "commentPh": "Tulis doa atau kata dukungan…",
     "commentSend": "Kirim",
     "commentSignIn": "Masuk untuk meninggalkan pesan",
-    "commentFailed": "Pesan Anda tidak dapat dikirim. Silakan coba lagi."
+    "commentFailed": "Pesan Anda tidak dapat dikirim. Silakan coba lagi.",
+    "saveFavorite": "Simpan ke favorit",
+    "removeFavorite": "Hapus dari favorit"
   },
   "CategoryNav": {
     "showMore": "Tampilkan lebih banyak ({count})",
@@ -3095,6 +3152,12 @@
         "msg1": "Ya Allah, ampunilah dan rahmatilah dia, dan jadikan sedekah ini cahaya baginya.",
         "msg2": "Ya Allah, jadikan kuburnya taman dari taman-taman surga dan anugerahkan kepadanya pahala sedekah ini."
       },
+      "thanks": {
+        "label": "Terima kasih",
+        "head": "Terima kasih dari hati",
+        "msg1": "Sebagai rasa syukur atas kebaikanmu, aku memberikan sedekah jariyah atas namamu. Semoga Allah membalasmu.",
+        "msg2": "Kata-kata tak cukup membalasmu, maka kujadikan sedekah yang pahalanya untukmu."
+      },
       "none": {
         "label": "Dengan cinta dan penghargaan",
         "head": "Hadiah kebaikan",
@@ -3238,7 +3301,14 @@
       "email": "Alamat email {name} tidak valid",
       "date": "Pilih waktu minimal 5 menit dari sekarang dan dalam waktu satu tahun",
       "generic": "Hadiah tidak dapat ditambahkan ke keranjang. Periksa detailnya dan coba lagi."
-    }
+    },
+    "cardLang": "Bahasa kartu",
+    "cardLangNote": "Kartu ditulis dalam bahasa ini, apa pun bahasa situsnya.",
+    "draftMark": "Pratinjau",
+    "qrNote": "Pindai untuk melihat proyek",
+    "downloadPng": "Unduh gambar kartu",
+    "downloadPdf": "Unduh kartu untuk dicetak (PDF)",
+    "downloadFailed": "Berkas belum dapat disiapkan. Coba lagi sebentar lagi."
   },
   "sitePages": {
     "bank": {
@@ -3436,7 +3506,8 @@
       "transparencyTitle": "Rekening dan laporan kami",
       "transparencyText": "Rekening bank resmi, serta laporan kegiatan dan dampak.",
       "banksLink": "Rekening bank",
-      "reportsLink": "Laporan"
+      "reportsLink": "Laporan",
+      "boardLink": "Dewan dan manajemen"
     },
     "qurbani": {
       "metaTitle": "Qurban",
@@ -4011,5 +4082,27 @@
     "emailIntro": "Anda meminta berlangganan buletin kami. Tekan tombol untuk mengonfirmasi email Anda.",
     "emailButton": "Konfirmasi langganan",
     "emailIgnore": "Jika Anda tidak memintanya, abaikan email ini dan kami tidak akan menghubungi Anda."
+  },
+  "SiteMap": {
+    "title": "Peta situs",
+    "lead": "Semua halaman dan proyek situs di satu tempat.",
+    "pages": "Halaman",
+    "byCause": "Proyek menurut bidang",
+    "otherProjects": "Proyek lainnya",
+    "gift": "Hadiahkan donasi",
+    "videos": "Video pencapaian"
+  },
+  "Board": {
+    "title": "Dewan pembina dan manajemen",
+    "lead": "Orang-orang yang memegang amanah yayasan dan menjalankan kerjanya.",
+    "boardTitle": "Dewan pembina",
+    "executiveTitle": "Manajemen eksekutif",
+    "empty": "Nama-nama dewan pembina dan manajemen eksekutif akan segera dipublikasikan di sini.",
+    "back": "← Tentang kami"
+  },
+  "Sectors": {
+    "title": "Sektor kerja kami",
+    "lead": "Bidang-bidang kerja yayasan, masing-masing dengan program yang bisa Anda dukung.",
+    "projects": "{count, plural, =0 {Belum ada proyek} other {# proyek}}"
   }
 }

@@ -78,7 +78,10 @@ test("scheduled gifts wait for their time, and a sweep sends them", () => {
 
 test("the page is hidden until enabled, the recipient page needs the gift's token, every locale has its texts", () => {
   assert.match(fs.readFileSync("app/[locale]/gift/page.tsx", "utf8"), /if \(!settings\.enabled && !admin\) notFound\(\);/);
-  assert.match(fs.readFileSync("app/[locale]/gift/open/[kind]/[id]/page.tsx", "utf8"), /timingSafeEqual/);
+  assert.match(fs.readFileSync("app/[locale]/gift/open/[kind]/[id]/page.tsx", "utf8"), /loadSentGiftCard\(kind, id, token, locale\)/);
+  // The token is compared in constant time (giftCertificateTokenMatches uses timingSafeEqual).
+  assert.match(fs.readFileSync("lib/minbar/gift-card-sent.ts", "utf8"), /giftCertificateTokenMatches\(giftCertificateToken\(line\.id/);
+  assert.match(fs.readFileSync("lib/donations/gift-certificate-token.ts", "utf8"), /timingSafeEqual/);
   const ar = JSON.parse(fs.readFileSync("i18n/messages/ar.json", "utf8")).giftPage;
   for (const file of fs.readdirSync("i18n/messages").filter(f => f.endsWith(".json"))) {
     const page = JSON.parse(fs.readFileSync(`i18n/messages/${file}`, "utf8")).giftPage;

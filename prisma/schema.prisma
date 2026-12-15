@@ -1982,6 +1982,17 @@ model NewsletterSubscriber {
   @@index([status, createdAt])
 }
 
+/// A project a donor saved ("المفضلة", checklist 110). Ids only: a removed project simply drops out of the list.
+model FavoriteProject {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  campaignId String   @db.ObjectId
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, campaignId])
+  @@index([userId, createdAt])
+}
+
 /// Admin-edited copy and images of the public pages built from the design
 /// (`docs/DESIGN_PORT_AUDIT.md`, section 2). One row per page key
 /// (`lib/site-pages/registry.ts`), plus the row `identity` for the site's

@@ -11,15 +11,39 @@ const SIZES = { s: 15, m: 17, l: 20 } as const;
 export const GIFT_LOGO_SRC = SITE_CONFIG.logo.full.src;
 export const GIFT_SEAL_SRC = SITE_CONFIG.logo.seal;
 
-export type GiftCardLabels = { to: string; from: string; wishes: string; about: string; value: string; backNote: string; number: string; logo: string; seal: string };
+export type GiftCardLabels = { to: string; from: string; wishes: string; about: string; value: string; backNote: string; number: string; logo: string; seal: string; qr?: string };
+
+/** The "draft" bands: on the four edges only, never across the text (checklist item 78). */
+function DraftBands({ text }: { text: string }) {
+  const band: CSSProperties = { position: "absolute", display: "flex", alignItems: "center", justifyContent: "space-around", overflow: "hidden", whiteSpace: "nowrap", background: "rgba(20,14,10,.42)", color: "#FFF6EA", fontFamily: "inherit", fontSize: 10.5, fontWeight: 800, letterSpacing: ".06em", pointerEvents: "none" };
+  const words = Array.from({ length: 6 }, (_, i) => <span key={i}>{text}</span>);
+  return (
+    <div aria-hidden="true" data-draft-mark="1" style={{ position: "absolute", inset: 0, zIndex: 4, pointerEvents: "none" }}>
+      <div style={{ ...band, insetInline: 0, top: 0, height: 18 }}>{words}</div>
+      <div style={{ ...band, insetInline: 0, bottom: 0, height: 18 }}>{words}</div>
+      <div style={{ ...band, top: 18, bottom: 18, left: 0, width: 18, flexDirection: "column", writingMode: "vertical-rl" }}>{words.slice(0, 4)}</div>
+      <div style={{ ...band, top: 18, bottom: 18, right: 0, width: 18, flexDirection: "column", writingMode: "vertical-rl" }}>{words.slice(0, 4)}</div>
+    </div>
+  );
+}
 
 /**
  * The gift card as designed (canvas "صفحة الإهداء"): the site logo on top, the text centred in
  * the middle, the giver and the gold seal at the foot. Used by the gift page (live preview) and by
  * the page the recipient opens; it renders the stored `giftCard` exactly, older cards included.
  */
-export default function GiftCardView({ height, card, head, to, message, giftName, sign, kicker, side, labels, showValue }: {
+export default function GiftCardView({ height, card, head, to, message, giftName, sign, kicker, side, labels, showValue, dir, project, qr, contact, draft }: {
   height: number; card: GiftCard; head: string; to: string; message: string; giftName: string; sign: string; kicker: string; side: "front" | "back"; labels: GiftCardLabels; showValue: boolean;
+  /** The card's own writing direction (its language), apart from the page's. */
+  dir?: "rtl" | "ltr";
+  /** The project behind the gift, when its name differs from the gift's. */
+  project?: string;
+  /** A QR code (see `qrSvgPath`) that opens the project page. */
+  qr?: { size: number; d: string } | null;
+  /** The foundation's phone and website, on the back. */
+  contact?: string;
+  /** Set before payment: the "draft" word on the four edges. */
+  draft?: string;
 }) {
   const look = CARD_THEMES[card.theme] ?? CARD_THEMES.dome;
   const accent = card.accent === 1 || card.accent === 2 ? card.accent : 0;
@@ -34,7 +58,7 @@ export default function GiftCardView({ height, card, head, to, message, giftName
   const rule: CSSProperties = { flex: "1 1 auto", maxWidth: 70, height: 1, background: gold, opacity: 0.7 };
   const id = "gc" + card.theme + accent;
   return (
-    <div style={{ position: "relative", overflow: "hidden", height, padding: "24px 24px 20px", boxSizing: "border-box", borderRadius: 20, background: bg, color: ink,
+    <div dir={dir} style={{ position: "relative", overflow: "hidden", height, padding: "24px 24px 20px", boxSizing: "border-box", borderRadius: 20, background: bg, color: ink,
       boxShadow: `inset 0 0 0 10px rgba(255,255,255,.04), inset 0 0 0 11px ${gold}88, inset 0 0 0 16px ${gold}44, 0 30px 60px -30px rgba(42,12,8,.75)` }}>
       {pattern ? <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity: look.pattern }}><defs><pattern id={id} width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 3 L26 18 L41 22 L26 26 L22 41 L18 26 L3 22 L18 18 Z" fill="none" stroke={gold} strokeWidth="1" /></pattern></defs><rect width="100%" height="100%" fill={`url(#${id})`} /></svg> : null}
       {!minimal && look.mark === "dome" ? <svg aria-hidden="true" width="150" height="90" viewBox="0 0 150 90" style={{ position: "absolute", left: "50%", bottom: 0, transform: "translateX(-50%)", opacity: 0.16 }}><path d="M10 90 V60 H140 V90 Z M30 60 Q75 0 120 60 Z M73 6 h4 v-6 h-4 Z" fill={gold} /></svg> : null}
@@ -66,12 +90,21 @@ export default function GiftCardView({ height, card, head, to, message, giftName
           {logo}
           <span style={{ color: gold, fontWeight: 700, fontSize: 11.5, letterSpacing: ".12em" }}>{labels.about}</span>
           <b style={{ fontFamily: SERIF, fontSize: 26, color: gold }}>{giftName}</b>
+          {project && project !== giftName ? <span style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.9 }}>{project}</span> : null}
           {showValue ? <span style={{ fontSize: 15, fontWeight: 800 }}>{labels.value}</span> : null}
           <p style={{ margin: 0, maxWidth: "28ch", fontSize: 13.5, lineHeight: 1.8, opacity: 0.9 }}>{labels.backNote}</p>
-          {seal(84)}
-          <span style={{ fontSize: 12, opacity: 0.8 }}>{labels.number}</span>
+          {qr ? (
+            <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              {seal(56)}
+              <svg role="img" aria-label={labels.qr || ""} viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} width={74} height={74} shapeRendering="crispEdges" style={{ display: "block", background: "#fff", borderRadius: 8 }}><path d={qr.d} fill="#1E2530" /></svg>
+            </span>
+          ) : seal(84)}
+          {qr && labels.qr ? <span style={{ fontSize: 11.5, opacity: 0.85 }}>{labels.qr}</span> : null}
+          {labels.number ? <span style={{ fontSize: 12, opacity: 0.8 }}>{labels.number}</span> : null}
+          {contact ? <span dir="ltr" style={{ unicodeBidi: "isolate", fontSize: 11.5, fontWeight: 700, opacity: 0.85, borderTop: `1px solid ${gold}55`, paddingTop: 8 }}>{contact}</span> : null}
         </div>
       )}
+      {draft ? <DraftBands text={draft} /> : null}
     </div>
   );
 }

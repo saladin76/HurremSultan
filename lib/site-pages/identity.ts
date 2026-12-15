@@ -14,6 +14,8 @@ export type SiteIdentity = {
   media: { aboutVideo: string };
   /** Home "impact in numbers": whole numbers as typed, "" hides the counter. Real figures only (checklist 59). */
   impact: { beneficiaries: string; wells: string; mosques: string; countries: string };
+  /** Zakat nisab prices (checklist 103): USD per gram of 24k gold and of silver, and the day they were set. "" = not set. */
+  zakat: { goldUsd: string; silverUsd: string; pricedOn: string };
 };
 
 export const DEFAULT_SITE_IDENTITY: SiteIdentity = {
@@ -27,10 +29,13 @@ export const DEFAULT_SITE_IDENTITY: SiteIdentity = {
   },
   media: { ...SITE_CONFIG.media },
   impact: { beneficiaries: "", wells: "", mosques: "", countries: "" },
+  zakat: { goldUsd: "", silverUsd: "", pricedOn: "" },
 };
 
 const text = (max: number) => z.string().trim().max(max);
 const count = z.string().trim().max(12).refine((v) => v === "" || /^\d{1,12}$/.test(v), "invalid-number");
+const price = z.string().trim().max(12).refine((v) => v === "" || (/^\d{1,6}(\.\d{1,4})?$/.test(v) && Number(v) > 0), "invalid-price");
+const day = z.string().trim().refine((v) => v === "" || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z"))), "invalid-date");
 const url = z.string().trim().max(500).refine((v) => v === "" || /^https:\/\/[^\s]+$/.test(v), "invalid-url");
 
 export const siteIdentitySchema = z.object({
@@ -50,6 +55,7 @@ export const siteIdentitySchema = z.object({
   }).strict(),
   media: z.object({ aboutVideo: url }).strict(),
   impact: z.object({ beneficiaries: count, wells: count, mosques: count, countries: count }).strict(),
+  zakat: z.object({ goldUsd: price, silverUsd: price, pricedOn: day }).strict(),
 }).strict();
 
 /** Stored row → identity, every field falling back to the default when absent or invalid. */

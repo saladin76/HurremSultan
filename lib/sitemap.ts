@@ -72,7 +72,8 @@ const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: num
     // editions when a row is unpublished. Their real eligible records are
     // emitted by the campaign or super-category shards instead.
     .filter((route) => !NOINDEX_ROUTES.has(route) && !DETAIL_HEADS.has(route)
-      && route !== "ibadanProject")
+      // "Our sectors" is a 404 until the dashboard publishes a sector, so it is not listed.
+      && route !== "ibadanProject" && route !== "sectors")
     .map((route) => ({ path: SLUGS[route] ? `/${SLUGS[route]}` : "", ...(ROUTE_WEIGHTS[route] ?? DEFAULT_WEIGHT), locales: ROUTE_LOCALES[route] })),
   /* Legacy list pages that still serve. */
   { path: "/campaigns", changeFrequency: "daily", priority: 0.9 },
