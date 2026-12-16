@@ -1,22 +1,48 @@
+import { buildManagedPageMetadata } from "@/lib/content-editor/page-seo";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import { ArabicOnly } from "@/components/site/arabic-only";
-import { NewsTabs } from "@/components/pages/news-tabs";
-import { StayInformed } from "@/components/site/stay-informed";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "أنشطتنا", description: "أخبار الميدان، والمدونة، وتقارير الأثر من وقف حُرّم سلطان." };
+import { slugFor } from "@/lib/minbar/routes";
+import { listNews } from "@/lib/minbar/posts";
+import MinbarMessages from "@/components/minbar/MinbarMessages";
+import NewsPage from "@/components/minbar/news/NewsPage";
+import PageBanners from "@/components/minbar/banners/PageBanners";
 
-export default async function NewsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
-  setRequestLocale((await params).locale);
-  const tab = { news: 0, blog: 1, reports: 2 }[(await searchParams).tab ?? "news"] ?? 0;
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+/** The page's own namespaces, on top of the shell bundle. */
+const NAMESPACES = ["homepage"] as const;
+
+/** News changes when an editor publishes, not per request. */
+export const revalidate = 60;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "common" });
+  return buildManagedPageMetadata("news", locale, {
+    title: t("newsTitle"),
+    description: t("newsLead"),
+    path: `/${slugFor("news", locale)}`,
+  });
+}
+
+/**
+ * The newsroom  ported from `Minbar/الأخبار.dc.html`.
+ *
+ * Its copy lives in the shell's `common` namespace, so only `homepage` is
+ * added, for the three closing banners.
+ */
+export default async function News({ params }: Props) {
+  const { locale } = await params;
+  const items = await listNews(locale);
+
   return (
-    <ArabicOnly>
-      <section className="container pt-9 md:pt-16">
-        <span className="font-bold text-pink">أنشطتنا</span>
-        <h1 className="mt-3 text-[clamp(44px,6vw,80px)] font-extrabold leading-none">من الميدان<span className="text-green">.. إليك</span></h1>
-        <NewsTabs initial={tab} />
-      </section>
-      <StayInformed />
-    </ArabicOnly>
+    <MinbarMessages locale={locale} namespaces={NAMESPACES}>
+        <PageBanners locale={locale} page="news" slot="top" />
+      <NewsPage items={items} />
+      <PageBanners locale={locale} page="news" slot="bottom" />
+    </MinbarMessages>
   );
 }

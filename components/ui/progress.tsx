@@ -1,10 +1,28 @@
-import { cn } from "@/lib/utils";
+"use client"
 
-export function Progress({ value, tone = "green", className }: { value: number; tone?: "green" | "pink" | "gold" | "blue"; className?: string }) {
-  const bar = { green: "bg-gradient-to-l from-green to-green-mid", pink: "bg-pink", gold: "bg-gold", blue: "bg-blue" }[tone];
-  return (
-    <div className={cn("h-2 rounded-full bg-green-mint", className)} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-      <div className={cn("h-full rounded-full", bar)} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
-    </div>
-  );
-}
+import * as React from "react"
+import * as ProgressPrimitive from "@radix-ui/react-progress"
+
+import { cn } from "@/lib/utils"
+
+const Progress = React.forwardRef<
+  React.ElementRef<typeof ProgressPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
+>(({ className, value, ...props }, ref) => (
+  <ProgressPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative h-2 w-full overflow-hidden rounded-full bg-primary/20",
+      className
+    )}
+    {...props}
+  >
+    <ProgressPrimitive.Indicator
+      className="h-full w-full flex-1 bg-primary transition-all bg-emerald-700 dark:bg-emerald-500"
+      style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+    />
+  </ProgressPrimitive.Root>
+))
+Progress.displayName = ProgressPrimitive.Root.displayName
+
+export { Progress }

@@ -1,151 +1,167 @@
-import Image from "next/image";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { Hero } from "@/components/home/hero";
-import { QuickDonate } from "@/components/home/quick-donate";
-import { FeaturedDonate } from "@/components/home/featured";
-import { ZakatMini } from "@/components/home/zakat-mini";
-import { ProjectCard } from "@/components/site/project-card";
-import { SectionTitle } from "@/components/site/section-title";
-import { Faq } from "@/components/ui/accordion";
-import { IMG, NISA } from "@/lib/data/images";
-import { getProject } from "@/lib/data/projects";
-import { NEWS } from "@/lib/data/news";
-import { IMPACT_NUMBERS } from "@/lib/data/site";
+import { preload } from "react-dom";
+import { heroPosterSources } from "@/lib/minbar/hero-poster";
+import { buildManagedPageMetadata } from "@/lib/content-editor/page-seo";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SUPPORTED_LOCALES } from "@/lib/locales";
+import { unstable_cache } from "next/cache";
+import { getPublicServerSession } from "@/lib/auth/public-session";
+import { LOCALE_SEO } from "@/lib/seo";
+import { siteIdentitySchemas, withInstitutionalHomeIdentity } from "@/lib/site-identity";
+import type { Locale } from "@/lib/seo";
+import { listProjects, listSlides } from "@/lib/minbar/projects";
+import HeroSlider from "@/components/site/home/HeroSlider";
+import LiveDonationNotice from "@/components/site/home/LiveDonationNotice";
+import SitePage from "@/components/site/SitePage";
+import { getTranslations } from "next-intl/server";
+import { readQuickDonation } from "@/lib/minbar/quick-donation-read";
+import { selectQuickDonationProjectOptions } from "@/lib/minbar/quick-donation-display";
+import { readHomeLayout, resolveHomeLists, visibleSections } from "@/lib/minbar/home-layout-read";
+import MinbarMessages from "@/components/minbar/MinbarMessages";
+import HomePage from "@/components/minbar/home/HomePage";
+import PageBanners from "@/components/minbar/banners/PageBanners";
+import { publicRamadanSettings } from "@/lib/minbar/ramadan-settings-service";
+import { RamadanHomeBanner, RamadanHomeSection } from "@/components/minbar/ramadan/RamadanHome";
+import { withLatn } from "@/lib/i18n/latn";
+import { listCategories } from "@/lib/minbar/categories";
+import { prisma } from "@/lib/prisma";
+import { homeSiteSections } from "@/components/site/home/HomeSiteSections";
 
-const CAMPAIGNS = ["solar-well-6", "bridal-support", "yemen-relief", "gaza-orphans", "install-shelter-tents-gaza", "zakat-palestine"];
-const DOORS = [
-  { href: "/zakat", cls: "bg-green-mint", title: "text-green" },
-  { href: "/waqf", cls: "bg-gold-cream", title: "text-gold-ink" },
-  { href: "/she-is-the-support", cls: "bg-pink-blush", title: "text-pink" },
-];
+/**
+ * Namespaces this page renders, on top of the shell bundle: its own copy, the
+ * official impact figures' labels, and the verse strips (the hero's Al-Isra 1
+ * and the 'Ibādan Lanā banner's Al-Isra 5).
+ */
+const NAMESPACES = ["homepage", "achievements", "quran"] as const;
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+/**
+ * Everything the homepage shows except the visitor's session, read together
+ * and cached per locale for a minute. Uncached, these ~15 MongoDB queries ran
+ * on every visit and kept the server ~1.7 s from sending the first byte
+ * (PageSpeed: LCP breakdown, "time to first byte"). Dashboard edits, raised
+ * amounts and new posts show within 60 s. All of it is plain JSON (strings,
+ * numbers), which `unstable_cache` requires.
+ */
+const cachedHomeData = unstable_cache(
+  async (locale: string) => {
+    const projectsRead = listProjects(locale);
+    const layoutRead = readHomeLayout();
+    const [projects, quick, layout, lists, slides, categories, templates] = await Promise.all([
+      projectsRead,
+      readQuickDonation(),
+      layoutRead,
+      layoutRead.then((l) => resolveHomeLists(locale, l, projectsRead)),
+      listSlides(locale),
+      listCategories(locale),
+      prisma.category
+        .findMany({ where: { pageTemplate: { in: ["zakat", "sheIsTheSupport"] } }, select: { id: true, pageTemplate: true } })
+        .catch(() => []),
+    ]);
+    const quickProjects = selectQuickDonationProjectOptions(quick, projects);
+    const template = (key: string) => templates.find((c) => c.pageTemplate === key)?.id ?? null;
+    const site = {
+      appeal: lists.appeal,
+      appealPicked: lists.appealPicked,
+      campaigns: lists.campaigns,
+      achievements: lists.achievements,
+      projects,
+      categories,
+      templateCategories: { zakat: template("zakat"), sheIsTheSupport: template("sheIsTheSupport") },
+    };
+    /* The hero slider shows only slides with a photo: the design's slide is a photograph. */
+    return { quick, quickProjects, layout, lists, slides: slides.filter((s) => s.image), site };
+  },
+  ["minbar-home-data", "slides-v1", "site-v1"],
+  { revalidate: 60, tags: ["minbar-home"] }
+);
+
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations("home");
-  const c = await getTranslations("common");
-  const quran = getProject("quran-distribution")!;
-  const doors = t.raw("doors") as { title: string; text: string }[];
-  const faqs = t.raw("faqs") as { q: string; a: string }[];
-  const field = [NEWS[1], NEWS[3], NEWS[4]];
+  const seo = LOCALE_SEO[locale as Locale] ?? LOCALE_SEO.en;
+  return withInstitutionalHomeIdentity(await buildManagedPageMetadata("home", locale, {
+    title: seo.title,
+    description: seo.description,
+    path: "/",
+    keywords: seo.keywords,
+  }), locale);
+}
+
+/**
+ * Homepage  the public-site design, ported from
+ * `Minbar/الصفحة الرئيسية.dc.html`.
+ *
+ * Projects are read here rather than fetched from the client so the urgent rail
+ * and the quick-donation bar's destination list are in the first HTML response.
+ * `PRODUCTION_SEO_CONTRACT.md` requires server-rendered metadata and content 
+ * a client-only fetch would leave the homepage's project copy out of the index.
+ */
+export default async function Home({ params }: Props) {
+  const { locale } = await params;
+  // Bots probe /<anything>; the layout 404s them, but the page renders in
+  // parallel and Intl throws on a made-up locale first (RangeError in the logs).
+  if (!(SUPPORTED_LOCALES as readonly string[]).includes(locale)) notFound();
+
+  // Every section's content is read here, in parallel, so the whole homepage is
+  // in the first HTML response rather than filled in by client fetches. Which
+  // sections show, in what order, and which items each list picks are the
+  // dashboard's homepage layout (`lib/minbar/home-layout.ts`); its defaults are
+  // the approved design. The quick-donation select lists whatever its own
+  // settings allow, which may be every project.
+  const [{ quick, quickProjects, layout, lists, slides, site }, session, ramadan] = await Promise.all([
+
+    cachedHomeData(locale),
+    getPublicServerSession(),
+    publicRamadanSettings().catch(() => null),
+  ]);
+  /* The built-in hero's poster is its LCP image; the slider's first photo is preloaded by next/image. */
+  if (!slides.length) {
+    const poster = heroPosterSources(locale);
+    preload(poster.src, { as: "image", imageSrcSet: poster.srcSet, imageSizes: poster.sizes, fetchPriority: "high" });
+  }
+  // Ramadan scheduling on the homepage: each piece has its own dashboard switch and needs the
+  // service itself switched on, so a visitor is never sent to a hidden page.
+  const showRamadanBanner = Boolean(ramadan?.enabled && ramadan.homeBanner), showRamadanSection = Boolean(ramadan?.enabled && ramadan.homeSection);
+  const ramadanProps = ramadan ? (() => {
+    const [y, m, d] = ramadan.startDate.split("-").map(Number), start = Date.UTC(y, m - 1, d);
+    const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+    const daysLeft = Math.ceil((start - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86_400_000);
+    return { locale, hijriYear: ramadan.hijriYear, daysLeft, startDate: ramadan.startDate, startLabel: new Intl.DateTimeFormat(withLatn(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(start)) };
+  })() : null;
+
+  const organisationSchema = siteIdentitySchemas(locale);
+  const sections = visibleSections(layout);
+  const [siteSections, tLive] = await Promise.all([homeSiteSections(locale, site, sections), getTranslations({ locale, namespace: "sitePages.home.live" })]);
 
   return (
     <>
-      <section className="container mt-5 md:mt-7">
-        <Hero />
-        <div className="relative mx-auto -mt-6 hidden max-w-[1040px] flex-wrap justify-around gap-3 rounded-full bg-white px-8 py-4 text-[15px] font-medium shadow-[0_8px_30px_rgba(23,62,72,.08)] md:flex">
-          {(t.raw("trust") as string[]).map((x) => <span key={x}>✓ {x}</span>)}
-        </div>
-        <div className="mt-3 flex flex-wrap justify-center gap-2 text-[13px] md:hidden">
-          {(t.raw("trust") as string[]).slice(0, 3).map((x) => <span key={x} className="rounded-full bg-white px-3 py-1.5">✓ {x}</span>)}
-        </div>
-        <QuickDonate />
-      </section>
-
-      <section className="container mt-14 md:mt-[72px]">
-        <div className="grid grid-cols-1 overflow-hidden rounded-[28px] bg-white shadow-[0_2px_20px_rgba(23,62,72,.06)] md:grid-cols-2">
-          <FeaturedDonate raised={quran.raised!} goal={quran.goal!} />
-          <div className="relative order-first min-h-[240px] md:order-none md:min-h-[460px]">
-            <Image src={IMG.mosque} alt="" fill sizes="(max-width:768px) 100vw, 620px" className="object-cover" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section container">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle title={t("campaigns")} />
-          <Link href="/projects" className="font-bold text-green">{c("allProjects")} ←</Link>
-        </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CAMPAIGNS.map((s) => <ProjectCard key={s} p={getProject(s)!} />)}
-        </div>
-      </section>
-
-      <section className="section container grid grid-cols-1 gap-4 md:grid-cols-3">
-        {doors.map((d, i) => (
-          <Link key={d.title} href={DOORS[i].href} className={`flex flex-col gap-1.5 rounded-[26px] p-7 ${DOORS[i].cls}`}>
-            <b className={`font-display text-[34px] ${DOORS[i].title}`}>{d.title}</b>
-            <span className="text-ink-body">{d.text} ←</span>
-          </Link>
-        ))}
-      </section>
-
-      <section className="relative mt-14 overflow-hidden bg-pink-blush md:mt-[104px]">
-        <svg aria-hidden viewBox="0 0 1440 200" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-40 w-full">
-          <path d="M0 150 C 360 40, 720 220, 1440 60" fill="none" stroke="#C764A6" strokeOpacity=".35" strokeWidth="3" />
-          <path d="M0 180 C 420 90, 860 230, 1440 110" fill="none" stroke="#009879" strokeOpacity=".3" strokeWidth="3" />
-        </svg>
-        <div className="container relative grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-2 md:gap-14 md:py-20">
-          <div className="flex flex-col gap-4">
-            <Image src={NISA} alt="نساء الإحسان" width={110} height={110} className="h-[90px] w-auto self-start md:h-[110px]" />
-            <h2 className="text-[clamp(44px,5.4vw,64px)] font-bold leading-none text-pink">{(await getTranslations("nav"))("hisanad")}</h2>
-            <p className="text-[19px] leading-[1.8]">{t("hisanadText")}</p>
-            <div className="flex flex-wrap gap-2.5">
-              {(t.raw("hisanadChips") as string[]).map((x) => <span key={x} className="rounded-full bg-white px-4 py-2 text-[15px]">{x}</span>)}
-            </div>
-            <div className="mt-1.5 flex flex-wrap gap-3">
-              <Link href="/she-is-the-support#give" className="rounded-full bg-pink px-7 py-3.5 font-bold text-white">{t("hisanadCta")}</Link>
-              <Link href="/she-is-the-support" className="rounded-full border border-pink px-6 py-3.5 text-pink-deep">{t("hisanadMore")}</Link>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <Image src={IMG.women} alt="" width={600} height={600} className="row-span-2 h-[300px] w-full self-center rounded-3xl object-cover" />
-            <Image src={IMG.family} alt="" width={600} height={400} className="h-[200px] w-full rounded-3xl object-cover" />
-            <Image src={IMG.sudan} alt="" width={600} height={400} className="h-[200px] w-full rounded-3xl object-cover object-[70%_50%]" />
-          </div>
-        </div>
-      </section>
-
-      <section className="container mt-14 md:mt-[104px]">
-        <div className="relative overflow-hidden rounded-[28px] bg-green">
-          <Image src={IMG.yemen} alt="" fill sizes="1240px" className="object-cover opacity-20" />
-          <div className="relative grid grid-cols-2 gap-6 p-7 text-white md:grid-cols-4 md:p-14">
-            <div className="col-span-2 mb-3 md:col-span-4">
-              <h2 className="text-[clamp(30px,3.6vw,44px)] font-bold">{t("impactTitle")}</h2>
-              <p className="mt-2 text-[17px] text-green-mint">{t("impactSub")}</p>
-            </div>
-            {(t.raw("impact") as string[]).map((label, i) => (
-              <div key={label}>
-                <div className="font-display text-[clamp(44px,5vw,64px)] font-extrabold" dir="ltr">{IMPACT_NUMBERS[i] ?? "—"}</div>
-                <div className="text-green-mint">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section container"><ZakatMini /></section>
-
-      <section className="section container">
-        <SectionTitle title={t("whereTitle")} className="mb-6" />
-        <div className="flex flex-wrap gap-3">
-          {(t.raw("countries") as string[]).map((x) => <span key={x} className="rounded-full border border-ivory-line bg-white px-5 py-3 text-[17px]">{x}</span>)}
-        </div>
-      </section>
-
-      <section className="container mt-14 md:mt-20">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle title={t("fieldTitle")} />
-          <Link href="/news" className="font-bold text-green">{c("allNews")} ←</Link>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {field.map((n) => (
-            <Link key={n.slug} href={`/blog/${n.slug}`} className="overflow-hidden rounded-[22px] bg-white shadow-card">
-              <Image src={n.img} alt="" width={600} height={380} className="block h-[190px] w-full object-cover" />
-              <div className="p-5" dir="rtl" lang="ar">
-                <span className="text-[13px] font-bold text-green-mid">{n.tag}</span>
-                <h3 className="mt-1.5 text-[22px] font-bold">{n.title}</h3>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section mx-auto max-w-[880px] px-3.5 md:px-6">
-        <h2 className="mb-7 text-center text-[clamp(30px,3.6vw,44px)] font-bold">{t("faqTitle")}</h2>
-        <Faq items={faqs} />
-      </section>
+      {/* `PRODUCTION_SEO_CONTRACT.md` § Structured Data: Organization + WebSite
+          on the homepage only, and nothing describing data the page does not
+          actually show. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
+      />
+      <MinbarMessages locale={locale} namespaces={showRamadanBanner || showRamadanSection ? [...NAMESPACES, "ramadan"] : NAMESPACES}>
+        <HomePage
+          sections={sections}
+          lists={lists}
+          quick={{ config: quick, projects: quickProjects }}
+          banners={{
+            top: <>{showRamadanBanner && ramadanProps ? <RamadanHomeBanner {...ramadanProps} /> : null}<PageBanners locale={locale} page="home" slot="top" /></>,
+            middle: <PageBanners locale={locale} page="home" slot="middle" />,
+            bottom: <PageBanners locale={locale} page="home" slot="bottom" />,
+          }}
+          signedIn={!!session?.user}
+          ramadanSection={showRamadanSection && ramadanProps ? <RamadanHomeSection {...ramadanProps} /> : null}
+          hero={slides.length ? <HeroSlider slides={slides} /> : null}
+          siteSections={siteSections}
+        />
+        <SitePage><LiveDonationNotice labels={{ donated: tLive.raw("donated") as string, close: tLive("close"), label: tLive("label") }} /></SitePage>
+      </MinbarMessages>
     </>
   );
 }

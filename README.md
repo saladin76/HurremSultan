@@ -1,70 +1,106 @@
-# وقف حُرّم سلطان — الموقع الجديد
+# Hürrem Sultan Foundation: site and dashboard
 
-الموقع العام لـ **وقف حُرّم سلطان** ومبادرة **نساء الإحسان**، منفّذ من لوحة التصاميم المعتمدة (هوية «#هي_السند»).
-لوحة التحكم خارج نطاق هذا المستودع.
+The public site (9 languages, Arabic first) and the dashboard of the Hürrem Sultan Foundation.
+It runs on Next.js 16 with Prisma and MongoDB.
 
-## التقنيات
+Before you change code, read [CLAUDE.md](CLAUDE.md), [docs/BASE_PLAN.md](docs/BASE_PLAN.md) and [docs/PORT_PLAN.md](docs/PORT_PLAN.md).
 
-نفس حزمة «منبر الأقصى»، دون أي نقل لهويتها أو محتواها:
+## Requirements
 
-| | |
+- **Node.js 24** (see `engines` in `package.json`).
+- **A MongoDB database that belongs to this project only.**
+  - It must be a replica set (Prisma needs one for transactions). MongoDB Atlas is one; a local `mongod` started with `--replSet` works too.
+  - Never point this app at Minber's database. The seed refuses any `DATABASE_URL` that mentions Minber.
+
+## 1. Environment
+
+```bash
+cp .env.example .env
+```
+
+Fill in at least these:
+
+| Key | What it is |
 |---|---|
-| الإطار | Next.js 16 (App Router، `proxy.ts`) · React 19 · TypeScript strict |
-| التنسيق | Tailwind CSS 3.4 · tailwindcss-animate · مكوّنات بأسلوب shadcn/ui (new-york) · Radix · class-variance-authority |
-| اللغات | next-intl 3.26 — `ar` (افتراضية، RTL) · `tr` · `en`، بمسار `/[locale]` دائمًا |
-| الحالة | zustand (السلة وآخر تبرع، محفوظة في المتصفح) |
+| `DATABASE_URL` | This project's MongoDB, with the database name, e.g. `mongodb+srv://user:pass@cluster/hurrem?retryWrites=true` |
+| `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | Session secret (`openssl rand -base64 32`) and the site URL |
+| `NEXT_PUBLIC_SITE_URL` | The public site URL |
+| `ELASTIC_EMAIL_API_KEY`, `ELASTIC_EMAIL_SENDER_EMAIL`, `ELASTIC_EMAIL_SENDER_NAME` | Email delivery. Sign-in uses a one-time code sent by email, so without these nobody can sign in. They can also be stored later from the dashboard's integration settings. |
 
-> `.npmrc` يضبط `legacy-peer-deps=true` لأن next-intl 3 لا يعلن دعم Next 16 في peer deps (كما في منبر الأقصى).
+| `EXCHANGE_RATE_API_KEY` | Currency rates. Albaraka charges in lira and converts every donation with these rates; on a fresh database the first rates are fetched with this key, so without it Albaraka payments cannot start. |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Needed **at build time** for Stripe card payments (it is baked into the browser code). |
 
-## التشغيل
+The payment gateways (Albaraka, PayFor, Stripe) and the other services are optional for a first run. `.env.example` describes each key.
+
+## 2. Install
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000 → /ar
-npm run typecheck
-npm run build && npm start
 ```
 
-## الخطوط
+`postinstall` generates the two Prisma clients: `prisma/schema.prisma` and `prisma/integration-settings.schema.prisma`.
 
-- العربية (عناوين ونص): **Thmanyah Serif Display** وحده، بخمسة أوزان (Light 300 · Regular 400 · Medium 500 · Bold 700 · Black 900) حسب قائمة التحقق.
-- اللاتينية والتركية: **Barlow / Barlow Condensed** مؤقتًا حتى يرسل الوقف خطه التركي.
-- رخصة ثمانية تسمح بتضمين الخط في موقع مبني، وتمنع جعل ملفاته متاحة للتنزيل من منصة استضافة ملفات؛ والمستودع عام، لذلك `public/fonts/thmanyah/` في `.gitignore`.
-  ضع فيه: `thmanyahserifdisplay-{Light,Regular,Medium,Bold,Black}.woff2`.
-  بدونها يعمل الموقع بخط IBM Plex Sans Arabic (OFL) تلقائيًا.
+## 3. Prepare a fresh database
 
-## الصفحات
-
-| المسار | الصفحة |
-|---|---|
-| `/` | الرئيسية (عربي/تركي/إنجليزي كاملة) — هيرو متحرك، تبرع سريع أسفل الهيرو، حملات، #هي_السند، الأثر، حاسبة مختصرة، الأسئلة |
-| `/projects` · `/project/[slug]` | المشاريع (بحث، تصنيفات، ترتيب، شبكة/قائمة) · صفحة المشروع مع صندوق التبرع وشريط تبرع ثابت على الجوال |
-| `/zakat` | «واحدٌ من أربعين»: وزّع زكاتك (ثانيًا، بمبالغ مقترحة) · المصارف الثمانية · تذكير الحول · الحاسبة (خامسًا، يصلها زر «احسبها معي») |
-| `/waqf` | «الوقف لا يشيخ»: الخط الزمني، مصمّم الوقف ولوحته، دائرة الوقف، سجل الأوقاف |
-| `/she-is-the-support` | حملة #هي_السند: أربع شخصيات وأربعة مشاريع، عهدنا، نساء صنعن الأثر، السفيرات |
-| `/cart` | السلة ← بياناتك ← الدفع ← الشكر (إيصال حيّ يتكوّن أثناء الاختيار) |
-| `/about-us` · `/news` · `/blog/[slug]` · `/get-involved` · `/account` · `/bank-accounts` · `/contact-us` · `/gift` · `/qurbani` · `/search` · `/privacy` | بقية الصفحات المصممة |
-| `/receipt/[ref]` · `/certificate/[ref]` | الإيصال (A4) وشهادة التبرع، جاهزة للطباعة / PDF |
-| `/emails` | معاينة **23 قالب بريد تلقائي** ونسخ واتساب · `GET /api/emails/[key]` يعيد HTML القالب |
-
-صفحات المحتوى غير الرئيسية مكتوبة بالعربية حاليًا؛ في `/tr` و`/en` تظهر داخل واجهة اللغة المختارة باتجاه RTL مع تنبيه.
-
-## البريد التلقائي
-
-`emails/templates.ts` يحوي القوالب (الحدث، التوقيت، العنوان، المحتوى، نسخة واتساب)،
-و`emails/render.ts` يولّد HTML متوافقًا مع عملاء البريد (جداول وأنماط مضمّنة). حقول الدمج مكتوبة «هكذا»:
-
-```ts
-import { getTemplate } from "@/emails/templates";
-import { renderEmail } from "@/emails/render";
-renderEmail(getTemplate("receipt")!, { "الاسم": "مريم", "رقم الإيصال": "HSV-482913" });
+```bash
+SEED_ADMIN_EMAIL=you@example.org npm run db:setup
 ```
 
-## ما هو تجريبي (يُربط بالخادم ولوحة التحكم)
+On Windows PowerShell, set the variable first: `$env:SEED_ADMIN_EMAIL="you@example.org"; npm run db:setup`.
 
-- البيانات في `lib/data/*` (المشاريع والأخبار والأرقام) — مأخوذة من الموقع الحالي، وتُستبدل بواجهة برمجية.
-- الدفع: لا تُرسل أي عملية؛ خطوة الدفع تنهي التدفق محليًا وتحفظ «آخر تبرع» لعرض الإيصال والشهادة.
-- `NISAB_USD`، أسعار الأضاحي وتاريخ العيد في `lib/data/site.ts` قيم مؤقتة.
-- أرقام «أثرنا بالأرقام» فارغة (`—`) حتى تُعتمد.
-- صفحة «حسابي» ببيانات توضيحية، والنماذج (التطوع، التواصل، التذكير) لا ترسل بعد.
-- رمز QR في الإيصال شكل توضيحي؛ الرمز الحقيقي يصدره الخادم.
+`db:setup` runs these steps in order. Each one can also be run on its own:
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `npm run db:push` | Creates the collections and indexes of `prisma/schema.prisma` |
+| 2 | `npm run migrate:integration-settings` | Creates the indexes of the integration-settings store |
+| 3 | `npm run db:indexes` | Creates the indexes the content editor needs |
+| 4 | `npm run db:seed` | Checks the 9 languages and creates the first admin |
+
+Optional, after `db:setup`: `npm run db:seed:design` adds the approved design's categories, projects, news and blog posts, hero slides and home FAQs, all as **drafts** (nothing published, nothing raised). Review and publish them from the dashboard. Running it again never overwrites an admin's edits.
+
+**Automatic emails:** `npm run db:seed:emails` adds the design's thank-you and receipt email, payment-failed email and welcome email in all 9 languages, and turns them on for their events (paid, failed, new account). Safe for production and safe to run again: it never overwrites a template with the same name and never adds a second email for an event that already has one. Edit the texts in Dashboard → Communication → Email templates.
+
+**Local demo data (never production):** `npm run db:seed:demo` runs the design seed, publishes it, and adds made-up donors, donations, a waqf, a gift, a monthly subscription, comments, qurbani share campaigns and two bank accounts with fake IBANs. It only accepts a database on this machine (127.0.0.1 / localhost). It prints two password logins: `admin@demo.local` and `donor@demo.local`. When you run the site against it, blank the payment, email and WhatsApp keys, so nothing is charged or sent.
+
+**About migrations:** MongoDB has no Prisma migration history. The schema is applied with `prisma db push`, and the only migration script kept is the index migration in `prisma/mongodb-migrations/`. The one-off scripts that repaired Minber's old data were removed.
+
+**About the other two schemas:** `prisma/dashboard-foundation.schema.prisma` and `prisma/content-runtime.schema.prisma` are review-only drafts. They are never pushed.
+
+### What the seed does
+
+- **Languages.** It checks that the site has exactly the 9 languages, each with its messages file: `ar` (default, right-to-left), `en`, `fr`, `tr`, `id`, `pt`, `es`, `de`, `ur` (right-to-left). Languages are set in code (`lib/locales.ts`, `i18n/messages/`), not in the database.
+- **Admin.** It creates the first dashboard admin for `SEED_ADMIN_EMAIL`, with role `ADMIN` and the email marked verified. If that user already exists, it is made an admin.
+  - `SEED_ADMIN_NAME` (optional) sets the display name.
+  - `SEED_ADMIN_PASSWORD` (optional, at least 12 characters) sets a password. Passwords are only used by the sign-in inside the donation dialogs; the main sign-in uses an email code.
+- **Safety.** You can run the seed again; it deletes nothing. It stops if the database already holds donations, unless you set `SEED_ALLOW_EXISTING_DATA=1` on purpose.
+
+## 4. Run
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:3000/ar>. To reach the dashboard, sign in at `/ar/auth/signin` with the admin email (a code is emailed to it), then open `/dashboard`.
+
+### Content to add from the dashboard
+
+- **Campaigns and categories.**
+  - Attach a category to the waqf, qurbani and #هي_السند pages: open the category's settings and choose the page.
+  - Qurbani campaigns are share campaigns. Make one per animal and country, and file each one under its country's category too.
+- **Bank accounts:** the IBAN list.
+- **FAQs:** set the "page" field to `waqf` or `qurbani` to show a question on that page.
+- **Booklets:** the about-us catalogue.
+
+## Fonts
+
+The Arabic face, Thmanyah Serif Display, is licensed and cannot be committed. Deploy its five files into `public/fonts/thmanyah/` (see [docs/BRAND.md](docs/BRAND.md)). Until then, Arabic falls back to IBM Plex Sans Arabic.
+
+## Checks before every commit
+
+```bash
+npm run typecheck:baseline   # must stay at 0 errors (NODE_OPTIONS=--max-old-space-size=8192 if memory runs out)
+npm run lint:ci              # must not exceed lint-baseline.json
+```
+
+More tests: `npm run test:integration-settings`, `npm run test:content-editors` and `npm run test:e2e` (Playwright).

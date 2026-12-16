@@ -1,110 +1,158 @@
+import { messagesFor } from "@/i18n/locale-messages";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { ArabicOnly } from "@/components/site/arabic-only";
-import { DonateBox } from "@/components/pages/donate-box";
-import { ShareButtons } from "@/components/pages/share-buttons";
-import { Progress } from "@/components/ui/progress";
-import { IMG } from "@/lib/data/images";
-import { PROJECTS, getProject, pctOf } from "@/lib/data/projects";
-import { formatMoney } from "@/lib/utils";
+import { cache } from "react";
+import { notFound, permanentRedirect } from "next/navigation";
+import { SITE_URL, buildPageMetadata, buildLocalizedAlternates, clipSeoDescription } from "@/lib/seo";
+import {
+  getProject,
+  getProjectSeo,
+} from "@/lib/minbar/projects";
+import { getProjectPageContent } from "@/lib/minbar/project-page-content";
+import { miaPath } from "@/lib/minbar/routes";
+import MinbarMessages from "@/components/minbar/MinbarMessages";
+import ProjectDetail from "@/components/minbar/projects/ProjectDetail";
+import SuperCategoryPage from "@/components/minbar/projects/SuperCategoryPage";
+import { getSuperCategory } from "@/lib/minbar/super-category";
+import PageBanners from "@/components/minbar/banners/PageBanners";
+import { applyEditorialSeo,readPublicEditorialSeo,readPublicEditorialUrls } from '@/lib/content-editor/public-seo';
+import { EditorialFaq } from '@/components/content/EditorialFaq';
+import { withIncomingQuery, type IncomingSearchParams } from '@/lib/minbar/redirect-query';
 
-export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+interface Props {
+  params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<IncomingSearchParams>;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = getProject((await params).slug);
-  return p ? { title: p.title, description: p.summary, openGraph: { images: [p.img] } } : {};
-}
+/** The page's own namespaces, on top of the shell bundle. */
+const NAMESPACES = ["projects", "cart", "homepage", "quran", "ProjectExtras", "Gift", "Fundraiser"] as const;
 
-export default async function ProjectPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ amount?: string }> }) {
+// Metadata and page rendering share these public lookups within one render
+// request only. Do not retain project visibility/translation data across requests.
+const projectForRequest = cache((key: string, locale: string) => getProject(key, locale));
+const superCategoryForRequest = cache((key: string, locale: string) => getSuperCategory(key, locale));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  setRequestLocale(locale);
-  const p = getProject(slug);
-  if (!p) notFound();
-  const amount = Number((await searchParams).amount) || undefined;
-  const gallery = p.gallery ?? [p.img, IMG.water, IMG.mosque, IMG.food];
-  const related = PROJECTS.filter((x) => x.slug !== p.slug && (x.category === p.category || x.weight > 6)).slice(0, 4);
-  const her = p.category === "#هي_السند";
+  const key = decodeURIComponent(slug);
+
+  /* A super category owns this slug ahead of any campaign  the programme
+     pages live under /projects/<slug> and are rows, not files. */
+  // Start the project lookup now, alongside the programme check: each database round trip
+  // is ~130 ms away, so waiting for one before starting the other costs a full trip.
+  // A programme still owns the slug first; then this result is simply not used.
+  const projectLookup = projectForRequest(key, locale);
+  projectLookup.catch(() => undefined);
+  const superCategory = await superCategoryForRequest(key, locale);
+  if (superCategory) {
+    return applyEditorialSeo(buildPageMetadata(locale, {
+      title: superCategory.metaTitle || superCategory.title,
+      description: (superCategory.metaDescription || superCategory.intro || superCategory.subtitle),
+      path: `/${superCategory.slug}`,
+      image: superCategory.heroImage || undefined,
+      imageAlt: superCategory.imageAlt,
+      alternates: buildLocalizedAlternates({ basePath: "", baseSlug: superCategory.baseSlug || superCategory.slug, translations: superCategory.localizations, fallback: superCategory.id, currentLocale: locale, availableLocales: superCategory.availableLocales }),
+      robots: superCategory.availableLocales?.includes(locale) === false ? { index: false, follow: true } : undefined,
+    }),await readPublicEditorialSeo('super-categories',key,locale));
+  }
+
+  const project = await projectLookup;
+  // An unpublished or missing project must not produce indexable metadata 
+  // `PRODUCTION_SEO_CONTRACT.md` requires a real 404, not a soft one.
+  if (!project) return { title: "", robots: { index: false, follow: false } };
+
+  /* What the admin set on the campaign's SEO page wins, for this language;
+     then the localised title, description and cover. A campaign-level OG
+     image is the last resort for the picture only  another language's title
+     would be wrong here. */
+  const [seo, urls, editorialSeo] = await Promise.all([
+    getProjectSeo(project.id, locale),
+    readPublicEditorialUrls("campaigns", project.id),
+    readPublicEditorialSeo("campaigns", project.id, locale),
+  ]);
+  const title = seo.locale.seoTitle || project.title;
+  const meta = buildPageMetadata(locale, {
+    title,
+    imageAlt: project.imageAlt,
+    description: seo.locale.seoDescription || project.text,
+    path: `/${project.slug}`,
+    alternates: urls ? buildLocalizedAlternates({ basePath: "", ...urls, fallback: project.id, currentLocale: locale }) : undefined,
+    robots: !urls?.availableLocales.includes(locale) ? { index: false, follow: true } : undefined,
+    image: seo.locale.ogImage || project.image || seo.campaign.ogImage || undefined,
+    type: "article",
+  });
+  const ogTitle = seo.locale.ogTitle;
+  const ogDescription = seo.locale.ogDescription ? clipSeoDescription(seo.locale.ogDescription, locale, 200) : null;
+  if (ogTitle || ogDescription) {
+    meta.openGraph = { ...meta.openGraph, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}) };
+    meta.twitter = { ...meta.twitter, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}) };
+  }
+  return applyEditorialSeo(meta, editorialSeo);
+}
+
+/**
+ * Project detail, at the site root: `/{locale}/{slug}` (the design's URL scheme).
+ * Every page folder of `app/[locale]` is matched before this dynamic segment, and a
+ * project may not take a page's slug (`lib/minbar/reserved-slugs.ts`). The old
+ * `/{locale}/bagislar/{slug}` 301s here (`lib/minbar/slug-routing.ts`).
+ * Ported from `Minbar/تفاصيل مشروع.dc.html`.
+ *
+ * Everything is read on the server: this page is indexable, and its copy,
+ * figures and breadcrumb all have to be in the first response.
+ */
+export default async function ProjectPage({ params, searchParams }: Props) {
+  const [{ locale, slug }, query] = await Promise.all([params, searchParams]);
+  const key = decodeURIComponent(slug);
+
+  // Start the project lookup now, alongside the programme check: each database round trip
+  // is ~130 ms away, so waiting for one before starting the other costs a full trip.
+  // A programme still owns the slug first; then this result is simply not used.
+  const projectLookup = projectForRequest(key, locale);
+  projectLookup.catch(() => undefined);
+  const superCategory = await superCategoryForRequest(key, locale);
+  if (superCategory) {
+    if (key !== superCategory.slug) permanentRedirect(withIncomingQuery(miaPath("projectDetail", locale, encodeURIComponent(superCategory.slug)), query));
+    return (
+      <MinbarMessages locale={locale} namespaces={NAMESPACES}>
+        <PageBanners locale={locale} page="projectDetail" slot="top" />
+        <SuperCategoryPage page={superCategory} />
+        <EditorialFaq kind="super-categories" contentKey={key} locale={locale}/>
+        <PageBanners locale={locale} page="projectDetail" slot="bottom" />
+      </MinbarMessages>
+    );
+  }
+
+  const project = await projectLookup;
+  if (!project) notFound();
+  if (project.redirectedFrom) {
+    permanentRedirect(withIncomingQuery(
+      miaPath("projectDetail", locale, encodeURIComponent(project.slug)),
+      query,
+    ));
+  }
+
+  const { updates, related, donorCount, comments, gallery } = await getProjectPageContent(project, locale);
+
+  const navigation = messagesFor(locale).navigation as Record<string, string>;
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: navigation.home, item: `${SITE_URL}${miaPath("home", locale)}` },
+      { "@type": "ListItem", position: 2, name: navigation.projects, item: `${SITE_URL}${miaPath("projects", locale)}` },
+      { "@type": "ListItem", position: 3, name: project.title, item: `${SITE_URL}${miaPath("projectDetail", locale, project.slug)}` },
+    ],
+  };
 
   return (
-    <ArabicOnly>
-      <div className="container pt-5 text-sm text-ink-mute">
-        <Link href="/">الرئيسية</Link> / <Link href="/projects">مشاريعنا</Link> / <Link href={`/projects?cat=${encodeURIComponent(p.category)}`}>{p.category}</Link> / <span className="text-ink">{p.title}</span>
-      </div>
-      <section className="container mt-4 flex flex-col items-start gap-8 pb-20 lg:flex-row lg:pb-0">
-        <div className="flex min-w-0 flex-1 flex-col gap-7">
-          <div className="grid grid-cols-3 gap-3">
-            <Image src={gallery[0]} alt="" width={1200} height={700} priority className="col-span-3 h-[260px] w-full rounded-[28px] object-cover md:h-[440px]" />
-            <Image src={gallery[1]} alt="" width={400} height={240} className="h-[90px] w-full rounded-[18px] object-cover md:h-[120px]" />
-            <Image src={gallery[2]} alt="" width={400} height={240} className="h-[90px] w-full rounded-[18px] object-cover md:h-[120px]" />
-            <div className="relative overflow-hidden rounded-[18px]">
-              <Image src={gallery[3]} alt="" width={400} height={240} className="block h-[90px] w-full object-cover md:h-[120px]" />
-              <span className="absolute inset-0 grid place-items-center bg-navy/60 text-sm font-bold text-white">+ فيديو وصور</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-2 text-sm">
-              <span className={her ? "rounded-full bg-pink-blush px-3 py-1 font-bold text-pink-deep" : "rounded-full bg-green-mint px-3 py-1 font-bold text-green"}>{p.category}</span>
-              <span className="rounded-full bg-white px-3 py-1">{p.where}</span>
-              {p.type && <span className="rounded-full bg-gold-cream px-3 py-1 text-gold-ink">{p.type}</span>}
-            </div>
-            <h1 className="text-[clamp(34px,4.4vw,52px)] font-bold leading-[1.1] text-green">{p.title}</h1>
-            <p className="text-lg leading-[1.8] text-ink-body">{p.summary}</p>
-            <ShareButtons title={p.title} />
-          </div>
-
-          <div className="flex flex-col gap-3.5 rounded-3xl bg-white p-6 text-[17px] leading-[1.9] md:p-8">
-            <h2 className="text-[32px] font-bold">عن المشروع</h2>
-            <p>{p.summary}</p>
-            {p.body?.map((b) => <p key={b}>{b}</p>)}
-            <div className="flex flex-wrap items-center gap-4 rounded-[18px] bg-ivory p-3">
-              <Image src={IMG.mosque} alt="" width={96} height={72} className="h-[72px] w-24 rounded-xl object-cover" />
-              <div className="flex flex-1 flex-col"><span className="text-[13px] text-ink-mute">مشروع مرتبط</span><b>تقارير المشاريع المكتملة</b></div>
-              <Link href="/news?tab=reports" className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white">اطّلع</Link>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 rounded-3xl bg-green-mint p-6 md:p-8">
-            <h2 className="text-[32px] font-bold text-green">كيف يُصرف تبرعك؟</h2>
-            <p className="leading-[1.8] text-ink-body">يُصرف تبرعك على المشروع الذي اخترته، وننشر تقارير دورية عن أعمال الوقف.</p>
-            <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {["تبرعك يصل ويصلك إيصال فوري", "التنفيذ في الميدان", "تقارير دورية عن أعمال الوقف"].map((s, i) => (
-                <div key={s} className="rounded-2xl bg-white p-4"><b className="font-display text-[28px] text-pink">0{i + 1}</b><div>{s}</div></div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 rounded-3xl bg-pink-blush px-6 py-7 md:px-8">
-            <div className="min-w-[240px] flex-1"><h3 className="text-[26px] font-bold">اجمع التبرعات لهذا المشروع باسمك</h3><p className="mt-1 text-ink-body">أنشئ صفحتك، وشاركها مع أهلك وأصدقائك، وتابع ما جمعته.</p></div>
-            <Link href="/account?tab=fundraise" className="rounded-full bg-pink px-7 py-3.5 font-bold text-white">أنشئ صفحتك</Link>
-          </div>
-        </div>
-        <DonateBox p={p} initialAmount={amount} />
-      </section>
-
-      <section className="section container">
-        <h2 className="text-[clamp(28px,3.4vw,40px)] font-bold">مشاريع أخرى قد تهمك</h2>
-        <div className="mb-6 mt-2.5 h-1 w-14 rounded bg-pink" />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {related.map((r) => {
-            const rp = pctOf(r);
-            return (
-              <Link key={r.slug} href={`/${r.slug}`} className="overflow-hidden rounded-[20px] bg-white">
-                <Image src={r.img} alt="" width={400} height={260} className="block h-[150px] w-full object-cover" />
-                <div className="flex flex-col gap-2 p-4">
-                  <b className="font-display text-xl leading-tight">{r.title}</b>
-                  {r.goal ? (<><Progress value={rp} tone={r.category === "#هي_السند" ? "pink" : "green"} className="h-1.5" /><span className="text-[13px] text-ink-mute">{formatMoney(r.raised ?? 0, "ar")} · {rp}%</span></>) : <span className="text-[13px] text-ink-mute">{r.note}</span>}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-    </ArabicOnly>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <MinbarMessages locale={locale} namespaces={NAMESPACES}>
+        <PageBanners locale={locale} page="projectDetail" slot="top" />
+        <ProjectDetail project={project} updates={updates} gallery={gallery} related={related} donorCount={donorCount} comments={comments} />
+        <EditorialFaq kind="campaigns" contentKey={project.id} locale={locale}/>
+        <PageBanners locale={locale} page="projectDetail" slot="bottom" />
+      </MinbarMessages>
+    </>
   );
 }
+

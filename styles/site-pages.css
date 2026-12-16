@@ -1,0 +1,20 @@
+@config "../tailwind.site.config.ts";
+@tailwind components;
+@tailwind utilities;
+
+/* Pages rebuilt from the approved design (components/site). See tailwind.site.config.ts. */
+
+/* Home "ابنِ عطاءك بيدك" scene (components/site/home/GiveScene.tsx): day by default, night
+   under the site's dark theme (`<html data-theme="dark">`). */
+.give-scene { --scene-sky-top: #CFE7EE; --scene-sky-bottom: #F6F1E6; --scene-ground: #D9C9A8; }
+.give-scene .scene-night { display: none; }
+:root[data-theme="dark"] .give-scene { --scene-sky-top: #0E2233; --scene-sky-bottom: #24405A; --scene-ground: #5E5443; }
+:root[data-theme="dark"] .give-scene .scene-night { display: inline; }
+:root[data-theme="dark"] .give-scene .scene-day { display: none; }
+
+/* Text contrast, WCAG AA (checklist 140). The identity pink and gold stay for lines, dots
+   and fills; text and filled buttons use deeper shades of the same hues:
+   pink #A84585 is 5.4:1 on white, 5.0:1 on ivory; gold-ink #8A6D12 is 4.9:1 on white. */
+.site-page .text-pink { color: #A84585; }
+.site-page .bg-pink { background-color: #A84585; }
+.site-page .text-gold { color: #8A6D12; }

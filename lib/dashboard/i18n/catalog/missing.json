@@ -1,0 +1,554 @@
+[
+ {
+  "ar": "وجبة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "سلة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "يتيم",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "العيد",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "مولود",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "زواج",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "بنية الشفاء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "نجاح",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "حج وعمرة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "عن روح فقيد",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "محبةً وتقديرًا",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "سقيا ماء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "مياه صالحة للشرب لأسرة محتاجة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "إفطار صائمين",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "وجبات إفطار للصائمين",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "سلة غذائية لأسرة محتاجة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "كفالة طالب تحفيظ",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "لطالب في مراكز تحفيظ القرآن بالقدس",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "كفالة ليتيم محتاج",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx (runtime)"
+  ]
+ },
+ {
+  "ar": "تعذر تحميل إعدادات صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx",
+   "app/api/admin/gift-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "تعذر حفظ إعدادات صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx",
+   "app/api/admin/gift-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "إعدادات صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "القيم المقترحة وهدايا الوقف وهدايا الأثر التي يختار منها المتبرع عند الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "حالة الصفحة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "تفعيل صفحة الإهداء للزوار",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "عند الإيقاف تبقى الصفحة مخفية عن الزوار، ويراها المسؤولون فقط للمعاينة.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "القيم المقترحة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "تظهر في الخطوة الأولى بجانب «قيمة أخرى»، بالدولار.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "بالدولار، مفصولة بفواصل (حتى ثماني قيم)",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "هدايا الوقف",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "بأسعار صفحة الوقف نفسها، ويستلم المُهدى إليه شهادة الوقف باسمه.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "سهم وقفي",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "متر وقفي",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "تُقترح أولًا لهذه النيات",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "هدايا الأثر",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "لكل هدية اسم ووصف قصير يظهران للمتبرع بلغته، ومشروع تُصرف فيه، ونيات تُقترح لها أولًا. قيمتها يختارها المتبرع من القيم المقترحة أو يكتبها.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "هذه هدايا الأثر المقترحة بأسمائها. اختر لكل هدية المشروع الذي تُصرف فيه ثم احفظ، أو احذف ما لا تريده. لا تظهر للزوار قبل الحفظ.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "هدية جديدة",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "إضافة هدية أثر",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "صدقة بالقيمة التي يختارها المتبرع",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "هدية أخيرة في القائمة بلا اسم مشروع ظاهر؛ اختر المشروع الذي تُصرف فيه، أو اتركها فارغة لإخفائها.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "بدون (مخفية)",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/(dashboard)/dashboard/gift/settings/page.tsx"
+  ]
+ },
+ {
+  "ar": "تفعيل صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/gift-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "إيقاف صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/gift-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "تحديث إعدادات صفحة الإهداء",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/gift-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "تفعيل صفحة جدولة رمضان",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/ramadan-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "إيقاف صفحة جدولة رمضان",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/ramadan-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "تغيير تاريخ 1 رمضان إلى {0}",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/ramadan-settings/route.ts (pattern)"
+  ]
+ },
+ {
+  "ar": "تحديث إعدادات جدولة رمضان",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/admin/ramadan-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "الحد الأدنى للتبرع: {0} USD{1}",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/global-settings/route.ts (pattern)"
+  ]
+ },
+ {
+  "ar": "الحد الأدنى حسب الإعداد",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "app/api/global-settings/route.ts (api)"
+  ]
+ },
+ {
+  "ar": "سبب فشل الدفع بلغة المتبرع (للتبرع الفاشل فقط)",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/templates/variable-catalog.ts (runtime)"
+  ]
+ },
+ {
+  "ar": "لم يوافق البنك لأن رصيد البطاقة أو حدّها لا يكفي لهذا المبلغ.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/templates/variable-catalog.ts (runtime)"
+  ]
+ },
+ {
+  "ar": "ما يفعله المتبرع لإكمال تبرعه (للتبرع الفاشل فقط)",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/templates/variable-catalog.ts (runtime)"
+  ]
+ },
+ {
+  "ar": "جرّب مبلغًا أقل أو بطاقة أخرى.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/templates/variable-catalog.ts (runtime)"
+  ]
+ }
+]

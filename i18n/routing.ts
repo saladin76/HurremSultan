@@ -1,8 +1,3 @@
-import { defineRouting } from "next-intl/routing";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/lib/locales";
-
-export const routing = defineRouting({
-  locales: [...SUPPORTED_LOCALES],
-  defaultLocale: DEFAULT_LOCALE,
-  localePrefix: "always",
-});
+export { routing } from "./routing.config";
+export { redirect, usePathname, useRouter } from "./intl-navigation";
+export { Link } from "@/components/CurrencyLink";

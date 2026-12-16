@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { setRequestLocale } from "next-intl/server";
-import { ArabicOnly } from "@/components/site/arabic-only";
-import { AccountPage } from "@/components/pages/account";
-
-export const metadata: Metadata = { title: "حسابي", robots: { index: false } };
-
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  setRequestLocale((await params).locale);
-  return <ArabicOnly><Suspense><AccountPage /></Suspense></ArabicOnly>;
+import { redirect } from "next/navigation";
+import { profileHref } from "@/lib/minbar/profile-navigation";
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+/** The former account summary remains available inside the donor profile. */
+export default async function Account({ params }: { params: Promise<{ locale: string }> }) {
+  redirect(profileHref((await params).locale, "overview"));
 }
