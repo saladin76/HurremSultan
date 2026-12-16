@@ -32,9 +32,9 @@ async function withProvider(
   }
 }
 
-test("the canonical Arabic source has seven distinct target locales", () => {
-  assert.equal(TRANSLATION_TARGET_LOCALES.length, 7);
-  assert.equal(new Set(TRANSLATION_TARGET_LOCALES).size, 7);
+test("the canonical Arabic source has eight distinct target locales", () => {
+  assert.equal(TRANSLATION_TARGET_LOCALES.length, 8);
+  assert.equal(new Set(TRANSLATION_TARGET_LOCALES).size, 8);
   assert.ok(!TRANSLATION_TARGET_LOCALES.includes("ar"));
 });
 
