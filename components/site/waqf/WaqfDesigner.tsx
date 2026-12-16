@@ -119,7 +119,7 @@ export default function WaqfDesigner({ donorName }: { donorName: string | null }
                     <path d={ICONS[key]} />
                   </svg>
                   <b className="font-display text-[16px] md:text-[19px]">{t(`type_${key}`)}</b>
-                  <span className="hidden text-xs opacity-80 sm:block">{t(`typeSub_${key}`)}</span>
+                  <span className="hidden text-xs opacity-90 sm:block">{t(`typeSub_${key}`)}</span>
                 </button>
               ))}
             </div>

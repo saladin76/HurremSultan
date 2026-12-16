@@ -120,7 +120,7 @@ export default function QurbaniPicker({ animals, org }: { animals: QurbaniAnimal
                   className={cn("flex flex-col items-start gap-0.5 rounded-[20px] px-[18px] py-4 text-start", i === an ? "border-2 border-gold bg-gold-cream text-gold-ink" : "border border-ivory-line bg-white")}
                 >
                   <b className="font-display text-2xl">{a.label}</b>
-                  <span className="text-[13px] opacity-85">
+                  <span className="text-[13px]">
                     {shown.max === 1 ? t("animalWhole") : t("animalUpTo", { count: shown.max })} ·{" "}
                     <span dir="ltr" className="[unicode-bidi:isolate]">{price?.label}</span>
                   </span>

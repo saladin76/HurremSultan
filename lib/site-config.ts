@@ -405,7 +405,7 @@ export function brandCssVariables(): string {
     "--gold-2": c.accentDark,
     "--red": c.primary,
     "--red-2": c.primaryDark,
-    "--green": c.primaryMid,
+    "--green": c.primary,
     "--ivory": c.surface,
     "--sand": c.sand,
     "--ink": c.ink,

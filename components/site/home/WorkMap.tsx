@@ -161,7 +161,7 @@ export default function WorkMap({
             onClick={() => pick(i)}
             className={`rounded-full border px-4 py-2.5 text-[16px] ${i === active ? "border-green bg-green text-white" : "border-ivory-line bg-white text-ink"}`}
           >
-            {c.name} <span className={i === active ? "text-white/80" : "text-ink-mute"}>· {c.count}</span>
+            {c.name} <span className={i === active ? "text-white" : "text-ink-body"}>· {c.count}</span>
           </button>
         ))}
       </div>

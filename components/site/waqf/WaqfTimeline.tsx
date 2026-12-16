@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 
 /** The four milestones, their colour (as token classes) and their spot on the desktop curve (% from the start edge, % from the top). */
 const NODES = [
-  { key: "node0", text: "text-gold", border: "border-gold", pos: [92, 46] },
+  { key: "node0", text: "text-gold", border: "border-gold", pos: [88, 46] },
   { key: "node1", text: "text-green", border: "border-green", pos: [64, 62] },
   { key: "node2", text: "text-pink", border: "border-pink", pos: [36, 34] },
-  { key: "node3", text: "text-blue", border: "border-blue", pos: [8, 52] },
+  { key: "node3", text: "text-blue", border: "border-blue", pos: [12, 52] },
 ] as const;
 
 /**
@@ -54,7 +54,7 @@ export default function WaqfTimeline({ registry, gazette }: { registry: string; 
             )}
           >
             <b className={cn("font-display leading-none", x.text, i === node ? "text-[52px]" : "text-[34px]")}>{t(`${x.key}Year`)}</b>
-            <span className="whitespace-nowrap text-sm text-ink-body">{t(`${x.key}Label`)}</span>
+            <span className="max-w-[16ch] text-center text-sm text-ink-body xl:max-w-none xl:whitespace-nowrap">{t(`${x.key}Label`)}</span>
           </button>
         ))}
       </div>

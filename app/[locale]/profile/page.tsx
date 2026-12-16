@@ -13,6 +13,7 @@ import ReminderManager from "@/components/minbar/account/ReminderManager";
 import MyGifts from "@/components/minbar/account/MyGifts";
 import MyImpact from "@/components/minbar/account/MyImpact";
 import MyFavorites from "@/components/minbar/account/MyFavorites";
+import MyFundraisers from "@/components/minbar/account/MyFundraisers";
 import DeleteAccount from "@/components/minbar/account/DeleteAccount";
 import { SubscriptionCardChange, SubscriptionCardChangeResult } from "@/components/minbar/account/SubscriptionCardChange";
 import { fetchDocument, saveDocument } from "@/lib/minbar/document-download";
@@ -46,6 +47,7 @@ import {
   CheckCircle2,
   Gift,
   Heart,
+  Users,
   Sparkles,
   ClipboardList,
   CreditCard,
@@ -207,6 +209,7 @@ const ProfilePage = () => {
     { id: "impact", label: tAcc("impact"), icon: Sparkles, description: tAcc("impactDesc") },
     { id: "gifts", label: tAcc("gifts"), icon: Gift, description: tAcc("giftsDesc") },
     { id: "favorites", label: tAcc("favorites"), icon: Heart, description: tAcc("favoritesDesc") },
+    { id: "fundraisers", label: tAcc("fundraisers"), icon: Users, description: tAcc("fundraisersDesc") },
     { id: "reminders", label: tRemind("tab"), icon: Bell, description: tRemind("noCharge") },
     { id: "subscriptions", label: t("nav.subscriptions"), icon: Repeat, description: t("subscriptions.settingsTableTitle") },
     { id: "cards", label: cardCopy("cardsTitle"), icon: CreditCard, description: cardCopy("cardsNavDescription") },
@@ -1054,6 +1057,8 @@ const ProfilePage = () => {
         return <MyGifts />;
       case "favorites":
         return <MyFavorites />;
+      case "fundraisers":
+        return <MyFundraisers />;
       case "cards":
         return <PaymentCards locale={locale} />;
       case "requests":

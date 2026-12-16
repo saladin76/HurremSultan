@@ -2,6 +2,7 @@ import type { TReaderDocument } from "@usewaypoint/email-builder";
 import { mergeDocument, mergeText, type TemplateContext } from "./variables";
 import { applyAppFont } from "./font";
 import { normalizeEmailAssets } from "./email-assets";
+import { isValidLocale, localeDirection } from "../locales";
 
 /**
  * Lazy-loaded so `@usewaypoint/email-builder` (which runs React.createContext
@@ -82,8 +83,19 @@ export async function renderEmailHtml(
 ): Promise<string> {
   const renderToStaticMarkup = await getRenderer();
   const merged = pruneEmptyVariableBlocks(document, mergeDocument(document, ctx));
-  const raw = renderToStaticMarkup(merged, { rootBlockId: "root" });
+  const raw = withEmailDirection(renderToStaticMarkup(merged, { rootBlockId: "root" }), locale);
   return normalizeEmailAssets(applyAppFont(raw, locale), process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL);
+}
+
+/** The builder renders no direction, so Arabic emails laid out left to right
+ * (punctuation at the wrong end, rows mirrored). Set lang/dir from the language. */
+export function withEmailDirection(html: string, locale?: string | null): string {
+  if (!locale || !isValidLocale(locale)) return html;
+  const dir = localeDirection(locale);
+  const add = (tag: string) => (/\bdir\s*=/.test(tag) ? tag : tag.replace(/^<(html|body)\b/i, `<$1 dir="${dir}"`));
+  return html
+    .replace(/<html\b[^>]*>/i, (tag) => add(/\blang\s*=/.test(tag) ? tag : tag.replace(/^<html\b/i, `<html lang="${locale}"`)))
+    .replace(/<body\b[^>]*>/i, add);
 }
 
 export function renderEmailSubject(subject: string, ctx: TemplateContext): string {

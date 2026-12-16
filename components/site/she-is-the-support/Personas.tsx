@@ -54,7 +54,7 @@ export default function Personas({ personas }: { personas: Persona[] }) {
             </span>
             <span className="font-display text-sm text-pink-deep md:text-lg">{t("she")}</span>
             <b className="text-center font-display text-lg leading-none md:-mt-1.5 md:text-3xl">{p.label}</b>
-            {p.short && <span className="hidden w-full truncate text-center text-[13px] text-ink-mute sm:block">{p.short}</span>}
+            {p.short && <span className="hidden w-full truncate text-center text-[13px] text-ink-body sm:block">{p.short}</span>}
           </button>
         ))}
       </div>

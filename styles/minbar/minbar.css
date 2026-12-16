@@ -5581,6 +5581,9 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 @media (max-width: 767px) {
   .mia-wa-fab { display: none !important; }
   .mia-head .mia-wa-head { display: grid !important; }
+  /* The logo keeps its side and the buttons go to the other edge, as in the approved demo (no gap in the middle of the row). */
+  .mia-head .mia-main-row > .mia-wa-head { margin-inline-start: auto; }
+  .mia-head .mia-main-row > a:first-child { padding-inline-end: 6px; min-height: 44px; }
   .mia-mobile-bottom-nav { transition: translate .25s ease, opacity .25s ease; }
   html[data-mia-scrolling="1"] .mia-mobile-bottom-nav { translate: 0 140%; opacity: 0; pointer-events: none; }
   .mia-scope .cg-launch-wrap { left: 0 !important; right: 0 !important; top: auto !important; inset-inline: 0 !important; align-items: center !important;
@@ -5618,7 +5621,7 @@ div:has(> .rc-seg) { flex-wrap: wrap; }
 .mia-topstrip { position: relative; z-index: 2; background: var(--navy); }
 .mia-topstrip__in { max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .mia-topstrip__in::-webkit-scrollbar { display: none; }
-.mia-topstrip a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; height: 26px; border-radius: 999px; color: var(--brand-primary-soft); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.mia-topstrip a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; min-height: 32px; border-radius: 999px; color: var(--brand-primary-soft); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .mia-topstrip a:hover, .mia-topstrip a:focus-visible { background: rgba(255, 255, 255, .1); color: #fff; }
 .mia-topstrip a svg { color: var(--brand-primary-soft); flex: 0 0 auto; }
 .mia-topstrip a + a::before { content: ""; position: absolute; inset-inline-start: -2px; top: 7px; bottom: 7px; width: 1px; background: rgba(255, 255, 255, .22); }

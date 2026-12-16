@@ -95,7 +95,7 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
           onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false); }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="relative h-[min(600px,135vw)] min-h-[480px] overflow-hidden bg-navy md:h-[min(640px,76vh)] md:min-h-[520px]"
+          className="relative h-[min(600px,135vw)] min-h-[480px] overflow-hidden bg-navy md:mx-[4.4%] md:mt-5 md:h-[min(640px,72vh)] md:min-h-[520px] md:rounded-[36px]"
         >
           {/* Full-width photos (checklist item 45): a slow Ken Burns zoom on the
               current one and a soft crossfade between them. The first loads at
@@ -156,8 +156,10 @@ export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
                     aria-label={t("slider.goTo", { n: k + 1, title: slide.title })}
                     aria-current={k === index ? "true" : undefined}
                     onClick={() => go(k)}
-                    className={`h-2 cursor-pointer rounded-full border-0 p-0 transition-all ${k === index ? "w-8 bg-white" : "w-2 bg-white/40"}`}
-                  />
+                    className="-my-2 flex h-6 cursor-pointer items-center border-0 bg-transparent p-0"
+                  >
+                    <span aria-hidden className={`block h-2 rounded-full transition-all ${k === index ? "w-8 bg-white" : "w-2 bg-white/40"}`} />
+                  </button>
                 ))}
                 <Counter index={index} count={count} className="ms-auto" />
                 <PauseButton paused={paused || reducedMotion} onToggle={toggle} t={t} />

@@ -34,6 +34,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:design": "tsx prisma/seed-design.ts",
     "db:seed:demo": "tsx prisma/seed-demo.ts",
+    "db:seed:emails": "tsx prisma/seed-emails.ts",
     "db:setup": "npm run db:push && npm run migrate:integration-settings && npm run db:indexes && npm run db:seed",
     "exchange-rates:refresh": "tsx scripts/refresh-exchange-rates.ts",
     "cleanup:orphan-donation-items": "tsx scripts/cleanup-orphan-donation-items.ts",
@@ -45,7 +46,8 @@
     "test:payments": "node --import tsx --test tests/payments/*.test.ts tests/reminders/*.test.ts",
     "test:content-editors:browser": "node --import tsx scripts/content-editor-browser-test.mjs",
     "typecheck:content-editor-service": "tsc -p tsconfig.content-editor.json",
-    "preflight:release-metadata": "node scripts/finalize-reviewed-dashboard.mjs --check-runtime"
+    "preflight:release-metadata": "node scripts/finalize-reviewed-dashboard.mjs --check-runtime",
+    "user:make-admin": "node --env-file=.env --import tsx scripts/make-admin.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",

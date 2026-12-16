@@ -10,7 +10,7 @@ One row per item of the foundation's acceptance checklist, by its number in the 
 - **Planned (Round X)**: not built yet; the round is in the plan.
 - **Server**: works behind the page; to be tested on the deployed site.
 
-Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, zakat, account, sitemap, dark mode, board and sectors pages, certificate fix).
+Last updated: 2026-12-16, after Rounds F and G (fundraising pages, emails, accessibility, contrast, leftover Minber texts).
 
 ## 1. Fonts (1–8)
 
@@ -21,8 +21,8 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 | 3 | Weight use (Black/Bold titles, Medium subtitles, Regular text) | Done | `048641c` |
 | 4 | Turkish/Latin font from the foundation | Foundation | Waiting for the font file (see 146) |
 | 5 | Urdu font | Changed | The owner kept 8 languages, without Urdu |
-| 6 | Subtitles never larger than their title | Planned (Round F) | Checked page by page with the content pages |
-| 7 | Kashida only in decorative titles | Planned (Round F) | |
+| 6 | Subtitles never larger than their title | Done | Checked on 18 pages at 1440 and 390 px: no subtitle is larger or heavier than its heading |
+| 7 | Kashida only in decorative titles | Done | No decorative kashida anywhere; the only ـ are the usual بـ/لـ before a number, so search engines and screen readers read clean text |
 | 8 | woff2 with a fallback, no layout jump | Done | `048641c` (`font-display: swap`) |
 
 ## 2. Identity, colours, dark mode (9–14)
@@ -34,7 +34,7 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 | 11 | Optional dark mode from the footer | Done | `aea8d65`: footer switch, kept on the device, applied before paint; photos and videos keep their colours |
 | 12 | Logo, favicon, dark-mode logo | Foundation | A dark-mode logo file is needed |
 | 13 | One spelling of the name | Done | حُرّم everywhere (owner's decision, 2026-12-14) |
-| 14 | One icon set | Planned (Round F) | |
+| 14 | One icon set | Done | Public pages use one line-icon style: lucide (2 px stroke, round caps) and the design's inline SVGs drawn the same way |
 
 ## 3. Header and navigation (15–21)
 
@@ -54,7 +54,7 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 |---|------|--------|------|
 | 22 | Six languages including Urdu | Changed | The owner kept the current 8 (ar, en, fr, tr, id, pt, es, de) |
 | 23 | Direction per language | Done | Arabic RTL, the rest LTR |
-| 24 | Complete translation of every page | Planned (Round F) | New texts are machine-translated, listed in `docs/TRANSLATIONS_TO_REVIEW.md` |
+| 24 | Complete translation of every page | Done | `277717c`: the Minber texts visitors still saw are replaced in all 8 languages, and the old /msharya-alqds-alwqfy page 301s to /waqf. Machine translations are listed in `docs/TRANSLATIONS_TO_REVIEW.md` |
 | 25 | Same paths as the live site, broken ones fixed | Done | `4ef154e`: all 303 live URLs redirect in one step; a test keeps them working |
 | 26 | Suggest the visitor's language, no forced redirect | Done | `b581f2b` |
 | 27 | One agreed term per language | Foundation | Needs the foundation's glossary |
@@ -125,7 +125,7 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 | 67 | Screen-reader description that updates | Done | `0742341` |
 | 68 | Achievements section and videos page | Done | `0974d5d` |
 | 69 | Ihsan ambassadors, real names only | Done | `3edee9e`; hidden until one is published with a name and photo (148) |
-| 70 | Personal fundraising pages | Planned (Round F) | |
+| 70 | Personal fundraising pages | Done | `526e6e0`: a donor opens a page for a project from the project page or their account (/f/<code>), with a goal, a message and a live total |
 | 71 | "كوني سفيرة" invitation | Done | Kept as an extra: the ambassadors section links to it |
 
 ## 10. Gift card (72–81)
@@ -199,7 +199,7 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 |---|------|--------|------|
 | 112 | Every page of the live site, same paths | Done | `4ef154e` |
 | 113 | Board and management page | Foundation | `c8caa07`: the page and Dashboard → Site content → Board are ready; waiting for the members’ photos and bios (149) |
-| 114 | About, vision, donor rights, privacy, contact | Planned (Round F) | |
+| 114 | About, vision, donor rights, privacy, contact | Foundation | The pages exist and are editable in Dashboard → Site pages; the foundation's approved text per language is still needed |
 | 115 | News, blog, videos | Done | Videos page `0974d5d` |
 | 116 | Sitemap page | Done | `aea8d65`: `/site-map`, linked from the footer |
 | 117 | Correct 404 page | Done | Existing |
@@ -211,10 +211,10 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 121 | Friendly language in the donor's language | Planned (Round G) | |
-| 122 | Thank-you and receipt email in the foundation's identity | Planned (Round G) | |
-| 123 | Payment-failed message | Planned (Round G) | |
-| 124 | WhatsApp templates | Planned (Round G) | Needs approved templates from Meta |
+| 121 | Friendly language in the donor's language | Done | `d0832eb`: every email in the donor's language, right to left in Arabic |
+| 122 | Thank-you and receipt email in the foundation's identity | Done | `d0832eb`: thank-you and receipt email in the design's layout (`npm run db:seed:emails`) |
+| 123 | Payment-failed message | Done | `d0832eb`: says nothing was charged, gives the bank's reason and what to do, a retry button and the reference |
+| 124 | WhatsApp templates | Foundation | The WhatsApp sender is ready; it needs the foundation's Meta business account and templates approved by Meta |
 | 125 | SMS in Turkey only, quiet hours | Server | Existing; to test on deploy |
 | 126 | Footer newsletter with explicit consent | Done | `4ae447b` (double opt-in) |
 
@@ -245,11 +245,11 @@ Last updated: 2026-12-15, end of Round E and the start of Round F (gift card, za
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 140 | Colour contrast, light and dark | Planned (Round F) | |
-| 141 | Touch targets about 44 px | Planned (Round F) | |
+| 140 | Colour contrast, light and dark | Done | `951e867`: axe contrast check passes on 14 pages, light and dark |
+| 141 | Touch targets about 44 px | Done | `308c39d`: phone tap areas for the logo, slider dots, top strip and site-map links |
 | 142 | No sideways scrolling on phones | Done | Checked on every page built so far, at 390 px |
-| 143 | Alt text and labels | Planned (Round F) | |
-| 144 | Text zoom to 150% | Planned (Round F) | |
+| 143 | Alt text and labels | Done | `308c39d`: every link and button has a name; every image has alt text |
+| 144 | Text zoom to 150% | Done | `308c39d`: no sideways scroll at 150% on 16 pages |
 | 145 | Speed | Server | |
 
 ## 20. From the foundation (146–161)

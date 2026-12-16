@@ -850,8 +850,21 @@ model Referral {
   cookieExpiryDays Int      @default(30) // 0 = unlimited (cookie lasts ~10 years)
   createdAt        DateTime @default(now())
 
+  /// Personal fundraising page (checklist 70): a donor made this code for one
+  /// project. Null on referral codes the team creates in the dashboard.
+  ownerId     String?  @db.ObjectId
+  campaignId  String?  @db.ObjectId
+  displayName String?
+  title       String?
+  message     String?
+  goalUSD     Float?
+  active      Boolean  @default(true)
+  updatedAt   DateTime? @updatedAt
+
   donations     Donation[]
   subscriptions Subscription[]
+
+  @@index([ownerId])
 }
 
 model Donation {

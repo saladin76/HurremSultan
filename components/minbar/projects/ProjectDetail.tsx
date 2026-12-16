@@ -157,7 +157,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                       key={category.id}
                       /* By id: the category route resolves it to the canonical, localised page. */
                       href={`/${locale}/category/${category.id}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgba(201,162,39,.5)", background: "var(--sand)", color: "#8A6D12", fontSize: 12.5, fontWeight: 900 }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgba(201,162,39,.5)", background: "var(--sand)", color: "#735A0E", fontSize: 12.5, fontWeight: 900 }}
                     >
                       <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                       {category.label}
@@ -278,7 +278,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
             </Link>
 
             <Link href={miaPath("waqf", locale)} style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "var(--sand)", border: "1px solid rgba(201,162,39,.5)" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "#8A6D12" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "#735A0E" }}>
                 <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                 {tNav("waqf")}
               </span>

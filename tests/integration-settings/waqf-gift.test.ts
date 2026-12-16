@@ -39,7 +39,7 @@ test("the basket and checkout carry the gift on waqf lines", () => {
   assert.match(page, /<GiftFields onChange=\{setGift\} showError=\{giftError\}/);
   assert.match(page, /\.\.\.\(gift\.ready && gift\.value \? \{ gift: gift\.value \} : \{\}\),/);
   assert.match(page, /if \(ok && gift\.configured && !gift\.ready\) \{ setGiftError\(true\); return false; \}/);
-  assert.match(read("app/[locale]/msharya-alqds-alwqfy/page.tsx"), /"cart", "Gift"\] as const;/);
+  assert.match(read("app/[locale]/msharya-alqds-alwqfy/page.tsx"), /permanentRedirect\(miaPath\("waqf", locale\)\)/);
 });
 
 test("every text the gift form uses already exists in all languages", () => {

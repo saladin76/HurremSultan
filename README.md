@@ -59,6 +59,8 @@ On Windows PowerShell, set the variable first: `$env:SEED_ADMIN_EMAIL="you@examp
 
 Optional, after `db:setup`: `npm run db:seed:design` adds the approved design's categories, projects, news and blog posts, hero slides and home FAQs, all as **drafts** (nothing published, nothing raised). Review and publish them from the dashboard. Running it again never overwrites an admin's edits.
 
+**Automatic emails:** `npm run db:seed:emails` adds the design's thank-you and receipt email, payment-failed email and welcome email in all 8 languages, and turns them on for their events (paid, failed, new account). Safe for production and safe to run again: it never overwrites a template with the same name and never adds a second email for an event that already has one. Edit the texts in Dashboard → Communication → Email templates.
+
 **Local demo data (never production):** `npm run db:seed:demo` runs the design seed, publishes it, and adds made-up donors, donations, a waqf, a gift, a monthly subscription, comments, qurbani share campaigns and two bank accounts with fake IBANs. It only accepts a database on this machine (127.0.0.1 / localhost). It prints two password logins: `admin@demo.local` and `donor@demo.local`. When you run the site against it, blank the payment, email and WhatsApp keys, so nothing is charged or sent.
 
 **About migrations:** MongoDB has no Prisma migration history. The schema is applied with `prisma db push`, and the only migration script kept is the index migration in `prisma/mongodb-migrations/`. The one-off scripts that repaired Minber's old data were removed.

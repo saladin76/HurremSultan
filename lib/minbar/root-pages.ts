@@ -12,7 +12,7 @@
 export const ROOT_PAGE_FOLDERS = [
   "about-us", "accessibility", "account", "auth", "bagislar", "bank-accounts", "become-a-partner", "blog",
   "campaign", "campaigns", "cart", "category", "certificates", "checkout", "contact-us", "cookie-policy",
-  "donation-failed", "donation-policy", "error", "get-involved", "gift", "videos", "maintenance", "msharya-alqds-alwqfy",
+  "donation-failed", "donation-policy", "error", "f", "get-involved", "gift", "videos", "maintenance", "msharya-alqds-alwqfy",
   "news", "newsletter", "our-sectors", "payment-cancelled", "payment-failed", "payment-processing", "privacy", "profile", "qurbani",
   "ramadan", "receipt", "recurring-donation", "reminders", "search", "she-is-the-support", "site-map", "success", "terms", "volunteer",
   "waqf", "zakat-calculator",

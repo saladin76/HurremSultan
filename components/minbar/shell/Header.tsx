@@ -496,7 +496,7 @@ export default function Header({
             gap: 14,
           }}
         >
-          <Link href={miaPath("home", locale)} onClick={(e) => { if (/^\/[a-z]{2}\/?$/.test(pathname)) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
+          <Link href={miaPath("home", locale)} onClick={(e) => { if (/^\/[a-z]{2}\/?$/.test(pathname)) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} aria-label={siteName(locale)} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
             <span className="mia-brand" style={{ display: "inline-flex", alignItems: "center", gap: 10, minWidth: 0 }}>
               <img
                 className="mia-brand__mark"

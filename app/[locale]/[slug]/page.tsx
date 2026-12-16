@@ -24,7 +24,7 @@ interface Props {
 }
 
 /** The page's own namespaces, on top of the shell bundle. */
-const NAMESPACES = ["projects", "cart", "homepage", "quran", "ProjectExtras", "Gift"] as const;
+const NAMESPACES = ["projects", "cart", "homepage", "quran", "ProjectExtras", "Gift", "Fundraiser"] as const;
 
 // Metadata and page rendering share these public lookups within one render
 // request only. Do not retain project visibility/translation data across requests.

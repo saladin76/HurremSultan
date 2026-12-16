@@ -141,7 +141,7 @@ export default function BlogPage({ initialArticles, initialCursor, categories }:
               aria-label={t("categoriesTitle")}
               style={{ position: "sticky", top: 92, display: "grid", gap: 4, background: "#fff", border: "1px solid var(--border)", borderRadius: 12, padding: 14 }}
             >
-              <b style={{ padding: "4px 12px 10px", fontSize: 12, fontWeight: 900, letterSpacing: ".04em", color: "var(--gold)" }}>
+              <b style={{ padding: "4px 12px 10px", fontSize: 12, fontWeight: 900, letterSpacing: ".04em", color: "var(--gold-2)" }}>
                 {t("categoriesTitle")}
               </b>
               {chips.map((chip) => (
@@ -180,7 +180,7 @@ export default function BlogPage({ initialArticles, initialCursor, categories }:
                     </span>
                     <span style={{ display: "grid", gap: 8, padding: 20 }}>
                       {article.category ? (
-                        <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, fontWeight: 800, color: "var(--gold)" }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, fontWeight: 800, color: "var(--gold-2)" }}>
                           {article.category.name}
                         </span>
                       ) : null}

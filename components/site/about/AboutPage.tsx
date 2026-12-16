@@ -21,7 +21,7 @@ const RIGHTS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
 const RINGS = [
   { key: "world", className: "bg-ivory text-ink-mute" },
   { key: "city", className: "bg-green-mint text-teal" },
-  { key: "neighbourhood", className: "bg-green-line text-green" },
+  { key: "neighbourhood", className: "bg-green-line text-green-dark" },
   { key: "family", className: "bg-pink-blush text-pink-deep" },
   { key: "household", className: "bg-pink text-white" },
 ] as const;

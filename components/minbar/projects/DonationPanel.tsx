@@ -55,6 +55,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
   const router = useRouter();
   const t = useTranslations("common");
   const tCart = useTranslations("cart");
+  const tFr = useTranslations("Fundraiser");
   const tProjects = useTranslations("projects");
   const { format, formatNumber, formatLocal, code, rate } = useMinbarMoney();
   useQuietFloatingButtonsWhileVisible("#pd-aside");
@@ -614,6 +615,20 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
         </svg>
         {tCart("platformSecure")}
       </span>
+
+      {preview ? null : (
+        <a
+          href={`/${locale}/f/start?project=${encodeURIComponent(project.slug)}`}
+          className="mia-fundraise-btn"
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 44, borderRadius: 10, background: "var(--mint, #E3F2EF)", color: "var(--green)", fontSize: 14, fontWeight: 800, textDecoration: "none" }}
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2" />
+            <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 11.5a2.8 2.8 0 1 0 0-5.6M17.5 14.2c1.8.6 2.9 2.2 3.2 4.8" />
+          </svg>
+          {tFr("startCta")}
+        </a>
+      )}
     </div>
   );
 }

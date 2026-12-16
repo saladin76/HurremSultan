@@ -1929,3 +1929,9 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 ## Board and sectors pages (2026-12-15)
 
 - `Board.*`, `navigation.board`, `sitePages.about.boardLink`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check. "مجلس الأمناء" is rendered as the usual term for a foundation's governing board in each language (Mütevelli heyeti, Kuratorium, Patronato…): confirm the foundation's official names.
+
+## Fundraising pages, emails and neutral texts (2026-12-16)
+
+- `Fundraiser.*`, `account.nav.fundraisers`, `account.nav.fundraisersDesc`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check.
+- The three automatic emails in `prisma/seed-emails.ts` (thank-you and receipt, payment failed, welcome): ar and en written; the other six languages translated. After seeding, they can be edited in Dashboard → Communication → Email templates.
+- Texts rewritten to remove Minber's Al-Aqsa/Jerusalem wording, in all 8 languages: `homepage.heroTitle`/`heroTitleAccent`/`heroSubtitle`/`heroLead`/`zakatBannerTitle`, `partner.metaDescription`/`trackOrgText`, `common.newsLead`/`programsLead`, `volunteer.heroSubtitle`, `zakat.teamHelp`/`faq_early_a`, `email.success.highlightNote`, `email.recurring.highlightNote`, `email.gift.subject`/`title`/`intro`, `email.waqf.preheader`, `giftPage.waqfShareNote`/`waqfMeterNote`/`backNoteWaqf`, `cart.upsell_waqf_share_quds`/`upsell_quran_quds`, `blog.cta.waqf.title`/`secondary`, `blog.cta.quran.eyebrow`, `blog.cta.trust.title`.

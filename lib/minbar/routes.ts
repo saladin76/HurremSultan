@@ -68,8 +68,8 @@ export const SLUGS: Record<MinbarRoute, string> = {
      `/{locale}/bagislar/{slug}` 301s there (`slug-routing.ts`). */
   projectDetail: "",
   zakatCalculator: "zakat-calculator",
-  /* The waqf page built from the design. The older Minber waqf page still answers at
-     /msharya-alqds-alwqfy until its redirect is confirmed (PORT_PLAN section 5). */
+  /* The waqf page built from the design. The older Minber page at /msharya-alqds-alwqfy
+     301s here. */
   waqf: "waqf",
   recurring: "recurring-donation",
   blog: "blog",
