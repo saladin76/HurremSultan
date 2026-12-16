@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
@@ -35,7 +36,7 @@ interface Props {
 export default function SupportForm({ userId }: Props) {
   const t = useTranslations("Profile.support");
   const locale = useLocale();
-  const isRtl = locale === "ar";
+  const isRtl = localeDirection(locale) === "rtl";
 
   const [subject, setSubject] = useState<MessageSubject>("GENERAL");
   const [body, setBody] = useState("");

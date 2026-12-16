@@ -9,6 +9,7 @@ const COPY: Record<SupportedLocale, { button: string; footer: string }> = {
   es: { button: "Darse de baja", footer: "Para darte de baja, pulsa o responde STOP." },
   id: { button: "Berhenti", footer: "Untuk berhenti, tekan tombol atau balas STOP." },
   pt: { button: "Cancelar subscrição", footer: "Para cancelar, toque no botão ou responda STOP." },
+  ur: { button: "بند کریں", footer: "پیغامات بند کرنے کے لیے بٹن دبائیں یا STOP لکھیں۔" },
 };
 function normalize(value: string): string {
   return value

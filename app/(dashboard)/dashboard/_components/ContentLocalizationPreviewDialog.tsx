@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { AlertTriangle, Info, Loader2, Save, Sparkles, WandSparkles } from "lucide-react";
@@ -340,12 +341,12 @@ export function ContentLocalizationPreviewDialog({
                                     [key]: { ...(previous[key] || {}), [field]: value },
                                   }));
                                 }}
-                                dir={locale === "ar" ? "rtl" : "ltr"}
+                                dir={localeDirection(locale)}
                                 rows={field === "title" || field === "name" ? 2 : 5}
                                 className="w-full resize-y rounded-md border border-slate-200 bg-white p-2 text-sm leading-7 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                               />
                             ) : (
-                              <p className="whitespace-pre-wrap text-sm leading-7" dir={locale === "ar" ? "rtl" : "ltr"}>
+                              <p className="whitespace-pre-wrap text-sm leading-7" dir={localeDirection(locale)}>
                                 {plainText(row.suggestedTranslation[field]) || "—"}
                               </p>
                             )}

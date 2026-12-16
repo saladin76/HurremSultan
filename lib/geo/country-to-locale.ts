@@ -47,10 +47,13 @@ const INDONESIAN = new Set<string>(["ID"]);
 // Turkish (incl. Northern Cyprus).
 const TURKISH = new Set<string>(["TR"]);
 
+// Urdu: the national language of Pakistan. India keeps English (many languages).
+const URDU = new Set<string>(["PK"]);
+
 // Countries that are primarily English-speaking or where English is the
 // dominant lingua franca for online services.
 const ENGLISH = new Set<string>([
-  "US", "GB", "IE", "AU", "NZ", "CA", "ZA", "IN", "PK", "BD",
+  "US", "GB", "IE", "AU", "NZ", "CA", "ZA", "IN", "BD",
   "LK", "PH", "SG", "MY", "HK", "MT", "JM", "TT", "BS", "BB",
   "BZ", "GH", "NG", "KE", "UG", "TZ", "ZM", "ZW", "BW", "NA",
   "RW", "MW", "GY", "SR", "FJ", "PG",
@@ -81,6 +84,7 @@ export function localeForCountry(
   else if (FRENCH.has(code)) picked = "fr";
   else if (PORTUGUESE.has(code)) picked = "pt";
   else if (SPANISH.has(code)) picked = "es";
+  else if (URDU.has(code)) picked = "ur";
   else if (ENGLISH.has(code)) picked = "en";
 
   return picked && SUPPORTED.has(picked) ? (picked as SupportedLocale) : null;

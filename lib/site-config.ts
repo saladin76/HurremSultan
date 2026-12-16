@@ -16,7 +16,7 @@
  */
 
 /** Locales the copy below is written for. Any other locale falls back to `en`. */
-export type SiteCopyLocale = "ar" | "en" | "fr" | "tr" | "id" | "pt" | "es" | "de";
+export type SiteCopyLocale = "ar" | "en" | "fr" | "tr" | "id" | "pt" | "es" | "de" | "ur";
 type LocalizedText = Record<SiteCopyLocale, string>;
 
 export interface SiteSeoCopy {
@@ -50,6 +50,7 @@ export const SITE_CONFIG = {
     pt: "Fundação Hürrem Sultan",
     es: "Fundación Hürrem Sultan",
     de: "Hürrem-Sultan-Stiftung",
+    ur: "حُرّم سلطان وقف",
   } satisfies LocalizedText,
 
   /** Name of the partner initiative whose logo is `logo.partner` (alt text in emails). */
@@ -62,6 +63,7 @@ export const SITE_CONFIG = {
     pt: "Nisa al-Ihsan",
     es: "Nisa al-Ihsan",
     de: "Nisa al-Ihsan",
+    ur: "نساء الاحسان",
   } satisfies LocalizedText,
 
   tagline: {
@@ -73,6 +75,7 @@ export const SITE_CONFIG = {
     pt: "Misericórdia para a humanidade",
     es: "Misericordia para la humanidad",
     de: "Barmherzigkeit für die Menschheit",
+    ur: "انسانیت کے لیے رحمت",
   } satisfies LocalizedText,
 
   /** Registered legal details (receipts, certificates, footer legal line). */
@@ -198,6 +201,7 @@ export const SITE_CONFIG = {
     pt: "Fundação Hürrem Sultan",
     es: "Fundación Hürrem Sultan",
     de: "Hürrem-Sultan-Stiftung",
+    ur: "حُرّم سلطان وقف",
   } satisfies LocalizedText,
 
   /** Institutional SEO, per locale. Page titles are `<page> | <name>`. */
@@ -249,6 +253,12 @@ export const SITE_CONFIG = {
       description: "Die Hürrem-Sultan-Stiftung und die Initiative Nisa al-Ihsan: Zakat, Sadaqa, Waqf und humanitäre Projekte in Palästina, im Jemen, im Sudan und in Afrika.",
       keywords: ["Hürrem-Sultan-Stiftung", "Nisa al-Ihsan", "Zakat", "Sadaqa", "Waqf", "spenden", "humanitäre Projekte"],
       pages: { campaigns: "Projekte", about: "Über uns", contact: "Kontakt", blog: "Blog" },
+    },
+    ur: {
+      title: "حُرّم سلطان وقف — انسانیت کے لیے رحمت",
+      description: "حُرّم سلطان وقف اور نساء الاحسان: زکوٰۃ، صدقہ، وقف، کفالت اور فلسطین، یمن، سوڈان اور افریقہ میں انسانی خدمت کے منصوبے۔",
+      keywords: ["حرم سلطان وقف", "نساء الاحسان", "زکوٰۃ", "صدقہ", "وقف", "عطیہ کریں", "انسانی خدمت", "کفالت"],
+      pages: { campaigns: "منصوبے", about: "ہمارے بارے میں", contact: "ہم سے رابطہ کریں", blog: "بلاگ" },
     },
   } satisfies Record<SiteCopyLocale, SiteSeoCopy>,
 } as const;

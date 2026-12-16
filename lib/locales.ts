@@ -19,17 +19,17 @@
  */
 
 /**
- * Enabled / public locales: exactly the 8 languages of docs/BASE_PLAN.md
+ * Enabled / public locales: exactly the 9 languages of docs/BASE_PLAN.md
  * (DECISIONS). Order is significant: it drives dropdowns and routing.
- * `ar` is the default and the only right-to-left locale.
+ * `ar` is the default; `ar` and `ur` are right-to-left.
  */
-export const SUPPORTED_LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
+export const SUPPORTED_LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de", "ur"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 /**
  * Registered but not yet publicly routed. Empty: the site ships exactly the
- * 8 enabled locales.
+ * 9 enabled locales.
  */
 export const FUTURE_LOCALES = [] as const;
 
@@ -55,7 +55,7 @@ export interface LocaleMeta {
 }
 
 /**
- * The catalog. `label` values for the 8 enabled locales are unchanged from the
+ * The catalog. `label` values for the enabled locales are unchanged from the
  * previous `LOCALE_LABELS` so no existing UI copy shifts.
  */
 export const LOCALES: Record<AnyLocale, LocaleMeta> = {
@@ -67,6 +67,7 @@ export const LOCALES: Record<AnyLocale, LocaleMeta> = {
   pt: { code: "pt", label: "Português", nativeLabel: "Português", direction: "ltr", fallbackLocale: "en", enabled: true },
   es: { code: "es", label: "Español", nativeLabel: "Español", direction: "ltr", fallbackLocale: "en", enabled: true },
   de: { code: "de", label: "Deutsch", nativeLabel: "Deutsch", direction: "ltr", fallbackLocale: "en", enabled: true },
+  ur: { code: "ur", label: "اردو", nativeLabel: "اردو", direction: "rtl", fallbackLocale: "en", enabled: true },
 };
 
 /** Historical export  label map for the enabled locales. Unchanged values. */

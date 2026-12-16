@@ -1,4 +1,5 @@
 'use client'
+import { localeDirection } from "@/lib/locales";
 import React, { useEffect, useState } from 'react';
 import { publicCampaignImage } from '@/lib/minbar/project-image-fallback';
 import { Heart, Star, Sparkles, ArrowLeft, Check } from 'lucide-react';
@@ -60,13 +61,15 @@ const DonationSuccessPage = () => {
       id: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
       pt: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
       es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+      de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+      ur: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
     };
     const monthNames = months[locale] || months.en;
     return `${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 relative overflow-hidden" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 relative overflow-hidden" dir={localeDirection(locale)}>
       {/* Animated Background Shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
         <div className="absolute top-10 right-20 w-32 h-32 bg-gradient-to-br from-pink-400 to-rose-400 rounded-full blur-2xl animate-float"></div>

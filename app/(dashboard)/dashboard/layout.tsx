@@ -1,10 +1,11 @@
 import RenewalAlerts from "@/components/dashboard/RenewalAlerts";
 import "@/styles/dashboard-utilities.css";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/options";
+import { DASHBOARD_PATH_HEADER, dashboardSignInHref } from "@/lib/dashboard/sign-in-path";
 import DashboardLayoutClient from "./DashboardLayoutClient";
 import { pickNamespaces, SHELL_NAMESPACES } from "@/i18n/locale-messages";
 import { DASH_LOCALE_COOKIE, dt, parseDashLocale, setDashRequestLocale } from "@/lib/dashboard/i18n";
@@ -47,7 +48,7 @@ export default async function DashboardLayout({
   // Authentication only: per-section PERMISSION checks stay in each section's own layout,
   // because this layout cannot know which section is being rendered.
   if (!session?.user) {
-    redirect("/ar/auth/signin");
+    redirect(dashboardSignInHref((await headers()).get(DASHBOARD_PATH_HEADER)));
   }
 
   const locale = await requestDashLocale();

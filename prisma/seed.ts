@@ -23,7 +23,7 @@ import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { SUPPORTED_LOCALES, localeDirection } from "../lib/locales";
 
-const EXPECTED_LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
+const EXPECTED_LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de", "ur"] as const;
 const MIN_PASSWORD_LENGTH = 12;
 
 function fail(message: string): never {

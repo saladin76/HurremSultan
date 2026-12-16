@@ -44,6 +44,7 @@ export const LOCALE_ENGLISH_NAMES: Record<string, string> = {
   pt: "Portuguese",
   es: "Spanish",
   de: "German",
+  ur: "Urdu",
 };
 
 export type TranslationPolicy = "STANDARD" | "LEGAL_REVIEW_REQUIRED" | "RELIGIOUS_LOCKED" | "SEO";

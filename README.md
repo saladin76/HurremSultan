@@ -1,6 +1,6 @@
 # Hürrem Sultan Foundation: site and dashboard
 
-The public site (8 languages, Arabic first) and the dashboard of the Hürrem Sultan Foundation.
+The public site (9 languages, Arabic first) and the dashboard of the Hürrem Sultan Foundation.
 It runs on Next.js 16 with Prisma and MongoDB.
 
 Before you change code, read [CLAUDE.md](CLAUDE.md), [docs/BASE_PLAN.md](docs/BASE_PLAN.md) and [docs/PORT_PLAN.md](docs/PORT_PLAN.md).
@@ -55,11 +55,11 @@ On Windows PowerShell, set the variable first: `$env:SEED_ADMIN_EMAIL="you@examp
 | 1 | `npm run db:push` | Creates the collections and indexes of `prisma/schema.prisma` |
 | 2 | `npm run migrate:integration-settings` | Creates the indexes of the integration-settings store |
 | 3 | `npm run db:indexes` | Creates the indexes the content editor needs |
-| 4 | `npm run db:seed` | Checks the 8 languages and creates the first admin |
+| 4 | `npm run db:seed` | Checks the 9 languages and creates the first admin |
 
 Optional, after `db:setup`: `npm run db:seed:design` adds the approved design's categories, projects, news and blog posts, hero slides and home FAQs, all as **drafts** (nothing published, nothing raised). Review and publish them from the dashboard. Running it again never overwrites an admin's edits.
 
-**Automatic emails:** `npm run db:seed:emails` adds the design's thank-you and receipt email, payment-failed email and welcome email in all 8 languages, and turns them on for their events (paid, failed, new account). Safe for production and safe to run again: it never overwrites a template with the same name and never adds a second email for an event that already has one. Edit the texts in Dashboard → Communication → Email templates.
+**Automatic emails:** `npm run db:seed:emails` adds the design's thank-you and receipt email, payment-failed email and welcome email in all 9 languages, and turns them on for their events (paid, failed, new account). Safe for production and safe to run again: it never overwrites a template with the same name and never adds a second email for an event that already has one. Edit the texts in Dashboard → Communication → Email templates.
 
 **Local demo data (never production):** `npm run db:seed:demo` runs the design seed, publishes it, and adds made-up donors, donations, a waqf, a gift, a monthly subscription, comments, qurbani share campaigns and two bank accounts with fake IBANs. It only accepts a database on this machine (127.0.0.1 / localhost). It prints two password logins: `admin@demo.local` and `donor@demo.local`. When you run the site against it, blank the payment, email and WhatsApp keys, so nothing is charged or sent.
 
@@ -69,7 +69,7 @@ Optional, after `db:setup`: `npm run db:seed:design` adds the approved design's 
 
 ### What the seed does
 
-- **Languages.** It checks that the site has exactly the 8 languages, each with its messages file: `ar` (default, right-to-left), `en`, `fr`, `tr`, `id`, `pt`, `es`, `de`. Languages are set in code (`lib/locales.ts`, `i18n/messages/`), not in the database.
+- **Languages.** It checks that the site has exactly the 9 languages, each with its messages file: `ar` (default, right-to-left), `en`, `fr`, `tr`, `id`, `pt`, `es`, `de`, `ur` (right-to-left). Languages are set in code (`lib/locales.ts`, `i18n/messages/`), not in the database.
 - **Admin.** It creates the first dashboard admin for `SEED_ADMIN_EMAIL`, with role `ADMIN` and the email marked verified. If that user already exists, it is made an admin.
   - `SEED_ADMIN_NAME` (optional) sets the display name.
   - `SEED_ADMIN_PASSWORD` (optional, at least 12 characters) sets a password. Passwords are only used by the sign-in inside the donation dialogs; the main sign-in uses an email code.

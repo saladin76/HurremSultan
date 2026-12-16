@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useSession } from "next-auth/react";
@@ -19,6 +20,8 @@ const MONTH_LABELS: Record<string, string[]> = {
   es: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
   pt: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
   id: ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],
+  de: ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+  ur: ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"],
 };
 
 function daysInMonth(month: number, year: number) {
@@ -50,7 +53,7 @@ export default function CompleteProfilePage() {
   const t            = useTranslations("CompleteProfile");
   const tD           = useTranslations("SignInDialog");
   const locale       = useLocale();
-  const isRTL        = locale === "ar";
+  const isRTL        = localeDirection(locale) === "rtl";
   const ipCountry    = useIpCountry();
 
   const callbackUrl = searchParams.get("callbackUrl") || "/";

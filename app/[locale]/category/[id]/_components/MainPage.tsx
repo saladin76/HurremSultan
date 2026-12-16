@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "axios";
@@ -37,7 +38,7 @@ const FALLBACK_IMAGE = "https://i.ibb.co/N2zVsqfg/calisma-alanlarimiz-egitim-sek
 const MainPage = ({ id, locale: localeProp }: { id: string; locale?: string }) => {
   const t = useTranslations("CampaignsPage");
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
 
   const [category, setCategory] = useState<Category | null>(null);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);

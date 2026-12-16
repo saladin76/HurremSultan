@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { usePaymentRouting } from "@/hooks/usePaymentRouting";
 import { PaymentCurrencyNotice } from "@/components/PaymentCurrencyNotice";
 import { SavedCardPicker } from "@/components/minbar/checkout/SavedCardPicker";
@@ -95,7 +96,7 @@ const CartPaymentDialog = ({
   const t = useTranslations("DonationDialog");
   const tAuth = useTranslations("SignInDialog");
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
   const dir = isRTL ? "rtl" : "ltr";
   const btnRow = "inline-flex items-center justify-center gap-2";
   // RTL: Back → on right, Next ← on left. LTR: Back ← on left, Next → on right.
@@ -755,17 +756,17 @@ const CartPaymentDialog = ({
           <p className="text-gray-600 text-sm">{t("paymentFeesInfo")}</p>
         </div>
         <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-5 rounded-xl space-y-3 border border-gray-200">
-          <div className={`flex justify-between text-sm ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+          <div className={`flex justify-between text-sm ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
             <span className="text-gray-600">{t("amount")}</span>
             <span className="font-semibold" dir="ltr">{amount} {getCurrency()}</span>
           </div>
           {teamSupport != null && teamSupport > 0 && (
-            <div className={`flex justify-between text-sm ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+            <div className={`flex justify-between text-sm ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
               <span className="text-gray-600">{t("teamSupport")}</span>
               <span className="font-semibold" dir="ltr">{teamSupport} {getCurrency()}</span>
             </div>
           )}
-          <div className={`flex justify-between text-sm ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+          <div className={`flex justify-between text-sm ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
             <span className="text-gray-600">{t("paymentFeesPercent")}</span>
             <span className="font-semibold text-burgundy" dir="ltr">{fees.toFixed(2)} {getCurrency()}</span>
           </div>
@@ -798,10 +799,10 @@ const CartPaymentDialog = ({
           {cartItems.map((item) => {
             const title = item.campaign.translations?.find((tr) => tr.locale === locale)?.title ?? item.campaign.title;
             return (
-              <div key={item.id} className={`flex items-center gap-2 w-full min-w-0 ${locale === "ar" ? "flex-row-reverse" : ""}`}>
-                <div className={`flex items-center gap-2 flex-1 min-w-0 overflow-hidden ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+              <div key={item.id} className={`flex items-center gap-2 w-full min-w-0 ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
+                <div className={`flex items-center gap-2 flex-1 min-w-0 overflow-hidden ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
                   <Image src={publicCampaignImage(item.campaign.images)} alt={title} width={80} height={80} className="w-14 h-14 sm:w-20 sm:h-20 rounded-lg object-cover flex-shrink-0 shadow-sm" />
-                  <div className={`min-w-0 max-w-48 ${locale === "ar" ? "text-right" : "text-left"}`}>
+                  <div className={`min-w-0 max-w-48 ${localeDirection(locale) === "rtl" ? "text-right" : "text-left"}`}>
                     <span className="text-gray-900 font-medium text-sm block line-clamp-3" title={title}>{title}</span>
                     {item.shareCount != null && item.shareCount > 0 && (() => {
                       const unit = resolveShareUnit(
@@ -824,19 +825,19 @@ const CartPaymentDialog = ({
             );
           })}
           {teamSupport != null && teamSupport > 0 && (
-            <div className={`flex items-center gap-2 pt-2 w-full min-w-0 ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+            <div className={`flex items-center gap-2 pt-2 w-full min-w-0 ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
               <span className="text-gray-600 text-sm flex-1 min-w-0 truncate">{t("teamSupport")}</span>
               <span className="font-semibold text-gray-900 text-sm flex-shrink-0 whitespace-nowrap" dir="ltr">{teamSupport} {getCurrency()}</span>
             </div>
           )}
           {coverFees && (
-            <div className={`flex items-center gap-2 w-full min-w-0 ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+            <div className={`flex items-center gap-2 w-full min-w-0 ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
               <span className="text-gray-600 text-sm flex-1 min-w-0 truncate">{t("paymentFeesLabel")}</span>
               <span className="font-semibold text-gray-900 text-sm flex-shrink-0 whitespace-nowrap" dir="ltr">{fees.toFixed(2)} {getCurrency()}</span>
             </div>
           )}
           <div className="pt-3 border-t border-gray-300">
-            <div className={`flex items-center gap-2 w-full min-w-0 ${locale === "ar" ? "flex-row-reverse" : ""}`}>
+            <div className={`flex items-center gap-2 w-full min-w-0 ${localeDirection(locale) === "rtl" ? "flex-row-reverse" : ""}`}>
               <span className="font-semibold text-gray-900 text-base flex-1 min-w-0">{t("total")}</span>
               <span className="font-bold text-burgundy text-lg flex-shrink-0 whitespace-nowrap" dir="ltr">{totalAmount.toFixed(2)} {getCurrency()}</span>
             </div>
@@ -979,8 +980,8 @@ const CartPaymentDialog = ({
 
         {/* Phone  guests only */}
         {!session?.user?.id && (
-          <div className="space-y-2 overflow-visible pt-2 border-t border-border" dir={locale === "ar" ? "rtl" : "ltr"}>
-            <label className={`block text-sm font-medium text-gray-700 ${locale === "ar" ? "text-right" : "text-left"}`}>{t("contactPhone")}</label>
+          <div className="space-y-2 overflow-visible pt-2 border-t border-border" dir={localeDirection(locale)}>
+            <label className={`block text-sm font-medium text-gray-700 ${localeDirection(locale) === "rtl" ? "text-right" : "text-left"}`}>{t("contactPhone")}</label>
             <div className="overflow-visible phone-input-wrapper">
               <SearchablePhoneInput locale={locale} defaultCountry={ipCountry} value={phoneValue}
                 onChange={(phone) => setPhoneValue(phone)}

@@ -11,6 +11,7 @@ const COPY: Record<SupportedLocale, NavigationCopy> = {
   es: { title: "Solicitudes de gestión de donaciones", description: "Solicita cambios y consulta el estado y las respuestas del equipo", selectPlan: "Elige una donación periódica", empty: "Aún no tienes donaciones periódicas que gestionar." },
   id: { title: "Permintaan pengelolaan donasi", description: "Ajukan perubahan dan pantau status serta balasan tim", selectPlan: "Pilih donasi rutin", empty: "Anda belum memiliki donasi rutin untuk dikelola." },
   pt: { title: "Pedidos de gestão de donativos", description: "Peça alterações e acompanhe o estado e as respostas da equipa", selectPlan: "Escolher um donativo recorrente", empty: "Ainda não tem donativos recorrentes para gerir." },
+  ur: { title: "عطیے کے انتظام کی درخواستیں", description: "تبدیلی کی درخواست بھیجیں اور اس کی حیثیت اور ٹیم کے جوابات دیکھیں", selectPlan: "باقاعدہ عطیہ منتخب کریں", empty: "ابھی آپ کا کوئی باقاعدہ عطیہ نہیں جس کا انتظام کیا جا سکے۔" },
 };
 
 export const subscriptionRequestNavigationCopy = (locale: string) => COPY[receiptLocale(locale)];

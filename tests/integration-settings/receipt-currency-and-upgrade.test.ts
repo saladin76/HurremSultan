@@ -35,7 +35,7 @@ for (const locale of SUPPORTED_LOCALES) test(`${locale}: only the stored total a
   assert.ok(!/[\n\t]/.test(value));
   assert.equal(localizeReceiptFooter(BILINGUAL_RECEIPT_FOOTER, locale), RECEIPT_BRANDS[locale]);
   assert.equal(receiptDate(evidence.paidAt, locale), new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" }).format(evidence.paidAt));
-  if (locale !== "ar") assert.ok(!/[\u0600-\u06ff]/.test(value + RECEIPT_BRANDS[locale]));
+  if (!["ar", "ur"].includes(locale)) assert.ok(!/[\u0600-\u06ff]/.test(value + RECEIPT_BRANDS[locale]));
   for (const change of [{ paidAt: null }, { providerOrderId: "mismatch" }, { provider: "STRIPE" }, { providerRaw: null }, { currency: "TRY" }]) assert.ok(!donationMoneyFields({ ...donation, ...change }, locale).receiptSummary.includes(RECEIPT_BANK_COPY[locale][0]));
 });
 

@@ -19,7 +19,7 @@ export const INTENT_LABELS: Record<string, string> = {
 
 export const LOCALE_LABELS: Record<string, string> = {
   ar: "العربية", en: "English", tr: "Türkçe", fr: "Français", de: "Deutsch", es: "Español",
-  id: "Indonesia", pt: "Português",
+  id: "Indonesia", pt: "Português", ur: "اردو",
 };
 
 export const ROUTE_LABELS: Record<string, string> = {

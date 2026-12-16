@@ -1,3 +1,4 @@
+import { localeDirection } from "@/lib/locales";
 import type { ReactNode } from "react";
 
 /**
@@ -14,5 +15,5 @@ export default function SitePage({ children }: { children: ReactNode }) {
 
 /** Arrow pointing "forward" in the reading direction (the design writes `←` in Arabic). */
 export function forwardArrow(locale: string): string {
-  return locale === "ar" ? "←" : "→";
+  return localeDirection(locale) === "rtl" ? "←" : "→";
 }

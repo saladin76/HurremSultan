@@ -34,7 +34,7 @@ import "@/styles/brand-fonts.css";
 import "@/styles/minbar/minbar.css";
 /* After minbar.css: the design pages' utilities (scoped under .site-page) come last. */
 import "@/styles/site-pages.css";
-import { LOCALE_FONT_STYLESHEETS } from "@/lib/locale-fonts";
+import { LOCALE_FONT_FILES, LOCALE_FONT_STYLESHEETS } from "@/lib/locale-fonts";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 // Valid public locales derive from the single source of truth (enabled set).
@@ -140,14 +140,14 @@ export default async function Rootlayout({
 
   // Phones hide the hero pattern (styles/minbar/minbar.css), so only wider screens need it early.
   preload(PATTERN_TILE, { as: "image", fetchPriority: "high", media: "(min-width: 761px)" });
-  for (const font of localeFont ? [] : dir === "rtl" ? RTL_TEXT_FONTS : LTR_TEXT_FONTS) {
+  for (const font of localeFont ? LOCALE_FONT_FILES[locale] ?? [] : dir === "rtl" ? RTL_TEXT_FONTS : LTR_TEXT_FONTS) {
     preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
 
   return (
     <IntlProviderClient locale={locale} messages={messages}>
       {/* React hoists a stylesheet link with `precedence` into <head>. */}
-      {localeFont ? <><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link rel="stylesheet" href={localeFont} precedence="default" /></> : null}
+      {localeFont ? <link rel="stylesheet" href={localeFont} precedence="default" /> : null}
       <SyncHtmlDir locale={locale} />
       {/* Dark mode (checklist 11): applied before the first paint when the visitor chose it. */}
       <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("mia-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}' }} />

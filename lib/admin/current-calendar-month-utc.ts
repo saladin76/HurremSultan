@@ -46,6 +46,7 @@ const LOCALE_MAP: Record<string, string> = {
   pt: "pt-BR",
   tr: "tr-TR",
   id: "id-ID",
+  ur: "ur-PK",
 };
 
 /** @deprecated Use `formatIstanbulCalendarMonthLong`  see the deprecation note

@@ -13,9 +13,9 @@ vm.runInNewContext(js, { module: mod, siteEmailSenderName });
 const name = mod.exports.institutionSenderName;
 
 test("the sender is the institution's name (lib/site-config.ts) in the message's language", () => {
-  for (const locale of ["ar", "tr", "en", "fr", "de"]) assert.equal(name(locale), siteEmailSenderName(locale));
+  for (const locale of ["ar", "tr", "en", "fr", "de", "ur"]) assert.equal(name(locale), siteEmailSenderName(locale));
   assert.equal(name("tr-TR"), siteEmailSenderName("tr"));
-  assert.equal(name("ur"), siteEmailSenderName("en"), "languages without their own name: English form");
+  assert.equal(name("it"), siteEmailSenderName("en"), "languages without their own name: English form");
 });
 
 test("no language keeps the configured sender; an explicit sender name always wins", () => {

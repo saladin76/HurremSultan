@@ -9,6 +9,7 @@ const COPY: Record<SupportedLocale, readonly [string, string, string, string]> =
   es: ["Darse de baja de los correos de marketing", "¿Quieres dejar de recibir correos de marketing?", "Confirmar baja", "Te has dado de baja de los correos de marketing."],
   id: ["Berhenti berlangganan email pemasaran", "Apakah Anda ingin berhenti menerima email pemasaran?", "Konfirmasi berhenti", "Anda telah berhenti berlangganan email pemasaran."],
   pt: ["Cancelar a subscrição de e-mails de marketing", "Pretende deixar de receber e-mails de marketing?", "Confirmar cancelamento", "A sua subscrição de e-mails de marketing foi cancelada."],
+  ur: ["تشہیری ای میلز کی رکنیت ختم کریں", "کیا آپ تشہیری ای میلز وصول کرنا بند کرنا چاہتے ہیں؟", "رکنیت ختم کرنے کی تصدیق کریں", "تشہیری ای میلز کی آپ کی رکنیت ختم کر دی گئی ہے۔"],
 };
 export function emailUnsubscribeCopy(input?: string | null) {
   const language = String(input ?? "ar").toLowerCase().split(/[-_]/)[0].replace(/^nb$/, "no");

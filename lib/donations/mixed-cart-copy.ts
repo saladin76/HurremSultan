@@ -7,5 +7,6 @@ const COPY: Record<string, string> = {
   es: "El pago de hoy incluye toda la cesta. Solo se renuevan las donaciones periódicas; las donaciones únicas no vuelven a cobrarse.",
   pt: "O pagamento de hoje inclui todo o carrinho. Apenas os donativos recorrentes se renovam; os donativos únicos não são cobrados novamente.",
   id: "Pembayaran hari ini mencakup seluruh keranjang. Hanya donasi rutin yang diperpanjang; donasi satu kali tidak ditagih lagi.",
+  ur: "آج کی ادائیگی میں پوری ٹوکری شامل ہے۔ صرف باقاعدہ عطیات کی تجدید ہوتی ہے؛ ایک بار کے عطیات دوبارہ وصول نہیں کیے جاتے۔",
 };
 export const mixedCartNotice = (locale: string): string => COPY[locale] ?? COPY.en;

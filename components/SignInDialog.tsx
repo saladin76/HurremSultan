@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -122,7 +123,7 @@ export function SignInPanel({
   const t = useTranslations("SignInDialog");
   const pathname = usePathname();
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
   const dir = isRTL ? "rtl" : "ltr";
   const isCheckoutVariant = variant === "checkout";
 
@@ -687,7 +688,7 @@ export default function SignInDialog({
 }: SignInDialogProps) {
   const t = useTranslations("SignInDialog");
   const locale = useLocale();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const dir = localeDirection(locale);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

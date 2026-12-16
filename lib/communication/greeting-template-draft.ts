@@ -14,6 +14,7 @@ const GREETINGS: Record<SupportedLocale, string> = {
   es: "Hola {{user.name}}:\n\nNos alegra poder atenderte y responder a tus preguntas sobre nuestros proyectos solidarios y nuestro trabajo al servicio de Jerusalén y sus habitantes.\n\n¿Cómo podemos ayudarte hoy? Responde a este mensaje y nuestro equipo te atenderá.",
   id: "Halo {{user.name}},\n\nKami senang dapat menjawab pertanyaan Anda tentang program amal kami serta upaya kami melayani Yerusalem dan masyarakatnya.\n\nApa yang dapat kami bantu hari ini? Balas pesan ini dan tim kami akan membantu Anda.",
   pt: "Olá {{user.name}},\n\nTemos todo o gosto em responder às suas perguntas sobre os nossos projetos solidários e o nosso trabalho ao serviço de Jerusalém e da sua população.\n\nComo podemos ajudar hoje? Responda a esta mensagem e a nossa equipa irá prestar-lhe apoio.",
+  ur: "السلام علیکم {{user.name}}،\n\nآپ سے رابطہ کر کے اور ہمارے فلاحی منصوبوں اور القدس اور اس کے لوگوں کی خدمت کے بارے میں آپ کے سوالات کا جواب دے کر ہمیں خوشی ہوگی۔\n\nآج ہم آپ کی کیا مدد کر سکتے ہیں؟ اس پیغام کا جواب دیں، ہماری ٹیم آپ سے رابطہ کرے گی۔",
 };
 
 export function greetingTemplateDraft(legacy = false) {

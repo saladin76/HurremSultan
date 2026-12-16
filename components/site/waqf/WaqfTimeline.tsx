@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -19,7 +20,7 @@ const NODES = [
  */
 export default function WaqfTimeline({ registry, gazette }: { registry: string; gazette: string }) {
   const t = useTranslations("sitePages.waqf");
-  const rtl = useLocale() === "ar";
+  const rtl = localeDirection(useLocale()) === "rtl";
   const [node, setNode] = useState(2);
   const cur = NODES[node];
 

@@ -30,6 +30,7 @@ const QURAN_ATTRIBUTION: Record<string, string> = {
   de: "Übersetzung der Bedeutungen des Korans  König-Fahd-Komplex für den Druck des Edlen Korans",
   es: "Traducción de los significados del Corán  Complejo del Rey Fahd para la impresión del Sagrado Corán",
   id: "Terjemahan makna Al-Qur'an  Kompleks Raja Fahd untuk Pencetakan Mushaf Al-Qur'an",
+  ur: "قرآن کریم کے معانی کا اردو ترجمہ (مولانا محمد جوناگڑھی) — شاہ فہد قرآن کریم پرنٹنگ کمپلیکس",
   pt: "Tradução dos significados do Alcorão  Complexo do Rei Fahd para a Impressão do Alcorão Sagrado",
 };
 

@@ -9,7 +9,7 @@ import { MessageSquare, Layers, TriangleAlert } from "lucide-react";
 import { mergeText } from "@/lib/templates/variables";
 import { SAMPLE_TEMPLATE_CONTEXT } from "@/lib/templates/sample-context";
 import { segmentSms } from "@/lib/communication/sms-segments";
-import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale } from "@/lib/locales";
+import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale, localeDirection } from "@/lib/locales";
 import { cn } from "@/lib/utils";
 import { TemplateDialogShell, LocaleStrip, FieldLabel } from "./TemplateDialogShell";
 import { VariablePicker } from "./VariablePicker";
@@ -278,7 +278,7 @@ export function SmsTemplateEditorDialog({ id, open, onOpenChange, onSaved }: Pro
                 onChange={(e) => updateCurrentBody(e.target.value)}
                 rows={6}
                 className="resize-y font-mono text-xs leading-relaxed"
-                dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                dir={localeDirection(activeLocale)}
                 placeholder={dt("اكتب نص الرسالة القصيرة هنا")}
               />
             </div>
@@ -301,7 +301,7 @@ export function SmsTemplateEditorDialog({ id, open, onOpenChange, onSaved }: Pro
                 </div>
                 <p
                   className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-900"
-                  dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                  dir={localeDirection(activeLocale)}
                 >
                   {preview || <span className="italic text-muted-foreground">{dt("المعاينة ستظهر هنا")}</span>}
                 </p>

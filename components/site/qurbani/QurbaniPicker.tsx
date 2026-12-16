@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -48,7 +49,7 @@ export default function QurbaniPicker({ animals, org }: { animals: QurbaniAnimal
   const filled = Math.max(1, names.length);
   const unitPrice = sharePrice?.label ?? format(project.shares?.priceUSD ?? 0);
   const totalLabel = labelOf(fromChip(sharePrice, filled));
-  const separator = locale === "ar" ? "، " : ", ";
+  const separator = localeDirection(locale) === "rtl" ? "، " : ", ";
 
   const addName = () => {
     const name = draft.trim().slice(0, QURBANI_NAME_MAX);

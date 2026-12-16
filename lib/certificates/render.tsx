@@ -33,9 +33,12 @@ async function toMarkup(element: ReactElement): Promise<string> {
 }
 
 function page(lang: string, dir: "rtl" | "ltr", css: string, body: string, assetBase: string): string {
-  // Plex Sans Arabic + Barlow cover every enabled locale (Arabic and Latin scripts). A locale
+  // Plex Sans Arabic + Barlow cover Arabic and the Latin-script locales. A locale
   // in another script would add its font here; the URL contains no donor data.
-  const scriptFonts: Record<string, { family: string; sample: string }> = {};
+  const scriptFonts: Record<string, { family: string; sample: string }> = {
+    // Urdu needs ٹ ڈ ڑ ں ے in one face, so its letters join.
+    ur: { family: "Noto Naskh Arabic", sample: "ٹڈڑںے" },
+  };
   const scriptFont = scriptFonts[lang];
   const scriptCss = scriptFont ? `:root{--font-cairo:Cairo,'${scriptFont.family}';--font-amiri:Amiri,'${scriptFont.family}'}body{font-family:var(--font-cairo),sans-serif}` : "";
   return `<!DOCTYPE html>

@@ -41,7 +41,7 @@ export interface HomeSiteData {
 
 /** Intl calls the State of Palestine "Palestinian Territories"; the foundation names it Palestine. */
 const COUNTRY_NAME_OVERRIDES: Record<string, Record<string, string>> = {
-  PS: { ar: "فلسطين", en: "Palestine", tr: "Filistin", fr: "Palestine", de: "Palästina", es: "Palestina", id: "Palestina", pt: "Palestina" },
+  PS: { ar: "فلسطين", en: "Palestine", tr: "Filistin", fr: "Palestine", de: "Palästina", es: "Palestina", id: "Palestina", pt: "Palestina", ur: "فلسطین" },
 };
 
 function countryName(code: string, locale: string): string {

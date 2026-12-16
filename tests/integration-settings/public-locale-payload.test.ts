@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { SUPPORTED_LOCALES } from "../../lib/locales";
@@ -16,5 +16,5 @@ for(const locale of SUPPORTED_LOCALES)test(`${locale}: public shell meets the tr
 for(const locale of Object.keys(LOCALE_FONT_STYLESHEETS))test(`${locale}: versioned local font CSS retains modern Unicode subsets and never blocks on a late face`,()=>{
  const path=LOCALE_FONT_STYLESHEETS[locale]!;assert.ok(path.startsWith("/fonts/locales/"));const css=readFileSync("public"+path,"utf8");
  assert.ok(path.includes(createHash("sha256").update(css).digest("hex").slice(0,10)));assert.ok(css.includes("unicode-range:")&&css.includes("font-display: optional"));assert.equal(css.includes(".ttf"),false);assert.equal(css.includes("@import"),false);
- for(const match of css.matchAll(/url\(([^)]+)\)/g)){const url=new URL(match[1]);assert.equal(url.hostname,"fonts.gstatic.com");assert.ok(url.pathname.endsWith(".woff2"));}
+ for(const match of css.matchAll(/url\(([^)]+)\)/g)){assert.ok(match[1].startsWith("/fonts/")&&match[1].endsWith(".woff2"),match[1]);assert.ok(existsSync("public"+match[1]),match[1]);}
 });

@@ -11,6 +11,7 @@ export const MANUAL_DOCUMENT_TEXT: Record<SupportedLocale, readonly [string, str
   es: ["La paz sea contigo,", "Tu documento emitido por nuestra asociación está listo. Puedes guardarlo o descargarlo desde el enlace siguiente.", "Que Alá acepte tu generosidad y te bendiga.", "Recibo manual", "Efectivo"],
   id: ["Assalamu’alaikum,", "Dokumen yang diterbitkan oleh lembaga kami sudah siap. Anda dapat menyimpannya atau mengunduhnya melalui tautan di bawah.", "Semoga Allah menerima kebaikan Anda dan memberkahi Anda.", "Kuitansi manual", "Tunai"],
   pt: ["Que a paz esteja consigo,", "O documento emitido pela nossa associação está pronto. Pode guardá-lo ou descarregá-lo através da ligação abaixo.", "Que Alá aceite a sua generosidade e lhe conceda bênçãos.", "Recibo manual", "Numerário"],
+  ur: ["السلام علیکم ورحمۃ اللہ وبرکاتہ،", "ہمارے ادارے کی جاری کردہ آپ کی دستاویز تیار ہے۔ آپ اسے محفوظ رکھ سکتے ہیں یا نیچے دیے گئے لنک سے ڈاؤن لوڈ کر سکتے ہیں۔", "اللہ آپ کی سخاوت قبول فرمائے اور آپ کو برکت دے۔", "دستی رسید", "نقد"],
 };
 export const MANUAL_DOCUMENT_TEMPLATE = "mia_document_delivery_v1";
 export function manualDocumentTemplate(locale: SupportedLocale): string {

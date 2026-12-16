@@ -3,10 +3,12 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { Heart } from 'lucide-react';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import DonorCodeLogin from '@/components/auth/DonorCodeLogin';
+import { safeAuthCallback } from '@/lib/auth-safe-callback';
 
 const LOGO = SITE_CONFIG.logo.full;
 const LOGO_SIZES = '(max-width: 640px) calc(100vw - 80px), (max-width: 1023px) 400px, (min-width: 1280px) 500px, 40vw';
@@ -14,6 +16,8 @@ const LOGO_SIZES = '(max-width: 640px) calc(100vw - 80px), (max-width: 1023px) 4
 export default function SignIn() {
   const locale = useLocale();
   const t = useTranslations('SignInPage');
+  // The page that sent the visitor here (the account, a project, the dashboard) gets them back.
+  const requested = useSearchParams().get('callbackUrl');
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
@@ -54,9 +58,9 @@ export default function SignIn() {
             <p className="text-sm text-gray-500 mb-8">{t('welcome')}</p>
 
             <div className="space-y-3">
-              <DonorCodeLogin />
+              <DonorCodeLogin callbackUrl={safeAuthCallback(requested, locale, `/${locale}/account`)} />
               <div className="flex w-full justify-center">
-                <GoogleSignInButton callbackUrl={`/${locale}`} locale={locale} fallbackLabel={t('signInWithGoogle')} />
+                <GoogleSignInButton callbackUrl={safeAuthCallback(requested, locale, `/${locale}`)} locale={locale} fallbackLabel={t('signInWithGoogle')} />
               </div>
 
               {/* <button

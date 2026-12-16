@@ -1,8 +1,7 @@
 import { SITE_CONFIG } from "./site-config";
 const ORIGIN = SITE_CONFIG.url;
-/** Only a same-origin local path may leave the authentication error page. */
-export function safeAuthCallback(raw: unknown, locale = "ar"): string {
- const fallback = `/${locale}/checkout`;
+/** Only a same-origin local path may leave the sign-in and authentication error pages. */
+export function safeAuthCallback(raw: unknown, locale = "ar", fallback = `/${locale}/checkout`): string {
  if (typeof raw !== "string" || !raw || raw === "undefined" || /[\\\u0000-\u001f\u007f]/.test(raw) || !(raw.startsWith("/") || raw.startsWith("https://"))) return fallback;
  try {
   const url = new URL(raw, ORIGIN);

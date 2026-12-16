@@ -883,7 +883,7 @@ test('bulk final readback loss rolls back every language and a stale version wri
 });
 
 test("all enabled languages through one workspace transaction round-trip without overwriting saved SEO", async () => {
-  assert.equal(SUPPORTED_LOCALES.length, 8);
+  assert.equal(SUPPORTED_LOCALES.length, 9);
   const initial = article();
   const db = memory("blog", initial);
   const languageChanges = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [

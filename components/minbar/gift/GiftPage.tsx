@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { createTranslator, useTranslations } from "next-intl";
@@ -54,7 +55,7 @@ export default function GiftPage({ locale, preview, catalog, cardTexts, contact 
   const ct = useMemo(() => createTranslator({ locale: cardLang, messages: { giftPage: cardTexts[cardLang] ?? cardTexts[isCardLang(locale) ? locale : "ar"] ?? {} } as never, namespace: "giftPage" as never }) as unknown as Translate, [cardLang, cardTexts, locale]);
   const [origin, setOrigin] = useState("");
   const router = useRouter();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const dir = localeDirection(locale);
   const [wide, setWide] = useState(false);
   const [step, setStep] = useState(1);
   const [occasion, setOccasion] = useState<Occasion>("none");

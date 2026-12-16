@@ -37,7 +37,7 @@ export type Locale = SupportedLocale;
 
 /** OpenGraph locale codes. A locale missing here falls back to `en_US`. */
 const OG_LOCALES: Record<string, string> = {
-  ar: "ar_SA", en: "en_US", fr: "fr_FR", tr: "tr_TR", id: "id_ID", pt: "pt_BR", es: "es_ES", de: "de_DE",
+  ar: "ar_SA", en: "en_US", fr: "fr_FR", tr: "tr_TR", id: "id_ID", pt: "pt_BR", es: "es_ES", de: "de_DE", ur: "ur_PK",
 };
 
 export const OG_LOCALE_MAP: Record<Locale, string> = Object.fromEntries(

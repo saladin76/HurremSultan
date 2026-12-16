@@ -19,7 +19,7 @@ function sessionFor(role: "ADMIN" | "STAFF", dashboardPermissions: string[]): Se
 
 test("unauthenticated users are redirected to sign-in before protected data can load", () => {
   const access = resolveCommunicationConnectionsPageAccess(null);
-  assert.deepEqual(access, { allowed: false, redirectTo: "/ar/auth/signin" });
+  assert.deepEqual(access, { allowed: false, redirectTo: "/auth/signin?callbackUrl=%2Fdashboard" });
 });
 
 test("authenticated users without platformConnections are redirected to their first allowed page", () => {

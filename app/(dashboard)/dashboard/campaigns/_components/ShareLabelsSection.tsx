@@ -29,6 +29,7 @@ const LOCALE_META: LocaleMeta[] = [
   { code: "pt", name: "Português", dir: "ltr", placeholderSingular: "ex. ovelha", placeholderPlural: "ex. ovelhas" },
   { code: "es", name: "Español", dir: "ltr", placeholderSingular: "ej. oveja", placeholderPlural: "ej. ovejas" },
   { code: "de", name: "Deutsch", dir: "ltr", placeholderSingular: "z. B. Schaf", placeholderPlural: "z. B. Schafe" },
+  { code: "ur", name: "اردو", dir: "rtl", placeholderSingular: "مثلاً بکرا", placeholderPlural: "مثلاً بکرے" },
 ];
 
 export type ShareLabelsPayload = ShareLabelsConfig | null;

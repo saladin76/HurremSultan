@@ -1,4 +1,5 @@
 import type { Session } from "next-auth";
+import { dashboardSignInHref } from "./sign-in-path";
 import type { DashboardPermissionKey } from "./permissions";
 import {
   getFirstAllowedDashboardHref,
@@ -19,7 +20,7 @@ export type DashboardPageAccess =
 
 export function resolveDashboardFallbackHref(session: Session | null): string {
   const user = session?.user;
-  if (!user) return "/ar/auth/signin";
+  if (!user) return dashboardSignInHref();
   return getFirstAllowedDashboardHref(
     user,
     DASHBOARD_NAV_HREFS_ORDERED,
@@ -34,7 +35,7 @@ export function resolveDashboardPageAccess(
   const user = session?.user;
 
   if (!user) {
-    return { allowed: false, redirectTo: "/ar/auth/signin" };
+    return { allowed: false, redirectTo: dashboardSignInHref() };
   }
 
   if (!userHasDashboardPermission(user, requiredPermission)) {

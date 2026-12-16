@@ -181,6 +181,7 @@ export const RECEIPT_PAIR_NOTES: Record<SupportedLocale, string> = {
   es: "Este recibo es válido junto con la copia adjunta en turco.",
   id: "Kuitansi ini berlaku bersama salinan berbahasa Turki yang terlampir.",
   pt: "Este recibo é válido juntamente com a cópia em turco em anexo.",
+  ur: "یہ رسید منسلک ترکی نسخے کے ساتھ ہی معتبر ہے۔",
 };
 
 /**

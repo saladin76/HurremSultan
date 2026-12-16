@@ -7,7 +7,7 @@ import { reviewSeoDraft, reviewSeoSuggestion } from "../../app/api/admin/seo/seo
 const codes = (issues: ReturnType<typeof reviewSeoDraft>) => issues.map((issue) => issue.code);
 
 test("SEO dashboard audit accepts every supported locale without translating or sharing content", () => {
-  assert.equal(SUPPORTED_LOCALES.length, 8);
+  assert.equal(SUPPORTED_LOCALES.length, 9);
   for (const locale of SUPPORTED_LOCALES) {
     const issues = reviewSeoDraft({
       locale, seoTitle: "Support families through verified humanitarian projects",

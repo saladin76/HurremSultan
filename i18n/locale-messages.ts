@@ -8,6 +8,7 @@ import msg_de from "./messages/de.json";
 import msg_es from "./messages/es.json";
 import msg_id from "./messages/id.json";
 import msg_pt from "./messages/pt.json";
+import msg_ur from "./messages/ur.json";
 
 /**
  * The normalized message catalog for every public locale.
@@ -21,7 +22,7 @@ import msg_pt from "./messages/pt.json";
  */
 const raw: LocaleMessages = {
   ar: msg_ar, en: msg_en, fr: msg_fr, tr: msg_tr,
-  id: msg_id, pt: msg_pt, es: msg_es, de: msg_de,
+  id: msg_id, pt: msg_pt, es: msg_es, de: msg_de, ur: msg_ur,
 };
 
 /** Gaps are filled from English  the handoff's `code → en → ar` chain. */

@@ -24,7 +24,7 @@ test("marketing email footers use a complete, distinct local copy in every enabl
     const html = service.appendMarketingUnsubscribeFooter("<html><body>Message</body></html>", "https://example.test/unsubscribe?a=1&b=2", locale);
     assert.ok(html.includes(copy.label)); assert.ok(html.includes("a=1&amp;b=2"));
     assert.ok(html.includes("font-family:inherit"));
-    assert.equal(copy.dir, locale === "ar" ? "rtl" : "ltr");
+    assert.equal(copy.dir, ["ar", "ur"].includes(locale) ? "rtl" : "ltr");
     for (const value of [copy.label, copy.question, copy.button, copy.done]) assert.ok(value.trim());
   }
   assert.equal(labels.size, SUPPORTED_LOCALES.length);

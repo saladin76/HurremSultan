@@ -12,7 +12,7 @@ export const GIFT_THEMES = ["dome", "night", "ivory", "arabesque", "floral", "ca
 export const GIFT_FONTS = ["naskh", "ruqaa", "modern"] as const;
 export const GIFT_LAYOUTS = ["classic", "center", "minimal"] as const;
 /** The languages a card can be written in (the site's locales). */
-export const GIFT_CARD_LANGS = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
+export const GIFT_CARD_LANGS = ["ar", "en", "fr", "tr", "id", "pt", "es", "de", "ur"] as const;
 /** The card designed on the gift page; validated here, stored on the line as `giftCard`. */
 export interface GiftCard {
   occasion: (typeof GIFT_OCCASIONS)[number];

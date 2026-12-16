@@ -81,7 +81,7 @@ const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
 
 test("managed page SEO Save All persists and reads back every enabled locale atomically", async () => {
   const f = fixture(), draft = allLocales();
-  assert.equal(SUPPORTED_LOCALES.length, 8);
+  assert.equal(SUPPORTED_LOCALES.length, 9);
   const saved = await f.api.savePageSeoDocument("home", null, draft);
   assert.equal(f.writes(), 1, "one datastore write for all locale overrides");
   assert.equal(Object.keys(saved.overrides).length, SUPPORTED_LOCALES.length);

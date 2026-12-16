@@ -47,6 +47,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
   const isId = l.startsWith("id");
   const isPt = l.startsWith("pt");
   const isTr = l.startsWith("tr");
+  const isUr = l.startsWith("ur");
 
   if (subject === "COMPLAINT") {
     if (isAr) return "شكوى";
@@ -55,6 +56,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
     if (isId) return "Keluhan";
     if (isPt) return "Reclamacao";
     if (isTr) return "Sikayet";
+    if (isUr) return "شکایت";
     return "Complaint";
   }
   if (subject === "DONATION_ISSUE") {
@@ -64,6 +66,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
     if (isId) return "Masalah donasi";
     if (isPt) return "Problema na doacao";
     if (isTr) return "Bagis sorunu";
+    if (isUr) return "عطیے کا مسئلہ";
     return "Donation Issue";
   }
   if (subject === "CAMPAIGN_SUPPORT") {
@@ -73,6 +76,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
     if (isId) return "Dukungan kampanye";
     if (isPt) return "Suporte de campanha";
     if (isTr) return "Kampanya destegi";
+    if (isUr) return "منصوبے میں معاونت";
     return "Campaign Support";
   }
   if (subject === "PARTNERSHIP") {
@@ -82,6 +86,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
     if (isId) return "Kemitraan";
     if (isPt) return "Parceria";
     if (isTr) return "Ortaklik";
+    if (isUr) return "شراکت";
     return "Partnership";
   }
   if (subject === "VOLUNTEERING") {
@@ -91,6 +96,7 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
     if (isId) return "Kerelawanan";
     if (isPt) return "Voluntariado";
     if (isTr) return "Gonulluluk";
+    if (isUr) return "رضاکارانہ خدمت";
     return "Volunteering";
   }
   if (isAr) return "استفسار عام";
@@ -99,5 +105,6 @@ export function subjectLabel(subject: MessageSubject, locale?: string): string {
   if (isId) return "Pertanyaan umum";
   if (isPt) return "Consulta geral";
   if (isTr) return "Genel talep";
+  if (isUr) return "عمومی سوال";
   return "General Inquiry";
 }

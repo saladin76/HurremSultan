@@ -1,5 +1,5 @@
 /** "Gifted by" on a gifted waqf certificate (owner, 2026-11-18): ar/tr/en/fr, English for the rest. */
-const GIFT_FROM: Record<string, string> = { ar: "مُهدى من", tr: "Hediye eden", en: "Gifted by", fr: "Offert par" };
+const GIFT_FROM: Record<string, string> = { ar: "مُهدى من", tr: "Hediye eden", en: "Gifted by", fr: "Offert par", ur: "تحفہ از" };
 export function giftFromLabel(locale: string): string {
   return GIFT_FROM[locale.slice(0, 2).toLowerCase()] ?? GIFT_FROM.en;
 }

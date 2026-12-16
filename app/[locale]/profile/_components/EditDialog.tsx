@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import React, { useEffect, useState } from "react";
 import {
   Dialog,
@@ -21,7 +22,7 @@ interface EditDialogProps {
 const EditDialog = ({ title, value, onSave, type = "text", icon: Icon }: EditDialogProps) => {
   const t = useTranslations("Profile.editDialog");
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
 
   const [newValue, setNewValue] = useState(value);
   const [isOpen, setIsOpen] = useState(false);

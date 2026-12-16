@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +16,7 @@ const RED = "#7A2419", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574";
 /** The recipient's envelope: closed with the giver's name, then the card, the certificate and the project. */
 export default function GiftOpen({ locale, gift, cardTexts, giftUrl }: { locale: string; gift: SentGiftCard; cardTexts: GiftCardTextMessages; giftUrl: string }) {
   const t = useTranslations("giftPage");
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const dir = localeDirection(locale);
   const [open, setOpen] = useState(false), [side, setSide] = useState<"front" | "back">("front");
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);

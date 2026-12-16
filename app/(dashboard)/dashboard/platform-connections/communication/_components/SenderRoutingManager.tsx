@@ -27,7 +27,7 @@ const PURPOSES = ["TRANSACTIONAL", "MARKETING", "UTILITY", "AUTHENTICATION"] as 
 
 const SUPPORTED_LANGUAGES = [
   dtList(["ar", "العربية"]), ["en", "English"], ["fr", "Français"], ["tr", "Türkçe"],
-  ["id", "Bahasa Indonesia"], ["pt", "Português"], ["es", "Español"], ["de", "Deutsch"],
+  ["id", "Bahasa Indonesia"], ["pt", "Português"], ["es", "Español"], ["de", "Deutsch"], ["ur", "اردو"],
 ] as const;
 
 const CHANNEL_LABELS: Record<string, string> = { get WHATSAPP() { return dt("واتساب"); }, get EMAIL() { return dt("بريد"); }, get SMS() { return dt("رسائل نصية"); } };

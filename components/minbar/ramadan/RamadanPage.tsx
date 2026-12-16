@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { SavedCardPicker, type SavedCardOption } from "@/components/minbar/checkout/SavedCardPicker";
@@ -156,7 +157,7 @@ export default function RamadanPage({ locale, signedIn, preview, settings, proje
       </div> : null;
 
   if (done) return (
-    <main dir={locale === "ar" ? "rtl" : "ltr"} style={{ background: CREAM, minHeight: "70vh", padding: "48px 16px" }}>
+    <main dir={localeDirection(locale)} style={{ background: CREAM, minHeight: "70vh", padding: "48px 16px" }}>
       <div style={{ ...card, maxWidth: 520, margin: "0 auto", textAlign: "center", padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
         <svg width="56" height="56" viewBox="0 0 34 34" style={{ margin: "0 auto" }} aria-hidden="true"><path d="M21.5 9.5a8.5 8.5 0 1 0 3 12.6A7 7 0 1 1 21.5 9.5z" fill={done === "success" ? GOLD : "#B9B2A6"} /></svg>
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 900, color: done === "success" ? RED : INK }}>{done === "success" ? t("successTitle") : t("failedTitle")}</h1>
@@ -173,7 +174,7 @@ export default function RamadanPage({ locale, signedIn, preview, settings, proje
     const h2 = { margin: 0, fontSize: 21, fontWeight: 900, display: "flex", alignItems: "center", gap: 12 } as const;
     const max = Math.max(1, ...sorted.map(amountFor));
     return (
-      <main dir={locale === "ar" ? "rtl" : "ltr"} style={{ background: CREAM, color: INK, minHeight: "100vh" }}>
+      <main dir={localeDirection(locale)} style={{ background: CREAM, color: INK, minHeight: "100vh" }}>
         <section style={{ background: `radial-gradient(120% 140% at 12% 0%, ${BRICK} 0%, ${RED} 60%)`, color: "#FFF6EA" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 28px 72px", display: "flex", gap: 40, alignItems: "center" }}>
             <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 18 }}>
@@ -317,7 +318,7 @@ export default function RamadanPage({ locale, signedIn, preview, settings, proje
   }
 
   return (
-    <main dir={locale === "ar" ? "rtl" : "ltr"} style={{ background: CREAM, color: INK, minHeight: "100vh", paddingBottom: 110 }}>
+    <main dir={localeDirection(locale)} style={{ background: CREAM, color: INK, minHeight: "100vh", paddingBottom: 110 }}>
       <header style={{ background: `radial-gradient(130% 120% at 90% 0%, ${BRICK} 0%, ${RED} 70%)`, color: "#FFF6EA", padding: "40px 16px 16px" }}>
         <div style={{ maxWidth: 640, margin: "0 auto", display: "flex", flexDirection: "column", gap: 12 }}>
           {preview ? <span style={{ alignSelf: "flex-start", fontSize: 12, fontWeight: 800, padding: "4px 10px", borderRadius: 999, background: "#FFF6EA", color: RED }}>{t("previewBadge")}</span> : null}

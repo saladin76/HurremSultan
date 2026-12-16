@@ -56,6 +56,6 @@ test("conditional updates only postpone and never activate a concurrently change
  assert.equal(q.where.status,"ACTIVE");assert.equal(q.data.status,undefined);assert.ok(q.data.nextBillingDate>p.nextBillingDate!);count=0;assert.equal(await applyRecurringBillingSafety(db,p,decision),false);
 });
 test("all supported checkout languages have distinct nonempty policies for all three cadences",()=>{
- const locales=readdirSync("i18n/messages").filter(file=>file.endsWith(".json")).map(file=>file.slice(0,-5));assert.equal(locales.length,8);
+ const locales=readdirSync("i18n/messages").filter(file=>file.endsWith(".json")).map(file=>file.slice(0,-5));assert.equal(locales.length,9);
  for(const locale of locales){const values=(["DAILY","FRIDAY","MONTHLY"] as const).map(frequency=>recurringBillingPolicy(locale,frequency));assert.equal(new Set(values).size,3);assert.ok(values.every(value=>value.trim().length>10));if(locale!=="en")assert.notEqual(values[0],recurringBillingPolicy("en","DAILY"));}
 });

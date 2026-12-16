@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import Image from "next/image";
 import { useState } from "react";
 import { dt } from "@/lib/dashboard/i18n";
@@ -97,7 +98,7 @@ export function WorkspacePreview({
       ) : null}
       <article
         className={`${mobile ? "mx-auto max-w-[390px]" : ""} overflow-hidden rounded-2xl border bg-white shadow-sm`}
-        dir={locale === "ar" ? "rtl" : "ltr"}
+        dir={localeDirection(locale)}
       >
         {image ? (
           <Image

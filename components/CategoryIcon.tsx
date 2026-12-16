@@ -138,6 +138,7 @@ export const LOCALE_FLAGS: Record<string, string> = {
   pt: "PT",
   es: "ES",
   de: "DE",
+  ur: "PK",
 };
 
 /** Canonical stored form for a flag, e.g. `flag:TR`. */

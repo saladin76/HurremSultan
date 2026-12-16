@@ -1,3 +1,4 @@
+import { localeDirection } from "../locales";
 import { automaticEmailHtml, brandEmailButton, brandEmailHtml, brandEmailNote } from "@/lib/templates/font";
 import "server-only";
 import { createDeliveryRecord, markDeliveryStatus } from "./delivery-log-service";
@@ -62,18 +63,19 @@ const SUBJECTS: Record<string, string> = {
   pt: "Confirme o seu e-mail",
   id: "Konfirmasi alamat email Anda",
   en: "Confirm your email address",
+  ur: "اپنے ای میل پتے کی تصدیق کریں",
 };
 
 export async function sendVerificationEmailViaRuntime(to: string, verificationUrl: string, locale = "en"): Promise<ArchivedEmailResult> {
   const lang = SUBJECTS[locale] ? locale : "en";
   const subject = SUBJECTS[lang];
-  const direction = lang === "ar" ? "rtl" : "ltr";
+  const direction = localeDirection(lang);
   // Design: the "welcome" email (primary band, one pill button).
   const html = automaticEmailHtml(brandEmailHtml({
     locale: lang,
     dir: direction,
     title: subject,
-    intro: lang === "ar" ? "اضغط على الزر التالي لتأكيد حسابك." : "Use the button below to confirm your account.",
+    intro: lang === "ar" ? "اضغط على الزر التالي لتأكيد حسابك." : lang === "ur" ? "اپنے اکاؤنٹ کی تصدیق کے لیے نیچے دیا گیا بٹن دبائیں۔" : "Use the button below to confirm your account.",
     body: [
       brandEmailButton(verificationUrl, subject),
       brandEmailNote(`<span style="word-break:break-all">${verificationUrl}</span>`),

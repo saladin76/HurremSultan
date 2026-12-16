@@ -16,6 +16,7 @@ export const DONATION_MONEY_LABELS = {
   es: ["Proyectos", "Apoyo al equipo", "Comisiones", "Total", "Total del intento — cobro no confirmado"],
   id: ["Proyek", "Dukungan tim", "Biaya", "Total", "Total percobaan — penerimaan belum dikonfirmasi"],
   pt: ["Projetos", "Apoio à equipa", "Taxas", "Total", "Total da tentativa — recebimento não confirmado"],
+  ur: ["منصوبے", "ٹیم کی معاونت", "فیس", "کل", "کوشش کی کل رقم — وصولی کی تصدیق نہیں ہوئی"],
 } as const;
 
 type MoneySource = ReceiptPaymentEvidence & {
@@ -31,7 +32,7 @@ type MoneySource = ReceiptPaymentEvidence & {
 };
 
 export const RECURRING_RENEWAL_LABELS = {
-  ar:"تجديد التبرع الدوري",tr:"Düzenli bağış yenilemesi",en:"Recurring donation renewal",fr:"Renouvellement du don récurrent",de:"Verlängerung der regelmäßigen Spende",es:"Renovación de la donación periódica",pt:"Renovação do donativo recorrente",id:"Perpanjangan donasi rutin",
+  ar:"تجديد التبرع الدوري",tr:"Düzenli bağış yenilemesi",en:"Recurring donation renewal",fr:"Renouvellement du don récurrent",de:"Verlängerung der regelmäßigen Spende",es:"Renovación de la donación periódica",pt:"Renovação do donativo recorrente",id:"Perpanjangan donasi rutin",ur:"باقاعدہ عطیے کی تجدید",
 } as const;
 
 export function donationMoneyFields(donation: MoneySource, locale = "ar") {

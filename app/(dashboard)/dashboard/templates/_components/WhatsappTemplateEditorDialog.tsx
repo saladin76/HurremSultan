@@ -35,7 +35,7 @@ import {
 import { localizeDonationFailureDraft } from "@/lib/templates/localize-donation-failure-link";
 import { mergeText } from "@/lib/templates/variables";
 import { SAMPLE_TEMPLATE_CONTEXT } from "@/lib/templates/sample-context";
-import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale } from "@/lib/locales";
+import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale, localeDirection } from "@/lib/locales";
 import { TemplateDialogShell, LocaleStrip, FieldLabel } from "./TemplateDialogShell";
 import { VariablePicker } from "./VariablePicker";
 import { cn } from "@/lib/utils";
@@ -1085,7 +1085,7 @@ export function WhatsappTemplateEditorDialog({ initialKind, id, open, onOpenChan
                         onChange={(event) => setCurrent({ headerText: event.target.value })}
                         placeholder={dt("عنوان الرسالة")}
                         maxLength={60}
-                        dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                        dir={localeDirection(activeLocale)}
                       />
                       <div className="text-end text-[10px] text-slate-400">{current.headerText.length}/60</div>
                     </div>
@@ -1169,7 +1169,7 @@ export function WhatsappTemplateEditorDialog({ initialKind, id, open, onOpenChan
                     onChange={(event) => setCurrent({ body: event.target.value })}
                     rows={8}
                     className="rounded-t-none resize-y font-mono text-xs leading-relaxed"
-                    dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                    dir={localeDirection(activeLocale)}
                     placeholder={dt("اكتب نص رسالة واتساب")}
                   />
                   <VariablePicker onInsert={insertToken} />
@@ -1183,7 +1183,7 @@ export function WhatsappTemplateEditorDialog({ initialKind, id, open, onOpenChan
                     onChange={(event) => setCurrent({ footerText: event.target.value })}
                     maxLength={60}
                     placeholder={dt("سطر قصير أسفل الرسالة")}
-                    dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                    dir={localeDirection(activeLocale)}
                   />
                 </div>
               </section>

@@ -20,7 +20,7 @@ Last updated: 2026-12-16, after Rounds F and G (fundraising pages, emails, acces
 | 2 | The five Thmanyah weights, self-hosted | Done | `048641c`. The files are licensed and kept out of git: upload them with each deploy |
 | 3 | Weight use (Black/Bold titles, Medium subtitles, Regular text) | Done | `048641c` |
 | 4 | Turkish/Latin font from the foundation | Foundation | Waiting for the font file (see 146) |
-| 5 | Urdu font | Changed | The owner kept 8 languages, without Urdu |
+| 5 | Urdu font | Foundation | Urdu pages use Noto Naskh Arabic (self-hosted, free licence) with a taller line; the foundation picks the final Urdu font |
 | 6 | Subtitles never larger than their title | Done | Checked on 18 pages at 1440 and 390 px: no subtitle is larger or heavier than its heading |
 | 7 | Kashida only in decorative titles | Done | No decorative kashida anywhere; the only ـ are the usual بـ/لـ before a number, so search engines and screen readers read clean text |
 | 8 | woff2 with a fallback, no layout jump | Done | `048641c` (`font-display: swap`) |
@@ -41,7 +41,7 @@ Last updated: 2026-12-16, after Rounds F and G (fundraising pages, emails, acces
 | # | Item | Status | Note |
 |---|------|--------|------|
 | 15 | Top strip: phone, email, language, currency, sign-in | Done | `b66f324` |
-| 16 | Language picker with code and name | Done | `b66f324`, for the 8 languages |
+| 16 | Language picker with code and name | Done | `b66f324`, for all 9 languages |
 | 17 | Currency picker with code and symbol | Done | `b66f324`; the 12-currency list is Round D (30) |
 | 18 | Main menu as on the live site | Done | `b66f324`, `1ef522b` (no "نساء الإحسان"/"الأوقاف" items) |
 | 19 | Search, cart, donate button | Done | |
@@ -52,8 +52,8 @@ Last updated: 2026-12-16, after Rounds F and G (fundraising pages, emails, acces
 
 | # | Item | Status | Note |
 |---|------|--------|------|
-| 22 | Six languages including Urdu | Changed | The owner kept the current 8 (ar, en, fr, tr, id, pt, es, de) |
-| 23 | Direction per language | Done | Arabic RTL, the rest LTR |
+| 22 | Six languages including Urdu | Done | Urdu added (2026-12-16): ar, tr, en, fr, ur, es, plus id, pt and de |
+| 23 | Direction per language | Done | Arabic and Urdu RTL, the rest LTR |
 | 24 | Complete translation of every page | Done | `277717c`: the Minber texts visitors still saw are replaced in all 8 languages, and the old /msharya-alqds-alwqfy page 301s to /waqf. Machine translations are listed in `docs/TRANSLATIONS_TO_REVIEW.md` |
 | 25 | Same paths as the live site, broken ones fixed | Done | `4ef154e`: all 303 live URLs redirect in one step; a test keeps them working |
 | 26 | Suggest the visitor's language, no forced redirect | Done | `b581f2b` |
@@ -257,7 +257,7 @@ Last updated: 2026-12-16, after Rounds F and G (fundraising pages, emails, acces
 | # | Item | Status | Note |
 |---|------|--------|------|
 | 146 | Turkish font file and web licence | Foundation | |
-| 147 | Urdu font | Changed | No Urdu (owner kept 8 languages) |
+| 147 | Urdu font | Foundation | Waiting for the foundation's Urdu font; Noto Naskh Arabic until then (see 5) |
 | 148 | Ambassadors' real names and photos | Foundation | Entered in Dashboard → Site pages → Ihsan ambassadors |
 | 149 | Board members' details | Foundation | |
 | 150 | Impact figures and their source | Foundation | Entered in Dashboard → Site identity → Impact |

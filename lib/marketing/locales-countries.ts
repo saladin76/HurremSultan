@@ -15,6 +15,7 @@ export const SUPPORTED_MARKETING_LOCALES = [
   "es",
   "pt",
   "id",
+  "ur",
 ] as const;
 
 export type MarketingLocale = (typeof SUPPORTED_MARKETING_LOCALES)[number];
@@ -28,6 +29,7 @@ const LOCALE_LABEL_AR: Record<MarketingLocale, string> = {
   es: "الإسبانية",
   pt: "البرتغالية",
   id: "الإندونيسية",
+  ur: "الأردية",
 };
 
 export const SUPPORTED_MARKETING_COUNTRIES = [

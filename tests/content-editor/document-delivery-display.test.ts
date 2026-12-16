@@ -36,7 +36,7 @@ test("automatic email uses the brand font stack (IBM Plex Sans Arabic for Arabic
   assert.match(html, /font-size:22px/); assert.match(html, /font-size:11px/);
   assert.ok(html.includes('href="https://example.test/document?t=private"') && html.includes("Total: 1.00 USD") && html.includes("color:#123"));
   assert.equal(automaticEmailHtml(html, "ar"), html);
-  for (const locale of SUPPORTED_LOCALES) assert.match(automaticEmailHtml(input, locale), locale === "ar" ? /font-family:&quot;IBM Plex Sans Arabic&quot;, Tahoma, Arial, sans-serif/ : /font-family:&quot;Barlow&quot;, &quot;IBM Plex Sans Arabic&quot;, Tahoma, Arial, sans-serif/);
+  for (const locale of SUPPORTED_LOCALES) assert.match(automaticEmailHtml(input, locale), locale === "ur" ? /font-family:Tahoma, &quot;Segoe UI&quot;, Arial, sans-serif/ : locale === "ar" ? /font-family:&quot;IBM Plex Sans Arabic&quot;, Tahoma, Arial, sans-serif/ : /font-family:&quot;Barlow&quot;, &quot;IBM Plex Sans Arabic&quot;, Tahoma, Arial, sans-serif/);
 });
 test("checkout loads the saved-card language namespace in every supported language", () => {
   const source = readFileSync("app/[locale]/checkout/page.tsx", "utf8");

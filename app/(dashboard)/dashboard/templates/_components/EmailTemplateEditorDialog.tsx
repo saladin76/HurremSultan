@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Loader2, Mail } from "lucide-react";
 import type { EmailDocument } from "@/components/email-builder";
 import { defaultDocument } from "@/components/email-builder";
-import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale } from "@/lib/locales";
+import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type SupportedLocale, localeDirection } from "@/lib/locales";
 import { TemplateDialogShell, LocaleStrip, FieldLabel } from "./TemplateDialogShell";
 import { dt } from "@/lib/dashboard/i18n";
 
@@ -209,7 +209,7 @@ export function EmailTemplateEditorDialog({ id, open, onOpenChange }: Props) {
                 onChange={(e) => updateCurrent({ subject: e.target.value })}
                 placeholder={dt("مرحباً {{user.name}}")}
                 className="h-8 font-mono text-xs"
-                dir={activeLocale === "ar" ? "rtl" : "ltr"}
+                dir={localeDirection(activeLocale)}
               />
             </div>
           </div>

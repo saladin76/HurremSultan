@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import React, { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -334,7 +335,7 @@ const QuickDonate: React.FC<QuickDonateProps> = ({ initialCategories = [] }) => 
             <button
               type="button"
               onClick={() => !categoriesLoading && setCategoryDropdownOpen((o) => !o)}
-              dir={locale === "ar" ? "rtl" : "ltr"}
+              dir={localeDirection(locale)}
               className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-sm transition-all ${
                 categoryDropdownOpen
                   ? "border-burgundy bg-white ring-2 ring-burgundy/15"
@@ -358,7 +359,7 @@ const QuickDonate: React.FC<QuickDonateProps> = ({ initialCategories = [] }) => 
                       <button
                         key={cat.id}
                         type="button"
-                        dir={locale === "ar" ? "rtl" : "ltr"}
+                        dir={localeDirection(locale)}
                         onClick={() => handleCategorySelect(cat.id)}
                         className={`flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-start text-sm transition-colors ${
                           isSelected ? "bg-burgundy/[0.07] font-semibold text-burgundy" : "text-gray-700 hover:bg-gray-50"
@@ -383,7 +384,7 @@ const QuickDonate: React.FC<QuickDonateProps> = ({ initialCategories = [] }) => 
               onClick={() =>
                 !campaignsLoading && campaigns.length > 0 && setCampaignDropdownOpen((o) => !o)
               }
-              dir={locale === "ar" ? "rtl" : "ltr"}
+              dir={localeDirection(locale)}
               className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-sm transition-all ${
                 campaignDropdownOpen
                   ? "border-burgundy bg-white ring-2 ring-burgundy/15"
@@ -409,7 +410,7 @@ const QuickDonate: React.FC<QuickDonateProps> = ({ initialCategories = [] }) => 
                       <button
                         key={camp.id}
                         type="button"
-                        dir={locale === "ar" ? "rtl" : "ltr"}
+                        dir={localeDirection(locale)}
                         onClick={() => { setSelectedCampaignId(camp.id); setCampaignDropdownOpen(false); }}
                         className={`flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-start text-sm transition-colors ${
                           isSelected ? "bg-burgundy/[0.07] font-semibold text-burgundy" : "text-gray-700 hover:bg-gray-50"
@@ -454,9 +455,9 @@ const QuickDonate: React.FC<QuickDonateProps> = ({ initialCategories = [] }) => 
                 value={customAmount}
                 onChange={(e) => { setCustomAmount(e.target.value); setSelectedAmount(null); }}
                 placeholder={t("enterAmount")}
-                className={`w-full rounded-xl border border-gray-200 bg-gray-50/80 py-3 text-sm font-medium text-gray-900 transition-all focus:border-burgundy focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy/15 ${locale === "ar" ? "pl-12 pr-3.5" : "pl-3.5 pr-12"}`}
+                className={`w-full rounded-xl border border-gray-200 bg-gray-50/80 py-3 text-sm font-medium text-gray-900 transition-all focus:border-burgundy focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy/15 ${localeDirection(locale) === "rtl" ? "pl-12 pr-3.5" : "pl-3.5 pr-12"}`}
               />
-              <span className={`absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 ${locale === "ar" ? "left-3.5" : "right-3.5"}`}>{currencyLabel}</span>
+              <span className={`absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 ${localeDirection(locale) === "rtl" ? "left-3.5" : "right-3.5"}`}>{currencyLabel}</span>
             </div>
           </div>
 

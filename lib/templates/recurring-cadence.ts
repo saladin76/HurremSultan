@@ -11,11 +11,13 @@ export const CADENCE_COPY: Record<SupportedLocale, readonly [string,string,strin
   es:["diario","cada viernes","mensual","periódico","Frecuencia de la donación","de Ramadán"],
   id:["harian","setiap Jumat","bulanan","rutin","Frekuensi donasi","Ramadan"],
   pt:["diário","todas as sextas-feiras","mensal","recorrente","Frequência do donativo","do Ramadão"],
+  ur:["روزانہ","ہر جمعہ","ماہانہ","باقاعدہ","عطیے کا دورانیہ","رمضان"],
 };
 const MONTHLY: Record<SupportedLocale,RegExp> = {
   ar:/الشهري(?:ة)?|شهري(?:اً|ًا|ا|ة)?/gu,en:/\bmonthly\b|\bevery month\b/gi,
   tr:/aylık|her ay/giu,fr:/mensuell?e?s?|chaque mois/giu,de:/monatlich(?:e[nmrs]?)?|jeden Monat/giu,
   es:/mensual(?:es)?|cada mes/giu,id:/bulanan|setiap bulan/giu,pt:/mensais|mensal|todos os meses/giu,
+  ur:/ماہانہ|ہر ماہ|ہر مہینے/gu,
 };
 export function cadenceLocale(locale:string):SupportedLocale { const key=locale.toLowerCase().split(/[-_]/)[0].replace(/^nb$/,"no");return SUPPORTED_LOCALES.includes(key as SupportedLocale)?key as SupportedLocale:"en"; }
 export function recurringFrequency(value:unknown):RecurringFrequency|null { return value==null?"MONTHLY":["DAILY","FRIDAY","MONTHLY","RAMADAN"].includes(String(value))?value as RecurringFrequency:null; }

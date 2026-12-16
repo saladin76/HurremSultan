@@ -194,6 +194,7 @@ const LANGUAGE_WORDS: Array<[RegExp, string]> = [
   [/إسباني|اسباني|الإسبانية|spanish|español|espanol|ispanyolca|espagnol|spanisch/i, "es"],
   [/إندونيسي|اندونيسي|الإندونيسية|indonesian|bahasa\s*indonesia|endonezce|indonésien/i, "id"],
   [/برتغالي|البرتغالية|portuguese|português|portugues|portekizce|portugais/i, "pt"],
+  [/أردو|اردو|الأردية|الاردية|\burdu\b|urduca|ourdou/i, "ur"],
 ];
 
 const CURRENCY_NAMES: Array<[RegExp, string]> = [

@@ -186,6 +186,8 @@ function normalizeLanguage(value: string | undefined): string | undefined {
     pt: "pt",
     spanish: "es",
     es: "es",
+    urdu: "ur",
+    ur: "ur",
   };
   return aliases[v] ?? (v.length <= 8 ? v : undefined);
 }

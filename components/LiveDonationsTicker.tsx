@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useRef, useState } from "react";
 import { HandCoins } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -34,7 +35,7 @@ const DISPLAY_MAX_MS = 5000;
 export default function LiveDonationsGlass() {
   const t = useTranslations("LiveDonationsTicker");
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
   const { convertToCurrency } = useCurrency();
   const [config, setConfig] = useState<TickerConfig | null>(null);
   const [categories, setCategories] = useState<string[]>([]);

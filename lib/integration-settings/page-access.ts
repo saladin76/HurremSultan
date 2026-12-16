@@ -1,4 +1,5 @@
 import type { Session } from "next-auth";
+import { dashboardSignInHref } from "../dashboard/sign-in-path";
 import {
   getFirstAllowedDashboardHref,
   userHasDashboardPermission,
@@ -22,7 +23,7 @@ export function resolveCommunicationConnectionsPageAccess(
   const user = session?.user;
 
   if (!user) {
-    return { allowed: false, redirectTo: "/ar/auth/signin" };
+    return { allowed: false, redirectTo: dashboardSignInHref() };
   }
 
   if (!userHasDashboardPermission(user, "platformConnections")) {

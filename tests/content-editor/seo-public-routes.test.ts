@@ -10,7 +10,7 @@ import { redirectLegacyPath } from "../../lib/minbar/slug-routing";
 import { withIncomingQuery } from "../../lib/minbar/redirect-query";
 
 test("all public locales have unique, clean and reciprocal static canonicals", () => {
-  assert.equal(SUPPORTED_LOCALES.length, 8);
+  assert.equal(SUPPORTED_LOCALES.length, 9);
   for (const locale of SUPPORTED_LOCALES) {
     const result = buildHreflang("/en/blog/?utm_source=test#section", locale);
     assert.equal(result.canonical, `${SITE_URL}/${locale}/blog`);

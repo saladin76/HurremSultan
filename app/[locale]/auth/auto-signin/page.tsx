@@ -46,6 +46,8 @@ export default function AutoSignInPage() {
     es: "Iniciando sesión…",
     pt: "Entrando…",
     id: "Sedang masuk…",
+    de: "Anmeldung läuft…",
+    ur: "آپ کو سائن ان کیا جا رہا ہے…",
     en: "Signing you in…",
   };
 

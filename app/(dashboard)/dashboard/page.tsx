@@ -376,7 +376,7 @@ export default function DashboardPage() {
   const [donationsSearch, setDonationsSearch] = useState("");
   const [donationsTypeFilter, setDonationsTypeFilter] = useState<"all" | "ONE_TIME" | "MONTHLY">("all");
   const [donationLocaleFilter, setDonationLocaleFilter] = useState<
-    "all" | "ar" | "en" | "fr" | "tr" | "id" | "pt" | "es" | "de" | "__unset"
+    "all" | "ar" | "en" | "fr" | "tr" | "id" | "pt" | "es" | "de" | "ur" | "__unset"
   >("all");
   const [donationCountryFilter, setDonationCountryFilter] = useState<string>("all");
   const [donationProviderFilter, setDonationProviderFilter] = useState("all");
@@ -873,6 +873,7 @@ export default function DashboardPage() {
       { value: "pt", label: "Português" },
       { value: "es", label: "Español" },
       { value: "de", label: "Deutsch" },
+      { value: "ur", label: "اردو" },
     ],
     []
   );
@@ -1769,7 +1770,7 @@ export default function DashboardPage() {
 
   {/* Site language — several at once */}
   <MultiPick label={dt("لغة الموقع (التبرع)")} allLabel={dt("كل اللغات")} selected={pickList(donationLocaleFilter)} onChange={(next) => setDonationLocaleFilter(pickValue(next) as typeof donationLocaleFilter)}
-    options={[["ar", dt("العربية")], ["en", "English"], ["fr", "Français"], ["tr", "Türkçe"], ["id", "Indonesia"], ["pt", "Português"], ["es", "Español"], ["de", "Deutsch"], ["__unset", dt("غير محدد")]].map(([v, l]) => ({ value: v, label: l }))} />
+    options={[["ar", dt("العربية")], ["en", "English"], ["fr", "Français"], ["tr", "Türkçe"], ["id", "Indonesia"], ["pt", "Português"], ["es", "Español"], ["de", "Deutsch"], ["ur", "اردو"], ["__unset", dt("غير محدد")]].map(([v, l]) => ({ value: v, label: l }))} />
 
   {/* Donor country — several at once */}
   <MultiPick label={dt("الدولة")} allLabel={dt("كل الدول")} selected={pickList(donationCountryFilter)} onChange={(next) => setDonationCountryFilter(pickValue(next))}

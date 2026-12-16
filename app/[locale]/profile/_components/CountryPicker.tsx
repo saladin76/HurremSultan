@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useMemo, useState } from "react";
 import ReactCountryFlag from "react-country-flag";
 import { Check, ChevronsUpDown, Globe, Loader2 } from "lucide-react";
@@ -83,7 +84,7 @@ export default function CountryPicker({
 }: CountryPickerProps) {
   const t = useTranslations("Profile.countryPicker");
   const locale = useLocale();
-  const isRtl = locale === "ar";
+  const isRtl = localeDirection(locale) === "rtl";
   const [query, setQuery] = useState("");
 
   const countries = useMemo(() => buildCountryList(locale), [locale]);

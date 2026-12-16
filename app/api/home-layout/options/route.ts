@@ -21,7 +21,7 @@ import { BUILTIN_EVENT_IDS, BUILTIN_EVENT_LABELS, type HomeListOption, type Home
 
 const POOL = 100;
 
-const LOCALE_NAMES: Record<string, string> = { ar: "العربية", en: "الإنجليزية", tr: "التركية", fr: "الفرنسية", de: "الألمانية", id: "الإندونيسية", es: "الإسبانية", pt: "البرتغالية" };
+const LOCALE_NAMES: Record<string, string> = { ar: "العربية", en: "الإنجليزية", tr: "التركية", fr: "الفرنسية", de: "الألمانية", id: "الإندونيسية", es: "الإسبانية", pt: "البرتغالية", ur: "الأردية" };
 
 function videoOption(v: { id: string; title: string; youtubeId: string | null; thumbnail: string | null; localeFilter: string[] }): HomeListOption {
   return {

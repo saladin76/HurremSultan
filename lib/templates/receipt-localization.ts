@@ -15,6 +15,7 @@ export const RECEIPT_BANK_COPY: Record<SupportedLocale, readonly [string, string
   es: ["Importe bancario correspondiente a esta misma donación", "Este pago se procesó en liras turcas a través de nuestro banco en Turquía, al tipo de cambio fijado al pagar."],
   id: ["Nilai yang ditagihkan bank untuk donasi yang sama", "Pembayaran ini diproses dalam lira Turki melalui bank kami di Turki dengan kurs yang ditetapkan saat pembayaran."],
   pt: ["Valor bancário correspondente ao mesmo donativo", "Este pagamento foi processado em liras turcas pelo nosso banco na Turquia, à taxa de câmbio fixada no momento do pagamento."],
+  ur: ["اسی عطیے کی بینک سے وصول کردہ رقم", "یہ ادائیگی ہمارے ترک بینک کے ذریعے ادائیگی کے وقت مقرر کردہ شرحِ مبادلہ پر ترک لیرا میں کی گئی۔"],
 };
 
 export function receiptLocale(locale: string): SupportedLocale {

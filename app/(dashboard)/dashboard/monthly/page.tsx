@@ -2982,6 +2982,7 @@ function MonthlySubscriptionsDashboard() {
             { value: "pt", label: "Português" },
             { value: "es", label: "Español" },
             { value: "de", label: "Deutsch" },
+            { value: "ur", label: "اردو" },
           ],
         }}
         enabledFields={{

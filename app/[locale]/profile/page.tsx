@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import { subscriptionRequestFollowUp, subscriptionRequestCopy } from "@/lib/donations/subscription-request-copy";
 
 import { useSearchParams } from "next/navigation";
@@ -199,7 +200,7 @@ const ProfilePage = () => {
   const tAcc = useTranslations("account.nav");
   const { data: session, status: sessionStatus } = useSession();
   const locale = useLocale();
-  const isRtl = locale === "ar";
+  const isRtl = localeDirection(locale) === "rtl";
   const { convertToCurrency } = useCurrency();
 
   const navigationItems = [

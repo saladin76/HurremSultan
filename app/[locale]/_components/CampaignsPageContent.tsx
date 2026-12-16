@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import axios from "axios";
@@ -90,7 +91,7 @@ const CampaignsPage = ({
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const ITEMS_PER_PAGE = 6;
   const locale = useLocale() as string;
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
 
   useEffect(() => {
     const incoming = urlSearchParams.get("search")?.trim() ?? "";

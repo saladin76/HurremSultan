@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
@@ -29,7 +30,7 @@ interface Props {
 export default function ChangePasswordDialog({ userId, hasPassword, trigger }: Props) {
   const t = useTranslations("Profile.password");
   const locale = useLocale();
-  const isRtl = locale === "ar";
+  const isRtl = localeDirection(locale) === "rtl";
 
   const [open, setOpen] = useState(false);
   const [showCurrent, setShowCurrent] = useState(false);

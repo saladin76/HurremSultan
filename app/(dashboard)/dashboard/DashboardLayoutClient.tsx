@@ -27,6 +27,7 @@ import {
   dashboardHrefToPermissionKey,
   resolveActiveDashboardHref,
 } from "@/lib/dashboard/nav-config";
+import { dashboardSignInHref } from "@/lib/dashboard/sign-in-path";
 import { buildBreadcrumbs } from "@/lib/dashboard/breadcrumbs";
 import { INBOX_UNREAD_EVENT } from "@/lib/messages/inbox-status";
 import { DashboardSidebar } from "./_shell/DashboardSidebar";
@@ -91,7 +92,7 @@ function DashboardContent({
   useEffect(() => {
     if (status !== "loading" && !hasChecked.current) {
       hasChecked.current = true;
-      if (status === "unauthenticated") { router.replace("/ar/auth/signin"); return; }
+      if (status === "unauthenticated") { router.replace(dashboardSignInHref(window.location.pathname + window.location.search)); return; }
       if (!userCanEnterDashboard(session?.user)) { router.replace("/"); return; }
     }
   }, [session, status, router]);

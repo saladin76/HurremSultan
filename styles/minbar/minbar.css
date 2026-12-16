@@ -139,6 +139,14 @@
 }
 .mia-scope[dir="rtl"] :is(button, input, select, textarea) { font-family: var(--font-ar-ui); }
 
+/* Urdu: its own face and a taller line (checklist 147); Arabic verses keep the Arabic face. */
+.mia-scope[lang="ur"] {
+  --font-quran: var(--font-ar-verse);
+  --font-ar-verse: "Thmanyah Serif Display", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-ar: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.75;
+}
+
 /* ── Base primitives (from _ds/tokens/base.css) ─────────────────────────────── */
 .mia-scope {
   box-sizing: border-box;
@@ -292,6 +300,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Urdu letters hang lower than the 1.1 line, which clipped them. */
+.mia-scope[lang="ur"] .mia-head .mia-brand__name { line-height: 1.8; }
 @media (max-width: 1500px) { .mia-head .mia-brand__name { font-size: 19px; } }
 @media (max-width: 1500px) { .mia-head[data-dir="ltr"] .mia-brand__name { font-size: 17px; } }
 @media (max-width: 700px) {

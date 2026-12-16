@@ -10,6 +10,9 @@ import { SITE_CONFIG, SITE_HOSTNAME, colorRamp, siteName, sitePartnerName } from
 export const APP_FONT_STACK =
   '"Barlow", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';
 
+/** Tahoma has every Urdu letter (ٹ ڈ ڑ ں ے) in all mail clients. */
+const URDU_EMAIL_FONT_STACK = 'Tahoma, "Segoe UI", Arial, sans-serif';
+
 export const ARABIC_EMAIL_FONT_STACK = '"IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';
 
 /**
@@ -25,23 +28,25 @@ export const MODERN_SANS_STACK =
 export const APP_FONT_GOOGLE_LINK =
   "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap";
 
-function isArabicLocale(locale?: string | null): boolean {
-  return locale?.toLowerCase().split(/[-_]/)[0] === "ar";
+/** The stack for Arabic-script languages; null for the rest. */
+function arabicScriptStack(locale?: string | null): string | null {
+  const language = locale?.toLowerCase().split(/[-_]/)[0];
+  return language === "ar" ? ARABIC_EMAIL_FONT_STACK : language === "ur" ? URDU_EMAIL_FONT_STACK : null;
 }
 
 /** The email font stack for a recipient language. */
 export function emailFontStack(locale?: string | null): string {
-  return isArabicLocale(locale) ? ARABIC_EMAIL_FONT_STACK : APP_FONT_STACK;
+  return arabicScriptStack(locale) ?? APP_FONT_STACK;
 }
 
 export function applyAppFont(html: string, locale?: string): string {
-  const arabic = isArabicLocale(locale);
+  const arabic = arabicScriptStack(locale);
   let out = html.replace(/<[a-z][^>]*>/gi, tag => {
     const symbolic = /data-email-symbol=["']true["']/i.test(tag);
     return tag.replace(/\bstyle\s*=\s*(["'])(.*?)\1/gi, (_attribute, quote: string, css: string) => {
       const decoded = css.replace(/&quot;/g, '"').replace(/&#(?:39|x27);/gi, "'").replace(/&amp;/g, "&");
       const next = arabic && !symbolic
-        ? decoded.replace(/font-family\s*:\s*[^;]*/gi, `font-family:${ARABIC_EMAIL_FONT_STACK}`)
+        ? decoded.replace(/font-family\s*:\s*[^;]*/gi, `font-family:${arabic}`)
         : decoded.split(MODERN_SANS_STACK).join(APP_FONT_STACK);
       const escaped = next.replace(/&/g, "&amp;").replace(quote === '"' ? /"/g : /'/g, quote === '"' ? "&quot;" : "&#39;");
       return `style=${quote}${escaped}${quote}`;

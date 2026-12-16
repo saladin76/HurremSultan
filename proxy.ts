@@ -11,6 +11,7 @@ import { localeForCountry } from './lib/geo/country-to-locale';
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from './lib/locales';
 import { redirectLegacyPath } from './lib/minbar/slug-routing';
 import { redirectLiveSitePath } from './lib/minbar/live-site-redirects';
+import { DASHBOARD_PATH_HEADER, unlocalizedDashboardPath } from './lib/dashboard/sign-in-path';
 
 // Single source of truth (enabled/public locales)  see `lib/locales.ts`.
 const LOCALES = SUPPORTED_LOCALES;
@@ -174,7 +175,21 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   if (req.headers.has('next-action')) return new NextResponse(null, { status: 400 });
   const denied = await checkSiteAccess(req, event);
   if (denied) return denied;
-  if (/^\/(?:api|dashboard|auth)(?:\/|$)/.test(req.nextUrl.pathname)) return NextResponse.next();
+  const { pathname, search } = req.nextUrl;
+  // The dashboard has one address, /dashboard, in every language. A localized link
+  // (/en/dashboard/…) goes to it instead of ending on the site's 404.
+  const dashboardPath = unlocalizedDashboardPath(pathname, LOCALES);
+  if (dashboardPath) {
+    const url = req.nextUrl.clone();
+    url.pathname = dashboardPath;
+    return NextResponse.redirect(url);
+  }
+  if (/^\/dashboard(?:\/|$)/.test(pathname)) {
+    const headers = new Headers(req.headers);
+    headers.set(DASHBOARD_PATH_HEADER, `${pathname}${search}`);
+    return NextResponse.next({ request: { headers } });
+  }
+  if (/^\/(?:api|auth)(?:\/|$)/.test(pathname)) return NextResponse.next();
   return localizedResponse(req);
 }
 

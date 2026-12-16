@@ -42,6 +42,7 @@ const localeByLabel: Record<string, LocaleCode> = {
   Português: "pt",
   Español: "es",
   Deutsch: "de",
+  اردو: "ur",
 };
 /* The Arabic tab is labelled in the interface language. */
 localeByLabel[dt("العربية")] = "ar";

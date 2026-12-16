@@ -1,3 +1,4 @@
+import { localeDirection } from "@/lib/locales";
 import { usePaymentRouting } from "@/hooks/usePaymentRouting";
 import { PaymentCurrencyNotice } from "@/components/PaymentCurrencyNotice";
 import { SavedCardPicker } from "@/components/minbar/checkout/SavedCardPicker";
@@ -181,7 +182,7 @@ const DonationDialog = ({
   const dialogRef = useRef<HTMLDivElement>(null);
   const paymentErrorId = useId();
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
   const dir = isRTL ? "rtl" : "ltr";
   const btnRow = "inline-flex items-center justify-center gap-2";
   // RTL: Back → on right, Next ← on left. LTR: Back ← on left, Next → on right.
@@ -1381,7 +1382,7 @@ const DonationDialog = ({
             </div>
 
             <div
-              dir={locale === "ar" ? "rtl" : "ltr"}
+              dir={localeDirection(locale)}
               className="bg-gray-50 p-4 rounded-lg space-y-3"
             >
               <div className="flex justify-between text-sm">
@@ -1408,7 +1409,7 @@ const DonationDialog = ({
 
             <button
               type="button"
-              dir={locale === "ar" ? "rtl" : "ltr"}
+              dir={localeDirection(locale)}
               onClick={() => setCoverFees(!coverFees)}
               className={`w-full flex items-start gap-3 p-4 rounded-lg border transition-all duration-200 ${
                 coverFees
@@ -1723,10 +1724,10 @@ const DonationDialog = ({
             {(!session?.user?.id || needsPhone) && (
               <div
                 className="space-y-2 overflow-visible pt-2 border-t border-border"
-                dir={locale === "ar" ? "rtl" : "ltr"}
+                dir={localeDirection(locale)}
               >
                 <label
-                  className={`block text-sm font-medium text-gray-700 ${locale === "ar" ? "text-right" : "text-left"}`}
+                  className={`block text-sm font-medium text-gray-700 ${localeDirection(locale) === "rtl" ? "text-right" : "text-left"}`}
                 >
                   {t("contactPhone")}
                 </label>

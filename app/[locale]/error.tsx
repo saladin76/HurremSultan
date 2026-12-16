@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect } from "react";
 import { useLocale } from "next-intl";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
@@ -12,7 +13,7 @@ export default function Error({
   reset: () => void;
 }) {
   const locale = useLocale();
-  const isRTL = locale === "ar";
+  const isRTL = localeDirection(locale) === "rtl";
 
   useEffect(() => {
     console.error(error);

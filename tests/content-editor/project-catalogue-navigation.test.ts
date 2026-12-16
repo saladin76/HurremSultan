@@ -38,7 +38,7 @@ test("every enabled language has its own labels and page links retain that local
     for (const entry of result) {
       assert.ok(entry.name?.trim(), `${locale}: ${entry.key}`);
       if (entry.href) assert.ok(entry.href.startsWith(`/${locale}/`), `${locale}: ${entry.href}`);
-      if (locale !== "ar") assert.doesNotMatch(entry.name, /[\u0600-\u06ff]/);
+      if (!["ar", "ur"].includes(locale)) assert.doesNotMatch(entry.name, /[\u0600-\u06ff]/);
     }
   }
 });

@@ -33,7 +33,7 @@ test("text that would break next-intl formatting is refused", () => {
 });
 
 test("every registered page has copy in all 8 locales", () => {
-  for (const locale of ["ar", "en", "fr", "tr", "id", "pt", "es", "de"]) {
+  for (const locale of ["ar", "en", "fr", "tr", "id", "pt", "es", "de", "ur"]) {
     const messages = JSON.parse(readFileSync(path.join(root, "i18n", "messages", `${locale}.json`), "utf8"));
     for (const page of SITE_PAGES) {
       assert.ok(flattenTree(messages.sitePages?.[page.key]).length > 0, `${locale}: sitePages.${page.key} is empty`);

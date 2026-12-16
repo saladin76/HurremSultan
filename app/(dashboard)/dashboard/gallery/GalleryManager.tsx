@@ -1,4 +1,5 @@
 "use client";
+import { localeDirection } from "@/lib/locales";
 import { useCallback, useEffect, useState } from "react";
 import { ImageUploadField } from "../_components/ImageUploadField";
 import { dt } from "@/lib/dashboard/i18n";
@@ -110,7 +111,7 @@ function CaptionEditor({ captions, disabled, onSave }: { captions: GalleryCaptio
   if (!open) return <button type="button" onClick={() => { setDraft(captions); setOpen(true); }} className="mt-2 text-xs text-slate-600 underline">{captions.ar || captions.tr || captions.en ? dt("تعديل الوصف") : dt("إضافة وصف (اختياري)")}</button>;
   return (
     <div className="mt-2 space-y-1">
-      {LOCALES.map((l) => <input key={l} dir={l === "ar" ? "rtl" : "ltr"} className="w-full rounded border p-1 text-xs" placeholder={l.toUpperCase()} maxLength={160} value={draft[l] ?? ""} onChange={(e) => setDraft({ ...draft, [l]: e.target.value })} />)}
+      {LOCALES.map((l) => <input key={l} dir={localeDirection(l)} className="w-full rounded border p-1 text-xs" placeholder={l.toUpperCase()} maxLength={160} value={draft[l] ?? ""} onChange={(e) => setDraft({ ...draft, [l]: e.target.value })} />)}
       <div className="flex gap-1"><button type="button" disabled={disabled} onClick={() => { onSave(draft); setOpen(false); }} className="rounded bg-slate-800 px-2 py-1 text-xs text-white">{dt("حفظ")}</button>
         <button type="button" onClick={() => setOpen(false)} className="rounded border px-2 py-1 text-xs">{dt("إلغاء")}</button></div>
     </div>);

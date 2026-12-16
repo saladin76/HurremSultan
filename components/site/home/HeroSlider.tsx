@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
@@ -27,7 +28,7 @@ const SWIPE_PX = 40;
 export default function HeroSlider({ slides }: { slides: MinbarSlide[] }) {
   const t = useTranslations("homepage");
   const locale = useLocale();
-  const rtl = locale === "ar";
+  const rtl = localeDirection(locale) === "rtl";
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);

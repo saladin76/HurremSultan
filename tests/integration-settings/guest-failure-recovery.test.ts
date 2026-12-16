@@ -196,6 +196,7 @@ async function failurePage(locale: string, details: Record<string, unknown>, rej
     "../bank-transfer/_components/BankAccountsBlock": dummy,
     "@/lib/minbar/cart": { restoreCheckoutAttempt: (id: string) => restoreBasket && id === ID },
     "@/lib/minbar/routes": { miaPath, slugFor },
+    "@/lib/locales": { localeDirection: (code: string) => (["ar", "ur"].includes(code) ? "rtl" : "ltr") },
     "@/lib/minbar/bank-accounts-locale": { showsBankAccounts: (code: string) => code === "tr" },
     "js-cookie": { set: () => undefined },
     "@/components/CurrencyFromUrlSync": { CURRENCY_COOKIE_UPDATED_EVENT: "currency-updated" },

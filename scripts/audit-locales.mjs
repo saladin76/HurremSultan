@@ -69,6 +69,10 @@ for (const code of enabled) {
   if (!existsSync(join(root, `i18n/messages/${code}.json`))) {
     problems.push(`missing message file: i18n/messages/${code}.json`);
   }
+  // Loaded by language name at run time (the account pages crash without it).
+  if (!existsSync(join(root, `i18n/profile-card-update/${code}.json`))) {
+    problems.push(`missing message file: i18n/profile-card-update/${code}.json`);
+  }
 }
 
 // 2) Sources that cannot import the catalog must still enumerate every locale.

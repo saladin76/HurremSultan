@@ -7,6 +7,7 @@ export const PROJECT_LANGUAGES = [
   { locale: 'pt', labelAr: 'البرتغالية', label: 'Portuguese', countryCode: 'PT' },
   { locale: 'es', labelAr: 'الإسبانية', label: 'Spanish', countryCode: 'ES' },
   { locale: 'de', labelAr: 'الألمانية', label: 'German', countryCode: 'DE' },
+  { locale: 'ur', labelAr: 'الأردية', label: 'Urdu', countryCode: 'PK' },
 ] as const;
 
 export type ProjectLocale = (typeof PROJECT_LANGUAGES)[number]['locale'];

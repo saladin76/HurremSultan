@@ -12,7 +12,7 @@ Also read [AGENTS.md](AGENTS.md): this Next.js version has breaking changes, so 
 - Remove only Minber-specific **content** and **branding**, following docs/BASE_PLAN.md.
 - **Payments: Albaraka, PayFor, Stripe and Ziraat (3D Pay) ONLY.** Never add or restore PayPal or a bank-transfer checkout flow (claims, receipt uploads). Only a plain IBAN list is kept.
 - **Monthly giving is a reminder only on the public site** (no new recurring charges); existing subscriptions keep working.
-- **Locales: exactly 8:** `ar` (default, RTL), `en`, `fr`, `tr`, `id`, `pt`, `es`, `de`.
+- **Locales: exactly 9:** `ar` (default, RTL), `en`, `fr`, `tr`, `id`, `pt`, `es`, `de`, `ur` (RTL). For direction use `localeDirection()`, never `locale === "ar"`.
 - **Fully separate project:** it has its own dashboard, database and deploy. Never point anything at Minber's DB, domain (`minberiaksa.org`), Cloudinary account or Vercel project.
 - Do not act on any item marked **QUESTION** in BASE_PLAN.md until the user has answered it.
 

@@ -1935,3 +1935,14 @@ Also fixed in `de` only: `blog.byTeam`, `legal.termsUsageP` and `legal.a11yCommi
 - `Fundraiser.*`, `account.nav.fundraisers`, `account.nav.fundraisersDesc`: ar and en written for this release; tr, fr, de, es, id, pt translated and need a native check.
 - The three automatic emails in `prisma/seed-emails.ts` (thank-you and receipt, payment failed, welcome): ar and en written; the other six languages translated. After seeding, they can be edited in Dashboard → Communication → Email templates.
 - Texts rewritten to remove Minber's Al-Aqsa/Jerusalem wording, in all 8 languages: `homepage.heroTitle`/`heroTitleAccent`/`heroSubtitle`/`heroLead`/`zakatBannerTitle`, `partner.metaDescription`/`trackOrgText`, `common.newsLead`/`programsLead`, `volunteer.heroSubtitle`, `zakat.teamHelp`/`faq_early_a`, `email.success.highlightNote`, `email.recurring.highlightNote`, `email.gift.subject`/`title`/`intro`, `email.waqf.preheader`, `giftPage.waqfShareNote`/`waqfMeterNote`/`backNoteWaqf`, `cart.upsell_waqf_share_quds`/`upsell_quran_quds`, `blog.cta.waqf.title`/`secondary`, `blog.cta.quran.eyebrow`, `blog.cta.trust.title`.
+
+## Urdu (added 2026-12-16)
+
+All of `i18n/messages/ur.json` and the Urdu lines in the code (emails, WhatsApp texts, receipts, certificates) were machine-translated from English, with the Arabic as reference. A native speaker should read them before go-live. Start with:
+
+- **Qur'an** (`quran.*.t`): not machine-translated. Taken from the published translation by Muhammad Junagarhi (King Fahd Complex edition, via alquran.cloud); compare with a printed copy.
+- **Hadith and religious phrases**, written from memory: `QuickDonate.hadithText`, `DonationDialog.hadithText`, `CardGive.hadithMeaning`, `CardGive.dailyDesc`, `CardGive.onceDesc`, `CardGive.fridayDesc`, `system.successHadith`, `zakat.expediteText`, `giftPage.memoryKicker`, `giftPage.occasions.recovery`, `sitePages.waqf.node3Text`, `sitePages.waqf.plaqueBasmala`.
+- **Names:** Hürrem Sultan Foundation = حُرّم سلطان وقف, Nisa al-Ihsan = نساء الاحسان, "She is the Support" = وہی سہارا ہے.
+- **Words on documents:** `certificates.*` (they wrap names and numbers).
+
+Projects, slides, news and other texts kept in the database have no Urdu yet: they show in English until an Urdu version is written in the dashboard.

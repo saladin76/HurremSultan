@@ -1,5 +1,6 @@
 "use client";
 
+import { localeDirection } from "@/lib/locales";
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
@@ -92,7 +93,7 @@ export default function DonationFailedPage() {
   const tErrors = useTranslations("DonationFailed.errors");
   const tNav = useTranslations("navigation");
   const locale = useLocale();
-  const isRtl = locale === "ar";
+  const isRtl = localeDirection(locale) === "rtl";
   const router = useRouter();
   const searchParams = useSearchParams();
   const donationId = searchParams?.get("donationId") ?? "";

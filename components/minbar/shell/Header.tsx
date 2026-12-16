@@ -29,8 +29,8 @@ import { showsBankAccounts } from "@/lib/minbar/bank-accounts-locale";
  * #هي_السند page, owner 2026-12-13),
  * round icon buttons and the green donate pill.
  *
- * Carries the main navigation, the language picker (8 languages; ar is
- * RTL), the currency picker (12 currencies), the cart icon and the account icon.
+ * Carries the main navigation, the language picker (9 languages; ar and ur
+ * are RTL), the currency picker (12 currencies), the cart icon and the account icon.
  *
  * Notes carried over from the handoff:
  *  - Every icon is drawn SVG matched to its function  no icon font, no emoji.

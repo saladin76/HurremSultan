@@ -37,7 +37,7 @@ test("marketing routes preserve independent permission boundaries", () => {
 test("generic server guard rejects unauthenticated and unauthorized users", () => {
   assert.deepEqual(resolveDashboardPageAccess(null, "ads"), {
     allowed: false,
-    redirectTo: "/ar/auth/signin",
+    redirectTo: "/auth/signin?callbackUrl=%2Fdashboard",
   });
   const denied = resolveDashboardPageAccess(sessionFor(["referrals"]), "ads");
   assert.equal(denied.allowed, false);

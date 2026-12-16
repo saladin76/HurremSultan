@@ -3,6 +3,7 @@
  * previews them live, the recipient's page and the printed card render them. The server hands the
  * browser only these keys of `giftPage`, for each language a card can be written in.
  */
+import { localeDirection } from "../locales";
 import type { GiftCard } from "../donations/gift-order";
 
 export const GIFT_CARD_TEXT_KEYS = [
@@ -30,4 +31,4 @@ export function giftCardLabels(ct: Translate, o: { waqf: boolean; amount: string
 }
 
 export const giftCardKicker = (ct: Translate, occasion: GiftCard["occasion"]) => (occasion === "memory" ? ct("memoryKicker") : ct("cardKicker"));
-export const giftCardDir = (lang: string) => (lang === "ar" ? "rtl" : "ltr") as "rtl" | "ltr";
+export const giftCardDir = (lang: string) => (localeDirection(lang)) as "rtl" | "ltr";

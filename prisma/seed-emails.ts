@@ -17,9 +17,9 @@
 import { PrismaClient, type MessageTriggerEvent } from "@prisma/client";
 import { SITE_CONFIG, siteName } from "../lib/site-config";
 
-const LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
+const LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de", "ur"] as const;
 type Loc = (typeof LOCALES)[number];
-const RTL = new Set<Loc>(["ar"]);
+const RTL = new Set<Loc>(["ar", "ur"]);
 const C = SITE_CONFIG.colors;
 
 type Copy = {
@@ -44,6 +44,7 @@ const DEFS: Def[] = [
       pt: { subject: "A sua doação chegou, {{user.name}} · o seu recibo", pre: "Obrigado. Aqui está o seu recibo e o detalhe da doação.", label: "Que seja aceite", title: "Obrigado {{user.name}}, a sua doação chegou.", intro: "Este é o seu recibo. Cada linha vai para o projeto que escolheu.", rows: [["Projetos", "{{donation.campaignTitle}}"], ["Data", "{{donation.displayDate}}"], ["Referência", "{{donation.id}}"]], totalLabel: "Total", total: "{{donation.receiptSummary}}", cta: ["Os meus recibos e doações", acct("pt", "donations")], cta2: ["Acompanhe os seus projetos", acct("pt", "impact")], note: "O recibo em PDF fica sempre disponível na sua conta." },
       es: { subject: "Tu donación llegó, {{user.name}} · tu recibo", pre: "Gracias. Aquí tienes tu recibo y el detalle de tu donación.", label: "Que sea aceptada", title: "Gracias {{user.name}}, tu donación llegó.", intro: "Este es tu recibo. Cada línea va al proyecto que elegiste.", rows: [["Proyectos", "{{donation.campaignTitle}}"], ["Fecha", "{{donation.displayDate}}"], ["Referencia", "{{donation.id}}"]], totalLabel: "Total", total: "{{donation.receiptSummary}}", cta: ["Mis recibos y donaciones", acct("es", "donations")], cta2: ["Sigue tus proyectos", acct("es", "impact")], note: "Tu recibo en PDF siempre está disponible en tu cuenta." },
       de: { subject: "Ihre Spende ist angekommen, {{user.name}} · Ihre Quittung", pre: "Danke. Hier sind Ihre Quittung und die Details Ihrer Spende.", label: "Möge sie angenommen werden", title: "Danke {{user.name}}, Ihre Spende ist angekommen.", intro: "Das ist Ihre Quittung. Jede Position geht an das Projekt, das Sie gewählt haben.", rows: [["Projekte", "{{donation.campaignTitle}}"], ["Datum", "{{donation.displayDate}}"], ["Referenz", "{{donation.id}}"]], totalLabel: "Summe", total: "{{donation.receiptSummary}}", cta: ["Meine Quittungen und Spenden", acct("de", "donations")], cta2: ["Ihre Projekte verfolgen", acct("de", "impact")], note: "Ihre PDF-Quittung finden Sie jederzeit in Ihrem Konto." },
+      ur: { subject: "{{user.name}}، آپ کا عطیہ موصول ہو گیا · آپ کی رسید", pre: "شکریہ۔ یہ آپ کی رسید اور عطیے کی تفصیل ہے۔", label: "اللہ قبول فرمائے", title: "شکریہ {{user.name}}، آپ کا عطیہ موصول ہو گیا۔", intro: "یہ آپ کی رسید ہے۔ اس کی ہر سطر آپ کے منتخب کردہ منصوبے کو جاتی ہے۔", rows: [["منصوبے", "{{donation.campaignTitle}}"], ["تاریخ", "{{donation.displayDate}}"], ["حوالہ نمبر", "{{donation.id}}"]], totalLabel: "کل", total: "{{donation.receiptSummary}}", cta: ["میری رسیدیں اور عطیات", acct("ur", "donations")], cta2: ["اپنے منصوبے دیکھیں", acct("ur", "impact")], note: "آپ کی PDF رسید آپ کے اکاؤنٹ میں ہر وقت دستیاب ہے۔" },
     },
   },
   {
@@ -57,6 +58,7 @@ const DEFS: Def[] = [
       pt: { subject: "A sua doação não foi concluída e nada foi cobrado", pre: "Pode tentar de novo ou usar outro cartão.", label: "Pagamento não concluído", title: "Nada foi cobrado", intro: "O pagamento não foi concluído e a sua doação continua guardada. Pode terminá-la num minuto.", rows: [["Motivo", "{{donation.failureReason}}"], ["O que pode fazer", "{{donation.failureFix}}"], ["Valor", "{{donation.receiptSummary}}"], ["Referência", "{{donation.id}}"]], cta: ["Tentar de novo", retry("pt")], cta2: ["Contacte-nos", "/pt/contact-us"], note: "Se for recusado de novo, alguns cartões precisam de pagamentos internacionais ativados na app do banco. Indique a referência ao contactar-nos." },
       es: { subject: "Tu donación no se completó y no se cobró nada", pre: "Puedes intentarlo de nuevo o usar otra tarjeta.", label: "Pago no completado", title: "No se cobró nada", intro: "El pago no se completó y tu donación sigue guardada. Puedes terminarla en un minuto.", rows: [["Motivo", "{{donation.failureReason}}"], ["Qué puedes hacer", "{{donation.failureFix}}"], ["Importe", "{{donation.receiptSummary}}"], ["Referencia", "{{donation.id}}"]], cta: ["Intentar de nuevo", retry("es")], cta2: ["Contáctanos", "/es/contact-us"], note: "Si se rechaza otra vez, algunas tarjetas necesitan activar los pagos internacionales en la app del banco. Indica la referencia al contactarnos." },
       de: { subject: "Ihre Spende wurde nicht abgeschlossen, es wurde nichts abgebucht", pre: "Sie können es erneut oder mit einer anderen Karte versuchen.", label: "Zahlung nicht abgeschlossen", title: "Es wurde nichts abgebucht", intro: "Die Zahlung wurde nicht abgeschlossen, Ihre Spende bleibt gespeichert. Sie können sie in einer Minute abschließen.", rows: [["Grund", "{{donation.failureReason}}"], ["Was Sie tun können", "{{donation.failureFix}}"], ["Betrag", "{{donation.receiptSummary}}"], ["Referenz", "{{donation.id}}"]], cta: ["Erneut versuchen", retry("de")], cta2: ["Kontakt", "/de/contact-us"], note: "Wird sie erneut abgelehnt, müssen bei manchen Karten Auslandszahlungen in der Banking-App freigeschaltet werden. Nennen Sie uns die Referenz, wenn Sie uns kontaktieren." },
+      ur: { subject: "آپ کا عطیہ مکمل نہیں ہوا، اور کوئی رقم وصول نہیں کی گئی", pre: "آپ دوبارہ کوشش کر سکتے ہیں یا دوسرا کارڈ استعمال کر سکتے ہیں۔", label: "ادائیگی مکمل نہیں ہوئی", title: "کوئی رقم وصول نہیں کی گئی", intro: "ادائیگی مکمل نہیں ہو سکی، اور آپ کا عطیہ اب بھی محفوظ ہے۔ آپ اسے ایک منٹ میں مکمل کر سکتے ہیں۔", rows: [["وجہ", "{{donation.failureReason}}"], ["آپ کیا کر سکتے ہیں", "{{donation.failureFix}}"], ["رقم", "{{donation.receiptSummary}}"], ["حوالہ نمبر", "{{donation.id}}"]], cta: ["دوبارہ کوشش کریں", retry("ur")], cta2: ["ہم سے رابطہ کریں", "/ur/contact-us"], note: "اگر پھر انکار ہو تو بعض کارڈز کے لیے بینک کی ایپ میں بین الاقوامی ادائیگی فعال کرنا ضروری ہوتا ہے۔ رابطہ کرتے وقت حوالہ نمبر بتائیں۔" },
     },
   },
   {
@@ -70,6 +72,7 @@ const DEFS: Def[] = [
       pt: { subject: "Bem-vindo a {{site}}", pre: "Os seus recibos, waqfs e zakat num só lugar.", label: "Bem-vindo", title: "Bem-vindo {{user.name}}", intro: "Na sua conta encontra todos os recibos, os certificados de waqf, a calculadora de zakat e o lembrete mensal.", rows: [["Os meus recibos", "Todos num só lugar"], ["O meu zakat", "Calculadora e lembrete"], ["Os meus waqfs", "Certificados e quotas"]], cta: ["Abrir a minha conta", acct("pt")] },
       es: { subject: "Bienvenido a {{site}}", pre: "Tus recibos, waqfs y zakat en un solo lugar.", label: "Bienvenido", title: "Bienvenido {{user.name}}", intro: "En tu cuenta tienes todos tus recibos, tus certificados de waqf, tu calculadora de zakat y tu recordatorio mensual.", rows: [["Mis recibos", "Todos en un lugar"], ["Mi zakat", "Calculadora y recordatorio"], ["Mis waqfs", "Certificados y participaciones"]], cta: ["Abrir mi cuenta", acct("es")] },
       de: { subject: "Willkommen bei {{site}}", pre: "Ihre Quittungen, Waqfs und Zakat an einem Ort.", label: "Willkommen", title: "Willkommen {{user.name}}", intro: "In Ihrem Konto finden Sie alle Quittungen, Ihre Waqf-Urkunden, Ihren Zakat-Rechner und Ihre monatliche Erinnerung.", rows: [["Meine Quittungen", "Alle an einem Ort"], ["Meine Zakat", "Rechner und Erinnerung"], ["Meine Waqfs", "Urkunden und Anteile"]], cta: ["Mein Konto öffnen", acct("de")] },
+      ur: { subject: "{{site}} میں خوش آمدید", pre: "آپ کی رسیدیں، وقف اور زکوٰۃ ایک ہی جگہ۔", label: "خوش آمدید", title: "خوش آمدید {{user.name}}", intro: "آپ کے اکاؤنٹ میں آپ کی تمام رسیدیں، وقف کے سرٹیفکیٹ، زکوٰۃ کیلکولیٹر اور ماہانہ یاد دہانی موجود ہے۔", rows: [["میری رسیدیں", "سب ایک جگہ"], ["میری زکوٰۃ", "کیلکولیٹر اور یاد دہانی"], ["میرے وقف", "آپ کے سرٹیفکیٹ اور حصے"]], cta: ["میرا اکاؤنٹ کھولیں", acct("ur")] },
     },
   },
 ];
@@ -114,7 +117,7 @@ export function emailDocument(def: Def, l: Loc) {
   return { root: { type: "EmailLayout", data: { backdropColor: C.sand, canvasColor: "#FFFFFF", textColor: C.ink, fontFamily: "MODERN_SANS", childrenIds: ids } }, ...blocks };
 }
 
-const MANAGE: Record<Loc, string> = { ar: "إدارة رسائلي", en: "Manage my emails", fr: "Gérer mes e-mails", tr: "E-postalarımı yönet", id: "Kelola email saya", pt: "Gerir os meus e-mails", es: "Gestionar mis correos", de: "Meine E-Mails verwalten" };
+const MANAGE: Record<Loc, string> = { ar: "إدارة رسائلي", en: "Manage my emails", fr: "Gérer mes e-mails", tr: "E-postalarımı yönet", id: "Kelola email saya", pt: "Gerir os meus e-mails", es: "Gestionar mis correos", de: "Meine E-Mails verwalten", ur: "میری ای میلز کا انتظام" };
 
 export const EMAIL_SEED_DEFS = DEFS;
 export const EMAIL_SEED_LOCALES = LOCALES;
@@ -135,7 +138,7 @@ async function main() {
           name: def.name, subject: emailSubject(def, "ar"), document: emailDocument(def, "ar") as object, translations: translations as object,
           kind: "SYSTEM", status: "READY", purpose: "TRANSACTIONAL", preheader: def.copy.ar.pre,
         } });
-        console.log(`+ template "${def.name}" (8 languages)`);
+        console.log(`+ template "${def.name}" (${LOCALES.length} languages)`);
       }
       const existing = await prisma.messageTrigger.findFirst({ where: { event: def.event, channel: "EMAIL", enabled: true } });
       if (existing) console.log(`= ${def.event} already has an email trigger`);

@@ -81,7 +81,7 @@ test("unauthenticated and donor users cannot enter protected content sections", 
   for (const permission of protectedSections) {
     assert.deepEqual(resolveDashboardPageAccess(null, permission), {
       allowed: false,
-      redirectTo: "/ar/auth/signin",
+      redirectTo: "/auth/signin?callbackUrl=%2Fdashboard",
     });
     assert.equal(resolveDashboardPageAccess(sessionFor("DONOR"), permission).allowed, false);
   }
